@@ -94,13 +94,6 @@ export default function App() {
           Play all
         </button>
       </nav>
-      <p className="credit">
-        After{' '}
-        <a href="https://x.com/double_burger_2/status/2128113772141457534" target="_blank" rel="noreferrer">
-          token rain by Leo
-        </a>
-        . A parody: every logo belongs to its owner.
-      </p>
     </main>
   )
 }
