@@ -8,8 +8,6 @@ import streakVert from '../shaders/streak.vert'
 import streakFrag from '../shaders/streak.frag'
 import ringVert from '../shaders/ring.vert'
 import ringFrag from '../shaders/ring.frag'
-import spriteVert from '../shaders/sprite.vert'
-import spriteFrag from '../shaders/sprite.frag'
 import floorVert from '../shaders/floor.vert'
 import floorFrag from '../shaders/floor.frag'
 
@@ -36,8 +34,6 @@ export class World {
   readonly camera: THREE.OrthographicCamera
   /** Unit vector from the scene toward the camera. */
   readonly view = new THREE.Vector3()
-  readonly right = new THREE.Vector3()
-  readonly up = new THREE.Vector3()
   private readonly probe = new THREE.Vector3()
   private readonly origin: [number, number]
   private readonly axisX: [number, number]
@@ -55,8 +51,6 @@ export class World {
     this.camera.lookAt(0, 0, 0)
     this.camera.translateY((ORIGIN_Y - 0.5) * VIEW_HEIGHT)
     this.camera.updateMatrixWorld(true)
-    this.right.setFromMatrixColumn(this.camera.matrixWorld, 0)
-    this.up.setFromMatrixColumn(this.camera.matrixWorld, 1)
 
     // The camera never moves, so projection is one affine map; measure it once.
     this.origin = this.measure(0, 0, 0)
@@ -223,26 +217,6 @@ export class Marks extends Pool {
     const i = this.slot()
     this.write('aCenter', i, center)
     this.write('aRing', i, [radius, width, alpha, MARK_KINDS[kind]])
-    this.write('aColor', i, color)
-  }
-}
-
-/** Small camera-facing marks. */
-export class Sprites extends Pool {
-  constructor(world: World, capacity: number) {
-    super(new THREE.PlaneGeometry(1, 1), instancedMaterial(spriteVert, spriteFrag, { uRight: { value: world.right }, uUp: { value: world.up } }), capacity, {
-      aCenter: 3,
-      aShape: 4,
-      aColor: 3,
-    })
-    this.mesh.renderOrder = 4
-  }
-
-  add(center: Vec3, size: number, color: Rgb, alpha: number, kind: 'disc' | 'tile' = 'disc'): void {
-    if (alpha <= 0.003 || size <= 0) return
-    const i = this.slot()
-    this.write('aCenter', i, center)
-    this.write('aShape', i, [size, alpha, kind === 'disc' ? 0 : 1, 0])
     this.write('aColor', i, color)
   }
 }
@@ -549,10 +523,6 @@ export class Kit implements Disposable {
 
   marks(capacity: number): Marks {
     return this.pool(new Marks(capacity))
-  }
-
-  sprites(capacity: number): Sprites {
-    return this.pool(new Sprites(this.world, capacity))
   }
 
   boxes(capacity: number): Boxes {
