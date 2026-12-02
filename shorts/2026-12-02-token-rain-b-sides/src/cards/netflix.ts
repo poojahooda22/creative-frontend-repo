@@ -18,7 +18,7 @@ export const netflix: CardDef = {
   meta: {
     slug: 'netflix',
     name: 'Netflix',
-    label: 'STILL WATCHING',
+    label: 'BINGE STREAM',
     caption: 'Three episodes of rain. Are you still watching?',
     tag: '#E50914 · AUTOPLAY',
     swatch: ['#E50914'],
@@ -35,14 +35,13 @@ export const netflix: CardDef = {
         { d: 'M5.398 0l8.348 23.602c2.346.059 4.856.398 4.856.398L10.113 0H5.398z', top: '#E50914', lift: 0.03 },
       ],
     })
-    kit.floor({ pattern: 'grid', line: '#F5F5F1', lineAlpha: 0.055, shadow: '#000000', shadowAlpha: 0.78, glow: '#F5F5F1', glowAlpha: 0.07 }, logo)
+    kit.floor({ pattern: 'grid', line: '#F5F5F1', lineAlpha: 0.055, shadow: '#000000', shadowAlpha: 0.42, glow: '#F5F5F1', glowAlpha: 0.035 }, logo)
     const marks = kit.marks(360)
     const streaks = kit.streaks(360)
     const span = warpSpan(SLOW, STOP, GO, FULL, 0)
     const drops = makeDrops(world, {
       count: 118,
       seed: 1107,
-      rect: [24, 420, 696, 852],
       periods: [span / 3, span / 2],
       speed: [7.6, 10.4],
       length: [0.5, 1.7],

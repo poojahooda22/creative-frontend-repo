@@ -90,13 +90,12 @@ export const figma: CardDef = {
         { d: 'M4 16h4v4a4 4 0 1 1-4-4z', top: '#0ACF83' },
       ],
     })
-    kit.floor({ pattern: 'grid', line: '#F5F5F5', lineAlpha: 0.06, cell: 0.44, shadow: '#000000', shadowAlpha: 0.7, glow: '#F5F5F5', glowAlpha: 0.06 }, logo)
+    kit.floor({ pattern: 'grid', line: '#F5F5F5', lineAlpha: 0.06, cell: 0.44, shadow: '#000000', shadowAlpha: 0.4, glow: '#F5F5F5', glowAlpha: 0.03 }, logo)
     const marks = kit.marks(520)
     const streaks = kit.streaks(520)
     const drops = makeDrops(world, {
       count: 190,
       seed: 8008,
-      rect: [24, 420, 696, 852],
       periods: [5 / 3, 5 / 4],
       speed: [SPEED, SPEED],
       length: [0.4, 1.05],

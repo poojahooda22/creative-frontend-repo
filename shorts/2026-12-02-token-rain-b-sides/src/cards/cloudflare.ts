@@ -45,13 +45,12 @@ export const cloudflare: CardDef = {
         { d: wisp, top: '#FAAE40', front: '#DE9126', right: '#B87418' },
       ],
     })
-    kit.floor({ pattern: 'dots', line: '#1F2023', lineAlpha: 0.2, cell: 0.5, shadow: '#3A2A1A', shadowAlpha: 0.3 }, logo)
+    kit.floor({ pattern: 'dots', line: '#1F2023', lineAlpha: 0.2, cell: 0.5, shadow: '#3A2A1A', shadowAlpha: 0.13 }, logo)
     const marks = kit.marks(520)
     const streaks = kit.streaks(520)
     const drops = makeDrops(world, {
       count: 128,
       seed: 5220,
-      rect: [24, 420, 696, 852],
       periods: [5 / 3, 5 / 4, 5 / 2],
       speed: [7.6, 9.8],
       length: [0.6, 1.5],

@@ -64,7 +64,9 @@ Each file is 1080 by 1620, 60 frames a second, H.264 High profile, 5.000 s (the 
 - The series name "TOKEN RAIN · B-SIDES" was taken out of the middle of every card's header.
 - Cloudflare's square checkpoint, added in the rework above, was taken out again: only the challenge box marks where the rain waits.
 - Every logo now casts a shadow toward the front right, as the reference's do. The shadow used to sit directly under the slab, where the slab hid it. Dark cards also get a faint pool of light on the floor, so the shadow has something to darken.
-- Two labels were renamed to what the company is known for: Netflix from "Binge Front" to "Still Watching", Cloudflare from "Orange Cloud" to "Human Check" (its tag from "Proxied" to "Turnstile").
+- Three labels were renamed to what the company is known for, in the reference's way of pairing a company word with a weather word: Netflix from "Binge Front" to "Binge Stream", Cloudflare from "Orange Cloud" to "Human Check" (its tag from "Proxied" to "Turnstile"), and X from "Formerly Rain" to "Formerly Twitter" (its tag from "Since 2023" to "Community Notes").
+- The cast shadows were then made much fainter, softer and shorter: the first version was too heavy.
+- The footer line, name and caption moved down 54 design pixels, so the margin under the caption equals the margin over the top bar. The scene's centre moved down 27 to keep the logo in the same place within the larger stage, and the area where rain may land grew to match.
 - All nine files were recorded again after the last of these changes.
 
 ## Known gaps

@@ -42,7 +42,7 @@ export const meta: CardDef = {
     if (logo.holes.length < 2) throw new Error(`meta: expected two openings in the mark, found ${logo.holes.length}`)
     const wells: Hole[] = [logo.holes[0], logo.holes[logo.holes.length - 1]]
     // Each opening is a well: the floor inside it is dark, with nothing to land on.
-    kit.floor({ pattern: 'dots', line: '#1C2B33', lineAlpha: 0.2, cell: 0.5, shadow: '#1C2B33', shadowAlpha: 0.3, well: '#011F4B', wellAlpha: 0.92 }, logo)
+    kit.floor({ pattern: 'dots', line: '#1C2B33', lineAlpha: 0.2, cell: 0.5, shadow: '#1C2B33', shadowAlpha: 0.13, well: '#011F4B', wellAlpha: 0.92 }, logo)
     const marks = kit.marks(320)
     const streaks = kit.streaks(320)
     const span = warpSpan(RUSH, RUSHING, EASE, CALM, RATE)
@@ -51,7 +51,6 @@ export const meta: CardDef = {
     const drizzle = makeDrops(world, {
       count: 54,
       seed: 6301,
-      rect: [24, 420, 696, 852],
       periods: [span / 3, span / 4],
       speed: [7.4, 9.2],
       length: [0.5, 1.2],

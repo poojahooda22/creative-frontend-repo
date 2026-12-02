@@ -6,6 +6,8 @@ import { DESIGN_H, DESIGN_W, type World } from './world'
 export const SANS = 'Geist, system-ui, sans-serif'
 export const MONO = '"Geist Mono", ui-monospace, monospace'
 const MARGIN = 44
+// The line over the footer. It sits so the space under the caption equals the space over the top bar.
+const FOOT_RULE = 931
 
 /** Canvas text only uses a font that has finished loading, so this must resolve before the first frame. */
 export async function loadFonts(): Promise<void> {
@@ -93,23 +95,23 @@ export class Poster {
     g.fillRect(MARGIN, 77, DESIGN_W - MARGIN * 2, 1)
 
     // Footer.
-    g.fillRect(MARGIN, 877, DESIGN_W - MARGIN * 2, 1)
+    g.fillRect(MARGIN, FOOT_RULE, DESIGN_W - MARGIN * 2, 1)
     g.font = `700 34px ${SANS}`
     g.letterSpacing = '-0.7px'
     g.fillStyle = theme.ink
     g.textAlign = 'left'
-    g.fillText(meta.name, MARGIN - 1, 935)
+    g.fillText(meta.name, MARGIN - 1, FOOT_RULE + 58)
     g.font = `700 15.5px ${MONO}`
     g.letterSpacing = '1px'
     g.fillStyle = theme.accent
     g.textAlign = 'right'
-    g.fillText(meta.label, DESIGN_W - MARGIN, 933)
+    g.fillText(meta.label, DESIGN_W - MARGIN, FOOT_RULE + 56)
     g.font = `400 17px ${SANS}`
     g.letterSpacing = '0px'
     g.globalAlpha = 0.74
     g.fillStyle = theme.ink
     g.textAlign = 'left'
-    g.fillText(meta.caption, MARGIN, 982)
+    g.fillText(meta.caption, MARGIN, FOOT_RULE + 105)
     g.globalAlpha = 1
   }
 }

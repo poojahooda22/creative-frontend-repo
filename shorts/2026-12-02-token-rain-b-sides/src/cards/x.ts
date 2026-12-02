@@ -16,22 +16,21 @@ export const x: CardDef = {
   meta: {
     slug: 'x',
     name: 'X',
-    label: 'FORMERLY RAIN',
+    label: 'FORMERLY TWITTER',
     caption: 'They renamed the rain. Nobody uses the new name.',
-    tag: '#000000 · SINCE 2023',
+    tag: '#000000 · COMMUNITY NOTES',
     swatch: ['#F2F2F2'],
     theme: { bg: '#050505', ink: '#F2F2F2', rule: 'rgba(242,242,242,0.14)', accent: '#1D9BF0' },
   },
   create(world) {
     const kit = new Kit(world)
     const logo = kit.logo({ size: 2.5, parts: [{ d: siX.path, top: '#F2F2F2', front: '#A9A9A9', right: '#717171' }] })
-    kit.floor({ pattern: 'grid', line: '#F2F2F2', lineAlpha: 0.06, shadow: '#000000', shadowAlpha: 0.85, glow: '#F2F2F2', glowAlpha: 0.08 }, logo)
+    kit.floor({ pattern: 'grid', line: '#F2F2F2', lineAlpha: 0.06, shadow: '#000000', shadowAlpha: 0.45, glow: '#F2F2F2', glowAlpha: 0.04 }, logo)
     const marks = kit.marks(360)
     const streaks = kit.streaks(360)
     const drops = makeDrops(world, {
       count: 112,
       seed: 2023,
-      rect: [24, 420, 696, 852],
       periods: [5 / 3, 5 / 4, 5 / 2],
       speed: [7.6, 10],
       length: [0.5, 1.6],

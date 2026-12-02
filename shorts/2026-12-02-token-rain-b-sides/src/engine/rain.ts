@@ -18,11 +18,12 @@ export interface Drop {
   length: number
 }
 
+/** Where drops may land on the floor, in design pixels: left, top, right, bottom. It stops short of the footer. */
+export const LANDING: readonly [number, number, number, number] = [24, 447, 696, 904]
+
 export interface RainSpec {
   count: number
   seed: number
-  /** Where drops may land on the floor, in design pixels: left, top, right, bottom. */
-  rect: [number, number, number, number]
   /** Each drop takes one of these as its period, in rain-clock seconds. */
   periods: number[]
   speed: [number, number]
@@ -38,8 +39,8 @@ export function makeDrops(world: World, spec: RainSpec): Drop[] {
   let guard = 0
   while (drops.length < spec.count) {
     if (++guard > spec.count * 200) throw new Error('makeDrops: the landing area rejects almost every point')
-    const px = spec.rect[0] + random() * (spec.rect[2] - spec.rect[0])
-    const py = spec.rect[1] + random() * (spec.rect[3] - spec.rect[1])
+    const px = LANDING[0] + random() * (LANDING[2] - LANDING[0])
+    const py = LANDING[1] + random() * (LANDING[3] - LANDING[1])
     const [x, z] = world.unproject(px, py)
     if (spec.skip?.(x, z)) continue
     const onLogo = spec.logo?.inside(x, z) ?? false

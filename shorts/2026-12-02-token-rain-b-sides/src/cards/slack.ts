@@ -55,13 +55,13 @@ export const slack: CardDef = {
         },
       ],
     })
-    kit.floor({ pattern: 'dots', line: '#FBF7FB', lineAlpha: 0.14, cell: 0.5, shadow: '#0E0310', shadowAlpha: 0.75, glow: '#FBF7FB', glowAlpha: 0.08 }, logo)
+    kit.floor({ pattern: 'dots', line: '#FBF7FB', lineAlpha: 0.14, cell: 0.5, shadow: '#0E0310', shadowAlpha: 0.42, glow: '#FBF7FB', glowAlpha: 0.04 }, logo)
     const marks = kit.marks(420)
     const streaks = kit.streaks(420)
 
-    const drizzle = makeDrops(world, { count: 26, seed: 4801, rect: [24, 420, 696, 852], periods: [5 / 2, 5 / 3], speed: [7, 8.6], length: [0.4, 0.9], logo })
+    const drizzle = makeDrops(world, { count: 26, seed: 4801, periods: [5 / 2, 5 / 3], speed: [7, 8.6], length: [0.4, 0.9], logo })
     const random = mulberry(4802)
-    const pour: Pour[] = makeDrops(world, { count: 190, seed: 4803, rect: [24, 420, 696, 852], periods: [LOOP], speed: [POUR_SPEED, POUR_SPEED], length: [0.9, 2], logo }).map((drop) => {
+    const pour: Pour[] = makeDrops(world, { count: 190, seed: 4803, periods: [LOOP], speed: [POUR_SPEED, POUR_SPEED], length: [0.9, 2], logo }).map((drop) => {
       // Thick at the start, thinning out.
       const share = Math.pow(random(), 1.7)
       return { drop, landing: POUR_FROM + share * (POUR_TO - POUR_FROM) }

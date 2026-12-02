@@ -34,13 +34,12 @@ export const stripe: CardDef = {
   create(world) {
     const kit = new Kit(world)
     const logo = kit.logo({ size: 2.7, parts: [{ d: siStripe.path, top: '#635BFF', front: '#4B44D8', right: '#3932AE' }] })
-    kit.floor({ pattern: 'dots', line: '#0A2540', lineAlpha: 0.2, cell: 0.5, shadow: '#0A2540', shadowAlpha: 0.3 }, logo)
+    kit.floor({ pattern: 'dots', line: '#0A2540', lineAlpha: 0.2, cell: 0.5, shadow: '#0A2540', shadowAlpha: 0.13 }, logo)
     const marks = kit.marks(340)
     const streaks = kit.streaks(340)
     const drops = makeDrops(world, {
       count: 104,
       seed: 2903,
-      rect: [24, 420, 696, 852],
       periods: [5 / 3, 5 / 4, 5 / 2],
       speed: [7.4, 9.6],
       length: [0.6, 1.5],

@@ -18,7 +18,7 @@ export const DESIGN_H = 1080
 const VIEW_HEIGHT = 9.6 // world units from the top of the poster to the bottom
 const AZIMUTH = (20 * Math.PI) / 180
 const ELEVATION = (44 * Math.PI) / 180
-const ORIGIN_Y = 0.57 // where the floor's centre sits, as a share of the poster height
+const ORIGIN_Y = 0.595 // where the floor's centre sits, as a share of the poster height
 const MASK_EXTENT = 2.6 // the logo mask and shadow cover [-extent, extent] on x and z
 const MASK_SIZE = 384
 
@@ -370,7 +370,7 @@ export class Logo implements Disposable {
     if (!blur) throw new Error('Logo: no 2D context for the shadow')
     blur.fillStyle = '#000'
     blur.fillRect(0, 0, MASK_SIZE, MASK_SIZE)
-    blur.filter = `blur(${Math.round((0.1 + this.baseY * 0.16) * perUnit)}px)`
+    blur.filter = `blur(${Math.round((0.2 + this.baseY * 0.16) * perUnit)}px)`
     blur.drawImage(canvas, 0, 0)
 
     // The same texture carries a second picture in its green channel: the floor seen through the
@@ -468,9 +468,9 @@ export class Floor implements Disposable {
         uExtent: { value: MASK_EXTENT },
         uShadowColor: { value: new THREE.Vector3(...rgb(spec.shadow)) },
         uShadowAlpha: { value: spec.shadowAlpha },
-        uCast: { value: new THREE.Vector2(...(spec.cast ?? [0.5, 0.34])) },
+        uCast: { value: new THREE.Vector2(...(spec.cast ?? [0.32, 0.22])) },
         uGlow: { value: new THREE.Vector3(...rgb(spec.glow ?? '#000000')) },
-        uGlowAlpha: { value: spec.glow ? (spec.glowAlpha ?? 0.06) : 0 },
+        uGlowAlpha: { value: spec.glow ? (spec.glowAlpha ?? 0.03) : 0 },
         uWell: { value: new THREE.Vector3(...rgb(spec.well ?? '#000000')) },
         uWellAlpha: { value: spec.well ? (spec.wellAlpha ?? 0.8) : 0 },
         uLine: { value: new THREE.Vector3(...rgb(spec.line)) },
