@@ -42,7 +42,7 @@ export const meta: CardDef = {
     if (logo.holes.length < 2) throw new Error(`meta: expected two openings in the mark, found ${logo.holes.length}`)
     const wells: Hole[] = [logo.holes[0], logo.holes[logo.holes.length - 1]]
     // Each opening is a well: the floor inside it is dark, with nothing to land on.
-    kit.floor({ pattern: 'dots', line: '#1C2B33', lineAlpha: 0.2, cell: 0.5, shadow: '#1C2B33', shadowAlpha: 0.24, well: '#011F4B', wellAlpha: 0.92 }, logo)
+    kit.floor({ pattern: 'dots', line: '#1C2B33', lineAlpha: 0.2, cell: 0.5, shadow: '#1C2B33', shadowAlpha: 0.3, well: '#011F4B', wellAlpha: 0.92 }, logo)
     const marks = kit.marks(320)
     const streaks = kit.streaks(320)
     const span = warpSpan(RUSH, RUSHING, EASE, CALM, RATE)

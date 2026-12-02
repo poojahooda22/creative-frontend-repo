@@ -48,7 +48,7 @@ export const spotify: CardDef = {
   create(world) {
     const kit = new Kit(world)
     const logo = kit.logo({ size: 2.5, parts: [{ d: siSpotify.path, top: '#1ED760', front: '#17A84B', right: '#0F7E37' }] })
-    const floor = kit.floor({ pattern: 'none', line: '#F2F5F2', lineAlpha: 0, shadow: '#000000', shadowAlpha: 0.6 }, logo)
+    const floor = kit.floor({ pattern: 'none', line: '#F2F5F2', lineAlpha: 0, shadow: '#000000', shadowAlpha: 0.78, glow: '#F2F5F2', glowAlpha: 0.06 }, logo)
     const boxes = kit.boxes(BARS)
     const marks = kit.marks(320)
     const streaks = kit.streaks(320)
@@ -80,7 +80,7 @@ export const spotify: CardDef = {
         // The mark rises through the held beats and comes down on the drop.
         const lift = riser * 0.2 + hit * (isDrop ? 0.05 : 0.025)
         logo.group.position.y = lift
-        floor.shadowAlpha = 0.6 * (1 - riser * 0.55)
+        floor.shadowAlpha = 0.78 * (1 - riser * 0.55)
 
         for (let i = 0; i < BARS; i++) {
           const angle = (i / BARS) * TAU

@@ -63,6 +63,8 @@ Each file is 1080 by 1620, 60 frames a second, H.264 High profile, 5.000 s (the 
 - Ripples are no longer cut short when a drop restarts (see `rain.ts` above). This touched every card.
 - The series name "TOKEN RAIN · B-SIDES" was taken out of the middle of every card's header.
 - Cloudflare's square checkpoint, added in the rework above, was taken out again: only the challenge box marks where the rain waits.
+- Every logo now casts a shadow toward the front right, as the reference's do. The shadow used to sit directly under the slab, where the slab hid it. Dark cards also get a faint pool of light on the floor, so the shadow has something to darken.
+- Two labels were renamed to what the company is known for: Netflix from "Binge Front" to "Still Watching", Cloudflare from "Orange Cloud" to "Human Check" (its tag from "Proxied" to "Turnstile").
 - All nine files were recorded again after the last of these changes.
 
 ## Known gaps

@@ -28,9 +28,9 @@ export const cloudflare: CardDef = {
   meta: {
     slug: 'cloudflare',
     name: 'Cloudflare',
-    label: 'ORANGE CLOUD',
+    label: 'HUMAN CHECK',
     caption: 'Rain must verify it is human before landing.',
-    tag: '#F38020 · PROXIED',
+    tag: '#F38020 · TURNSTILE',
     swatch: ['#F38020'],
     theme: { bg: '#F5F6F7', ink: '#1F2023', rule: 'rgba(31,32,35,0.13)', accent: '#E8730F' },
   },
@@ -45,7 +45,7 @@ export const cloudflare: CardDef = {
         { d: wisp, top: '#FAAE40', front: '#DE9126', right: '#B87418' },
       ],
     })
-    kit.floor({ pattern: 'dots', line: '#1F2023', lineAlpha: 0.2, cell: 0.5, shadow: '#3A2A1A', shadowAlpha: 0.26 }, logo)
+    kit.floor({ pattern: 'dots', line: '#1F2023', lineAlpha: 0.2, cell: 0.5, shadow: '#3A2A1A', shadowAlpha: 0.3 }, logo)
     const marks = kit.marks(520)
     const streaks = kit.streaks(520)
     const drops = makeDrops(world, {

@@ -441,6 +441,11 @@ export interface FloorSpec {
   reach?: number
   shadow: string
   shadowAlpha: number
+  /** How far the shadow reaches across the floor on x and z. The light is behind and to the left. */
+  cast?: [number, number]
+  /** A faint pool of light round the slab. Dark cards need it, or the shadow has nothing to darken. */
+  glow?: string
+  glowAlpha?: number
   /** Colour of the floor seen through the logo's openings, when they should read as deep wells. */
   well?: string
   wellAlpha?: number
@@ -463,6 +468,9 @@ export class Floor implements Disposable {
         uExtent: { value: MASK_EXTENT },
         uShadowColor: { value: new THREE.Vector3(...rgb(spec.shadow)) },
         uShadowAlpha: { value: spec.shadowAlpha },
+        uCast: { value: new THREE.Vector2(...(spec.cast ?? [0.5, 0.34])) },
+        uGlow: { value: new THREE.Vector3(...rgb(spec.glow ?? '#000000')) },
+        uGlowAlpha: { value: spec.glow ? (spec.glowAlpha ?? 0.06) : 0 },
         uWell: { value: new THREE.Vector3(...rgb(spec.well ?? '#000000')) },
         uWellAlpha: { value: spec.well ? (spec.wellAlpha ?? 0.8) : 0 },
         uLine: { value: new THREE.Vector3(...rgb(spec.line)) },

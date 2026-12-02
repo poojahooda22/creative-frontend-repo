@@ -55,7 +55,7 @@ export const slack: CardDef = {
         },
       ],
     })
-    kit.floor({ pattern: 'dots', line: '#FBF7FB', lineAlpha: 0.14, cell: 0.5, shadow: '#0E0310', shadowAlpha: 0.6 }, logo)
+    kit.floor({ pattern: 'dots', line: '#FBF7FB', lineAlpha: 0.14, cell: 0.5, shadow: '#0E0310', shadowAlpha: 0.75, glow: '#FBF7FB', glowAlpha: 0.08 }, logo)
     const marks = kit.marks(420)
     const streaks = kit.streaks(420)
 

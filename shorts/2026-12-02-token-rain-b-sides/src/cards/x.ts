@@ -25,7 +25,7 @@ export const x: CardDef = {
   create(world) {
     const kit = new Kit(world)
     const logo = kit.logo({ size: 2.5, parts: [{ d: siX.path, top: '#F2F2F2', front: '#A9A9A9', right: '#717171' }] })
-    kit.floor({ pattern: 'grid', line: '#F2F2F2', lineAlpha: 0.06, shadow: '#000000', shadowAlpha: 0.7 }, logo)
+    kit.floor({ pattern: 'grid', line: '#F2F2F2', lineAlpha: 0.06, shadow: '#000000', shadowAlpha: 0.85, glow: '#F2F2F2', glowAlpha: 0.08 }, logo)
     const marks = kit.marks(360)
     const streaks = kit.streaks(360)
     const drops = makeDrops(world, {
