@@ -67,6 +67,7 @@ Each file is 1080 by 1620, 60 frames a second, H.264 High profile, 5.000 s (the 
 - Three labels were renamed to what the company is known for, in the reference's way of pairing a company word with a weather word: Netflix from "Binge Front" to "Binge Stream", Cloudflare from "Orange Cloud" to "Human Check" (its tag from "Proxied" to "Turnstile"), and X from "Formerly Rain" to "Formerly Twitter" (its tag from "Since 2023" to "Community Notes").
 - The cast shadows were then made much fainter, softer and shorter: the first version was too heavy.
 - The footer line, name and caption moved down 54 design pixels, so the margin under the caption equals the margin over the top bar. The scene's centre moved down 27 to keep the logo in the same place within the larger stage, and the area where rain may land grew to match.
+- Every logo is now centred between the top line and the bottom line: the middle of the slab sits on the midpoint of the two. It used to sit about 140 design pixels lower. The Netflix prompt and the Figma frame moved up to stay clear of it.
 - All nine files were recorded again after the last of these changes.
 
 ## Known gaps

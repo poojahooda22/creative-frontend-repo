@@ -18,7 +18,7 @@ export const DESIGN_H = 1080
 const VIEW_HEIGHT = 9.6 // world units from the top of the poster to the bottom
 const AZIMUTH = (20 * Math.PI) / 180
 const ELEVATION = (44 * Math.PI) / 180
-const ORIGIN_Y = 0.595 // where the floor's centre sits, as a share of the poster height
+const ORIGIN_Y = 0.484 // where the floor's centre sits, as a share of the poster height: it puts the slab's middle halfway between the two rules
 const MASK_EXTENT = 2.6 // the logo mask and shadow cover [-extent, extent] on x and z
 const MASK_SIZE = 384
 

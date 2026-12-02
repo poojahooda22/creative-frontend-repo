@@ -19,7 +19,7 @@ export interface Drop {
 }
 
 /** Where drops may land on the floor, in design pixels: left, top, right, bottom. It stops short of the footer. */
-export const LANDING: readonly [number, number, number, number] = [24, 447, 696, 904]
+export const LANDING: readonly [number, number, number, number] = [24, 326, 696, 800]
 
 export interface RainSpec {
   count: number

@@ -70,22 +70,22 @@ export const netflix: CardDef = {
         if (show <= 0.001) return
         const rise = (1 - outCubic(smooth(STOP - 0.1, STOP + 0.2, t))) * 10
         g.globalAlpha = show
-        text(g, 'Are you still watching?', 360, 300 + rise, { size: 25, weight: 600, color: '#F5F5F1', align: 'center', spacing: -0.3 })
+        text(g, 'Are you still watching?', 360, 212 + rise, { size: 25, weight: 600, color: '#F5F5F1', align: 'center', spacing: -0.3 })
 
         // "Continue" is pressed just before the rain starts again.
         const pressed = env(t, PRESS, PRESS + 0.07, PRESS + 0.12, PRESS + 0.3)
         const pop = outBack(smooth(STOP, STOP + 0.28, t))
         const w = 138 * (0.94 + 0.06 * pop) * (1 - 0.04 * pressed)
         const h = 40 * (0.94 + 0.06 * pop) * (1 - 0.04 * pressed)
-        roundRect(g, 284 - w / 2, 349 + rise - h / 2, w, h, 4)
+        roundRect(g, 284 - w / 2, 261 + rise - h / 2, w, h, 4)
         g.fillStyle = pressed > 0.5 ? '#C9C9C5' : '#F5F5F1'
         g.fill()
-        text(g, 'Continue', 284, 354.5 + rise, { size: 15, weight: 600, color: '#0C0B0B', align: 'center' })
-        roundRect(g, 372.5, 329.5 + rise, 127, 39, 4)
+        text(g, 'Continue', 284, 266.5 + rise, { size: 15, weight: 600, color: '#0C0B0B', align: 'center' })
+        roundRect(g, 372.5, 241.5 + rise, 127, 39, 4)
         g.strokeStyle = 'rgba(245,245,241,0.5)'
         g.lineWidth = 1
         g.stroke()
-        text(g, 'Exit', 436, 354.5 + rise, { size: 15, weight: 500, color: '#F5F5F1', align: 'center' })
+        text(g, 'Exit', 436, 266.5 + rise, { size: 15, weight: 500, color: '#F5F5F1', align: 'center' })
         g.globalAlpha = 1
       },
       look(t) {

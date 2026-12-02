@@ -17,7 +17,7 @@ const RIPPLE = 0.85
 const COLUMN = 32
 const ROW = 44
 const DASH = 20
-const FRAME: [number, number, number, number] = [92, 104, 628, 446]
+const FRAME: [number, number, number, number] = [92, 104, 628, 318]
 const FIRST_COLUMN = FRAME[0] + COLUMN / 2
 
 const WHITE = rgb('#F5F5F5')
@@ -40,7 +40,7 @@ function along(keys: Key[], t: number): [number, number] {
 
 const DESIGNER: Key[] = [
   [0, 566, 300],
-  [1.5, 318, 214],
+  [1.5, 318, 190],
   [DRAG, FRAME[0], FRAME[1]],
   [FRAMED, FRAME[2], FRAME[3]],
   [FREE, FRAME[2] + 6, FRAME[3] + 8],
@@ -168,7 +168,7 @@ export const figma: CardDef = {
           const spaced = env(t, SNAPPED - 0.1, SNAPPED + 0.12, FREE - 0.1, FREE + 0.08)
           if (spaced > 0.001) {
             g.globalAlpha = shown * spaced
-            for (const [mx, my] of [[FIRST_COLUMN + COLUMN * 3.5, 178], [FIRST_COLUMN + COLUMN * 10.5, 250], [FIRST_COLUMN + COLUMN * 6.5, 336]]) {
+            for (const [mx, my] of [[FIRST_COLUMN + COLUMN * 3.5, 170], [FIRST_COLUMN + COLUMN * 10.5, 226], [FIRST_COLUMN + COLUMN * 6.5, 278]]) {
               g.fillStyle = PINK
               g.fillRect(mx - 14, my - 0.5, 28, 1)
               g.fillRect(mx - 14, my - 4, 1, 8)
@@ -197,7 +197,7 @@ export const figma: CardDef = {
         }
         cursor(g, cx, cy, '#0ACF83', 'Mira')
         const drift = (t / 5) * TAU
-        cursor(g, 132 + 30 * Math.sin(drift), 768 + 20 * Math.sin(2 * drift + 1), '#A259FF', 'Kofi')
+        cursor(g, 132 + 30 * Math.sin(drift), 700 + 20 * Math.sin(2 * drift + 1), '#A259FF', 'Kofi')
       },
     }
   },
