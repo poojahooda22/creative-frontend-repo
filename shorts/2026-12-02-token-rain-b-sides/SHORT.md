@@ -7,7 +7,7 @@
 - **Technique:** three.js with one fixed orthographic camera; logos extruded from SVG path data; drops, ripples and bars as instanced quads refilled on the CPU every frame; a 2D canvas that composes the scene, the interface pieces and the type; every frame a pure function of loop time; H.264 files encoded in the page with WebCodecs.
 - **Skills used:** motion-design, short-craft, design-taste-frontend
 - **Credits:** The series idea and the card format (counter and colour tag in the header; brand, weather label and one line in the footer) are Leo's. His cards also carry a series name in the middle of the header; ours do not, so the credit to him has to be in the post text. Logo outlines for Netflix, Stripe, Spotify, Cloudflare, Meta and X come from Simple Icons 16.39 (CC0). The Figma mark is rebuilt from five shapes and the Slack mark from its published outline. Type is Geist and Geist Mono (SIL Open Font License). Every logo is a trademark of its owner; these cards are parody.
-- **Live:** not deployed
+- **Live:** [token-rain-b-sides.vercel.app](https://token-rain-b-sides.vercel.app)
 
 ## The eight cards
 
