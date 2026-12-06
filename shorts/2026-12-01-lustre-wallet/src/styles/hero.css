@@ -1,0 +1,385 @@
+/* Scene one: the fan of cards, the headline that resolves out of asterisks, the feature row.
+   Positions are sheet units measured on the reference (see SHORT.md). */
+
+.scene--hero {
+  background: var(--page);
+}
+
+/* A breath of pink low on the left and of blue high on the right, as in the reference. */
+.hero__haze {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(42% 46% at 34% 72%, rgb(255 214 232 / 0.42), transparent 70%),
+    radial-gradient(40% 50% at 88% 30%, rgb(214 226 255 / 0.5), transparent 70%);
+}
+
+/* ---- the cards: a picture the shape of the sheet, held to the right edge of the stage ---- */
+
+.hero__cards {
+  position: absolute;
+  right: 0;
+  top: var(--gutter-y);
+  width: calc(var(--sheet-w) * var(--u));
+  height: calc(var(--sheet-h) * var(--u));
+  pointer-events: none;
+}
+
+/* The fan arrives to the right of its place, lower and larger, and takes 2.7 s to settle, slowing
+   all the way. Followed on the reference frame by frame: the front card is still 13% of the sheet
+   from its place 0.8 s in, 10% at 1.0 s, 4.5% at 1.5 s and 1.4% at 2.0 s, a little over a quadratic
+   ease. The film supplies the fast arrival; this move carries the whole fan through the settle.
+   Once settled the cards stay still: they do not follow the pointer. */
+.hero__fan {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(28.8%, 16%, 0) scale(1.16);
+  transition: transform 900ms var(--ease-out);
+}
+
+.scene--hero[data-on='true'] .hero__fan {
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform 2700ms cubic-bezier(0.46, 1, 0.84, 1);
+}
+
+/* The fan's picture and its film frames reach above the sheet (HEADROOM in bake/cards.py), so the
+   front card's top corner, which rises above the sheet, is never cut off by their top edge while the
+   fan arrives from lower down, nor where the sheet starts below the top of the screen. Each stands
+   on the sheet's bottom edge at full width and takes its height from its own shape, so the part
+   above the sheet follows the pictures. (The canvas has the frames' shape once they are drawn.) */
+.film__frames,
+.film__still {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+}
+
+/* The hand-over from the film to the sharp still: the still fades in over the last frame, which
+   stays fully drawn underneath until the still is opaque, and only then goes. Fading both at once
+   let the page show through the cards half way: measured on the pictures, the cards were 28 of 255
+   lighter 80 ms in, a flash. */
+.film__still {
+  transition: opacity 260ms ease;
+}
+
+.film__frames[data-settled='true'] {
+  opacity: 0;
+  transition: opacity 120ms linear 260ms;
+}
+
+/* Not quite zero: at zero the browser would not draw the still at all, and would then have to
+   prepare this large picture at the very moment the film hands over to it. */
+.film__still[data-settled='false'] {
+  opacity: 0.004;
+}
+
+/* The second pair slides in from the corner after the fan has landed. Its picture cuts the pair
+   off at its right and bottom edges, so it is held to the screen's bottom right corner rather than
+   to the sheet: those edges are then the screen's own on any shape of screen. Before it arrives it
+   is all but invisible rather than absent, for the same reason as the still. */
+.hero__corner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(var(--sheet-w) * var(--u));
+  height: calc(var(--sheet-h) * var(--u));
+  pointer-events: none;
+  opacity: 0.004;
+  transform: translate3d(34%, 8%, 0);
+}
+
+.scene--hero[data-on='true'] .hero__corner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 1900ms cubic-bezier(0.16, 1, 0.3, 1) 800ms,
+    opacity 500ms ease 800ms;
+}
+
+/* ---- the words ---- */
+
+.hero__badge {
+  position: absolute;
+  left: var(--bar-side-in);
+  top: calc(529 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(22 * var(--u));
+  color: var(--ink-faint);
+  opacity: 0;
+  transition: opacity 500ms ease 150ms;
+}
+
+.hero__badge-mark {
+  width: calc(17 * var(--u));
+  --weight: 1.3;
+}
+
+.hero__badge span {
+  display: inline-flex;
+  align-items: center;
+  height: calc(36 * var(--u));
+  padding: 0 calc(30 * var(--u));
+  border: 1px solid rgb(255 255 255 / 0.9);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.35);
+  font-size: max(9px, calc(10.5 * var(--u)));
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.scene--hero[data-on='true'] .hero__badge {
+  opacity: 1;
+}
+
+.hero__headline {
+  position: absolute;
+  left: var(--bar-side-in);
+  top: calc(612 * var(--u));
+  font-size: calc(70 * var(--u));
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.042em;
+  white-space: nowrap;
+}
+
+.hero__line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.24em;
+  height: 1.1em;
+}
+
+.hero__word,
+.hero__wait,
+.hero__pill {
+  animation: hero-resolve 220ms var(--ease-out) both;
+}
+
+.hero__word.is-strong {
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+/* The asterisk that stands for the "o": the height of the small letters, in a softer colour. */
+.hero__letter {
+  display: inline-block;
+  width: 0.46em;
+  height: 0.46em;
+  margin: 0 0.02em;
+  vertical-align: 0.02em;
+  color: #9aa0b8;
+  --weight: 3.6;
+}
+
+.hero__wait {
+  display: inline-flex;
+  gap: 0.05em;
+  color: var(--ink-faint);
+  /* Lifts the asterisks to the middle of the small letters. */
+  position: relative;
+  top: -0.07em;
+}
+
+.hero__wait svg {
+  width: 0.36em;
+  height: 0.36em;
+  --weight: 1.8;
+}
+
+.hero__wait.is-strong {
+  color: var(--ink);
+}
+
+.hero__wait.is-strong svg {
+  --weight: 3.4;
+}
+
+.hero__pill {
+  display: block;
+  width: calc(358 * var(--u));
+  height: calc(37 * var(--u));
+  margin-left: calc(18 * var(--u));
+  margin-bottom: calc(2 * var(--u));
+  border-radius: 999px;
+  overflow: hidden;
+  transform-origin: left center;
+  animation-name: hero-pill;
+  animation-duration: 520ms;
+}
+
+.hero__pill img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes hero-resolve {
+  from {
+    opacity: 0.2;
+    filter: blur(5px);
+  }
+}
+
+@keyframes hero-pill {
+  from {
+    clip-path: inset(0 100% 0 0 round 999px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 999px);
+  }
+}
+
+/* ---- the feature row ---- */
+
+.hero__foot {
+  position: absolute;
+  left: var(--bar-side-in);
+  top: calc(857 * var(--u));
+  height: calc(54 * var(--u));
+  display: flex;
+  align-items: center;
+}
+
+.hero__down {
+  height: 100%;
+  width: calc(27 * var(--u));
+  color: var(--ink);
+  opacity: 0;
+}
+
+.hero__features {
+  display: flex;
+  gap: calc(34 * var(--u));
+  margin-left: calc(87 * var(--u));
+  overflow: hidden;
+}
+
+.hero__features li {
+  display: flex;
+  align-items: center;
+  gap: calc(20 * var(--u));
+  font-size: max(10px, calc(16.5 * var(--u)));
+  font-weight: 400;
+  line-height: 1.42;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #3b3c46;
+  white-space: nowrap;
+  transform: translateY(110%);
+}
+
+.hero__feature-icon {
+  width: calc(50 * var(--u));
+  height: calc(50 * var(--u));
+}
+
+.scene--hero[data-on='true'] .hero__features li {
+  transform: none;
+  transition: transform 700ms var(--ease-out);
+}
+
+.scene--hero[data-on='true'] .hero__features li:nth-child(1) { transition-delay: 700ms; }
+.scene--hero[data-on='true'] .hero__features li:nth-child(2) { transition-delay: 790ms; }
+.scene--hero[data-on='true'] .hero__features li:nth-child(3) { transition-delay: 880ms; }
+
+.scene--hero[data-on='true'] .hero__down {
+  opacity: 1;
+  transition: opacity 600ms ease 650ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__fan,
+  .hero__corner,
+  .hero__badge,
+  .hero__features li,
+  .hero__down {
+    transition: none !important;
+  }
+
+  .hero__word,
+  .hero__wait,
+  .hero__pill {
+    animation: none;
+  }
+}
+
+/* ---- upright phones: the cards above, the words below ---- */
+
+@media (max-aspect-ratio: 4 / 5) {
+  .hero__cards {
+    right: calc(-72 * var(--u));
+    top: calc(var(--gutter-y) + 64 * var(--u));
+    width: calc(560 * var(--u));
+    height: calc(400 * var(--u));
+  }
+
+  /* The pair peeks in at the screen's bottom right corner, under the feature row: it fills the
+     picture's bottom right 30% by 50%, so it reaches 114 units up from the bottom and 97 in. */
+  .hero__corner {
+    width: calc(321 * var(--u));
+    height: calc(229 * var(--u));
+  }
+
+  .hero__badge {
+    left: var(--bar-side-in);
+    top: calc(438 * var(--u));
+    gap: calc(10 * var(--u));
+  }
+
+  .hero__badge-mark {
+    width: calc(13 * var(--u));
+  }
+
+  .hero__badge span {
+    height: calc(26 * var(--u));
+    padding: 0 calc(14 * var(--u));
+  }
+
+  .hero__headline {
+    left: var(--bar-side-in);
+    top: calc(480 * var(--u));
+    width: calc(342 * var(--u));
+    font-size: calc(43 * var(--u));
+  }
+
+  .hero__line {
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  .hero__pill {
+    width: calc(104 * var(--u));
+    height: calc(23 * var(--u));
+    margin-left: calc(4 * var(--u));
+  }
+
+  .hero__foot {
+    left: var(--bar-side-in);
+    top: calc(676 * var(--u));
+    height: calc(36 * var(--u));
+  }
+
+  .hero__down {
+    display: none;
+  }
+
+  .hero__features {
+    margin-left: 0;
+    gap: calc(12 * var(--u));
+  }
+
+  .hero__features li {
+    gap: calc(8 * var(--u));
+    font-size: max(9.5px, calc(10 * var(--u)));
+  }
+
+  .hero__feature-icon {
+    width: calc(30 * var(--u));
+    height: calc(30 * var(--u));
+  }
+}

@@ -1,0 +1,570 @@
+/* The app screens. Lengths are shares of the screen's own width (cqw): a screen is 100cqw wide. */
+
+.screen {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.screen__sheet {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  font-family: var(--sans);
+}
+
+/* ---- shared pieces ---- */
+
+.status {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 15cqw;
+}
+
+.status__time {
+  position: absolute;
+  left: 9cqw;
+  top: 5.2cqw;
+  font-size: 4.4cqw;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.status__island {
+  position: absolute;
+  left: 50%;
+  top: 3.4cqw;
+  width: 31cqw;
+  height: 9.2cqw;
+  margin-left: -15.5cqw;
+  border-radius: 5cqw;
+  background: #000;
+}
+
+.status__icons {
+  position: absolute;
+  right: 8cqw;
+  top: 6cqw;
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+}
+
+.status__signal {
+  width: 4.4cqw;
+  height: 3cqw;
+  background: linear-gradient(90deg, currentColor 0 18%, transparent 18% 27%, currentColor 27% 45%, transparent 45% 54%, currentColor 54% 72%, transparent 72% 81%, currentColor 81%);
+  clip-path: polygon(0 100%, 0 62%, 22% 62%, 22% 44%, 50% 44%, 50% 24%, 76% 24%, 76% 0, 100% 0, 100% 100%);
+}
+
+.status__wifi {
+  width: 4cqw;
+  height: 3cqw;
+  background: currentColor;
+  clip-path: polygon(50% 100%, 0 30%, 18% 12%, 50% 0, 82% 12%, 100% 30%);
+}
+
+.status__battery {
+  width: 6.4cqw;
+  height: 3.1cqw;
+  border-radius: 0.9cqw;
+  background: currentColor;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.8cqw;
+  height: 15cqw;
+  padding: 0 6.6cqw 0 5.6cqw;
+  border: 0.35cqw solid #c9c7cf;
+  border-radius: 7.5cqw;
+  font-size: 5.5cqw;
+  color: #6b6972;
+  white-space: nowrap;
+}
+
+.pill--round {
+  width: 15cqw;
+  padding: 0;
+}
+
+.pill__icon {
+  width: 5.2cqw;
+  height: 5.2cqw;
+  color: #2a2930;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.4cqw;
+  height: 14.6cqw;
+  padding: 0 5.4cqw 0 1.5cqw;
+  border: 0.3cqw solid #2b2b30;
+  border-radius: 7.3cqw;
+  font-size: 5cqw;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  flex: none;
+}
+
+.chip--round {
+  width: 14.6cqw;
+  padding: 0;
+  justify-content: center;
+  border-color: transparent;
+  background: #1b1b1f;
+}
+
+.chip__icon {
+  width: 6.4cqw;
+  height: 6.4cqw;
+  color: #77767f;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 11.6cqw;
+  height: 11.6cqw;
+  border-radius: 50%;
+  font-size: 5cqw;
+  font-weight: 600;
+  color: #fff;
+  flex: none;
+}
+
+.avatar--photo {
+  display: block;
+  object-fit: cover;
+}
+
+.avatar--rose { background: radial-gradient(circle at 32% 28%, #ffc0d6, #f0568f 58%, #a8306a); }
+.avatar--slate { background: radial-gradient(circle at 32% 28%, #e4e6ee, #8d92a6 58%, #4a4e62); }
+.avatar--sky { background: radial-gradient(circle at 32% 28%, #cfe6ff, #5b9bf5 58%, #2a55c8); }
+.avatar--amber { background: radial-gradient(circle at 32% 28%, #ffe2b0, #ff9d2e 58%, #c85a10); }
+
+/* ---- the wallet screen: the phone on the wall ---- */
+
+/* The sheet is as tall as the glass of the phone: the merge mark ends exactly at its foot. */
+.wallet .screen__sheet {
+  height: 185.5cqw;
+  background: #060607;
+  color: #17171c;
+}
+
+.wallet__top {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 82cqw;
+  background: #f3f1f6;
+}
+
+.wallet .status {
+  color: #17171c;
+}
+
+.wallet__actions {
+  position: absolute;
+  top: 30cqw;
+  left: 5cqw;
+  display: flex;
+  gap: 3.2cqw;
+}
+
+.wallet__cards {
+  position: absolute;
+  top: 55cqw;
+  left: 4.8cqw;
+  display: flex;
+  gap: 3.8cqw;
+  transform: translateX(calc(var(--index, 0) * -77.5cqw));
+  transition: transform var(--glide, 900ms) var(--glide-ease, var(--ease-out));
+}
+
+.wallet__cards .card {
+  width: 73.7cqw;
+  filter: drop-shadow(0 1.6cqw 3cqw rgb(20 16 40 / 0.16));
+}
+
+/* How the cards arrive, as in the reference: the first card comes down into the phone from above,
+   turning level as it lands, as if it had dropped out of the hero's fan; then the row slides to
+   its place and the next card follows it in from the right. `--rail-delay` holds the row back for
+   that drop; the carousel's own moves set it to zero. */
+.wallet__cards {
+  transition-delay: var(--rail-delay, 300ms);
+}
+
+.wallet__cards .card {
+  transition:
+    transform 440ms cubic-bezier(0.22, 0.8, 0.24, 1) 180ms,
+    opacity 200ms linear 180ms;
+}
+
+.wallet__cards .card:not(:first-child) {
+  transition: opacity 320ms linear 420ms;
+}
+
+/* The row of buttons comes down after the card has landed. */
+.wallet__actions {
+  transition:
+    transform 360ms cubic-bezier(0.22, 0.8, 0.24, 1) 450ms,
+    opacity 220ms linear 450ms;
+}
+
+.wallet[data-entered='false'] .wallet__actions {
+  transform: translateY(-14cqw);
+  opacity: 0;
+  transition-duration: 0s;
+  transition-delay: 0s;
+}
+
+.wallet[data-entered='false'] .wallet__cards {
+  transform: translateX(24cqw);
+  transition-duration: 0s;
+  transition-delay: 0s;
+}
+
+.wallet[data-entered='false'] .wallet__cards .card {
+  opacity: 0;
+  transition-duration: 0s;
+  transition-delay: 0s;
+}
+
+.wallet[data-entered='false'] .wallet__cards .card:first-child {
+  transform: translateY(-64cqw) rotate(-10deg) scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wallet__cards,
+  .wallet__cards .card,
+  .wallet__actions {
+    transition: none;
+  }
+}
+
+.wallet__heading {
+  position: absolute;
+  top: 112cqw;
+  left: 5.8cqw;
+  font-size: 6.3cqw;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+
+.wallet__people {
+  position: absolute;
+  top: 125.5cqw;
+  left: 5.4cqw;
+  display: flex;
+  gap: 3cqw;
+}
+
+.wallet__rule {
+  position: absolute;
+  top: 147.5cqw;
+  inset-inline: 0;
+  height: 0.25cqw;
+  background: #232327;
+}
+
+.wallet__glow {
+  position: absolute;
+  top: 142cqw;
+  left: 44cqw;
+  width: 66cqw;
+  height: 50cqw;
+  background: radial-gradient(closest-side, rgb(230 30 18 / 0.5), transparent);
+}
+
+.wallet__merge {
+  position: absolute;
+  top: 149cqw;
+  left: 17.75cqw;
+  width: 64.5cqw;
+}
+
+/* ---- the activity screen: the dark phone on the concrete ---- */
+
+.activity .screen__sheet {
+  height: 216.4cqw;
+  background: #070708;
+  color: #fff;
+}
+
+.activity__heading {
+  position: absolute;
+  top: 21cqw;
+  left: 6.5cqw;
+  right: 6.5cqw;
+  display: flex;
+  align-items: center;
+  gap: 2.4cqw;
+  font-size: 6.6cqw;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.activity__heading--planned {
+  top: 100cqw;
+}
+
+.activity__heading--list {
+  top: 168cqw;
+}
+
+.activity__arrow {
+  width: 5.4cqw;
+  height: 5.4cqw;
+}
+
+.activity__stats {
+  position: absolute;
+  top: 35cqw;
+  left: 6.5cqw;
+  right: 6.5cqw;
+  display: flex;
+  align-items: flex-start;
+  gap: 7cqw;
+}
+
+.activity__stats p {
+  display: grid;
+  gap: 0.6cqw;
+}
+
+.activity__stats b {
+  font-size: 7.4cqw;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+.activity__stats p span,
+.activity__bars em,
+.plan em,
+.activity__rows em {
+  font-size: 3cqw;
+  font-style: normal;
+  color: #8a8992;
+}
+
+.activity__range {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2cqw;
+  height: 9cqw;
+  padding: 0 3cqw 0 4cqw;
+  border-radius: 4.5cqw;
+  background: #18181c;
+  font-size: 3.4cqw;
+  font-weight: 400;
+  color: #b6b5be;
+}
+
+.activity__chevron {
+  width: 3.6cqw;
+  height: 3.6cqw;
+}
+
+.activity__bars {
+  position: absolute;
+  top: 55cqw;
+  left: 7.5cqw;
+  right: 7.5cqw;
+  height: 38cqw;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.activity__bars span {
+  display: grid;
+  justify-items: center;
+  gap: 2cqw;
+  width: 9cqw;
+}
+
+.activity__bars i {
+  width: 100%;
+  height: calc(var(--h) * 31cqw);
+  border-radius: 1.1cqw;
+  background: #fff;
+}
+
+.activity__planned {
+  position: absolute;
+  top: 112cqw;
+  left: 6cqw;
+  right: 3cqw;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3cqw;
+}
+
+.plan {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.4cqw;
+  height: 14.6cqw;
+  padding: 0 4.6cqw 0 1.6cqw;
+  border: 0.3cqw solid #2b2b30;
+  border-radius: 7.3cqw;
+}
+
+.plan > span {
+  display: grid;
+  gap: 0.3cqw;
+}
+
+.plan b {
+  font-size: 3.6cqw;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.plan__mark {
+  width: 11.2cqw;
+  height: 11.2cqw;
+  border-radius: 50%;
+  flex: none;
+}
+
+.plan__mark--white { background: #17171b; }
+.plan__mark--green { background: #1fd35f; }
+.plan__mark--pink { background: #f0438b; }
+
+.plan__mark--wheel { background-image: conic-gradient(from 20deg, #fff 0 12%, transparent 12% 25%, #fff 25% 37%, transparent 37% 50%, #fff 50% 62%, transparent 62% 75%, #fff 75% 87%, transparent 87%); background-size: 56% 56%; background-position: center; background-repeat: no-repeat; }
+.plan__mark--waves { background-image: repeating-linear-gradient(170deg, transparent 0 16%, #06210f 16% 24%); background-size: 56% 46%; background-position: center; background-repeat: no-repeat; }
+.plan__mark--dot { background-image: radial-gradient(circle, #ffd3e4 0 22%, transparent 24%); }
+.plan__mark--play { background-image: conic-gradient(from 240deg at 50% 50%, #fff 0 60deg, transparent 60deg); background-size: 50% 50%; background-position: 58% center; background-repeat: no-repeat; }
+
+.activity__rows {
+  position: absolute;
+  top: 182cqw;
+  left: 6cqw;
+  right: 6.5cqw;
+  display: grid;
+  gap: 5cqw;
+}
+
+.activity__rows p {
+  display: flex;
+  align-items: center;
+  gap: 3.4cqw;
+}
+
+.activity__rows p > span {
+  display: grid;
+  gap: 0.5cqw;
+}
+
+.activity__rows b {
+  font-size: 4.4cqw;
+  font-weight: 500;
+}
+
+.activity__rows strong {
+  margin-left: auto;
+  font-size: 4.2cqw;
+  font-weight: 600;
+  font-style: italic;
+}
+
+/* ---- the balance screen: the light phone ---- */
+
+.balance .screen__sheet {
+  height: 216.4cqw;
+  background: #f4f2f6;
+  color: #17171c;
+}
+
+.balance__hello {
+  position: absolute;
+  top: 21cqw;
+  left: 6.5cqw;
+  right: 6.5cqw;
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+}
+
+.balance__hello p {
+  display: grid;
+  font-size: 3.9cqw;
+  color: #77757f;
+}
+
+.balance__hello b {
+  font-size: 4.5cqw;
+  font-weight: 600;
+  color: #17171c;
+}
+
+.balance__tools {
+  margin-left: auto;
+  display: flex;
+  gap: 3cqw;
+}
+
+.balance__tools i {
+  width: 6.4cqw;
+  height: 6.4cqw;
+  border: 0.4cqw solid #55535c;
+  border-radius: 50%;
+}
+
+.balance__tools i:last-child {
+  border-radius: 1.6cqw;
+  border-style: dotted;
+}
+
+.balance__label {
+  position: absolute;
+  top: 43cqw;
+  left: 7cqw;
+  font-size: 4.2cqw;
+  color: #8d8b96;
+}
+
+.balance__figure {
+  position: absolute;
+  top: 48.5cqw;
+  left: 6.4cqw;
+  font-size: 15.4cqw;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.balance__actions {
+  position: absolute;
+  top: 73cqw;
+  left: 6cqw;
+  display: flex;
+  gap: 3.2cqw;
+}
+
+.balance__card {
+  position: absolute;
+  top: 98cqw;
+  left: 5cqw;
+  right: 5cqw;
+  height: 130cqw;
+  padding: 7cqw;
+  border-radius: 8cqw;
+  background: linear-gradient(160deg, #dbe8fa, #c4d8f4);
+}
+
+.balance__card span {
+  font-family: var(--mono);
+  font-style: italic;
+  font-size: 5cqw;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #46587a;
+}

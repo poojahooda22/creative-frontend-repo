@@ -1,0 +1,26 @@
+/* The square picture and the panel in it, placed as in the reference video: on a 720 pixel square
+   the site fills columns 17 to 702 and rows 114 to 603. */
+
+.frame {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  background: var(--backdrop);
+}
+
+.frame__square {
+  position: relative;
+  width: min(100vw, 100vh);
+  aspect-ratio: 1;
+}
+
+.frame__site {
+  position: absolute;
+  left: 2.36%;
+  top: 15.83%;
+  width: 95.14%;
+  height: 67.92%;
+  border: 0;
+  background: var(--page);
+  box-shadow: 0 3.4vmin 6vmin rgb(52 56 84 / 0.09);
+}

@@ -1,0 +1,164 @@
+/* The pinned stage, the scenes stacked on it, and the bar every scene carries. */
+
+.story {
+  position: relative;
+  /* 6.6 screens of scrolling, plus the screen the stage itself fills. Keep in step with SCREENS. */
+  height: 760vh;
+  height: 760lvh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  background: var(--page);
+  /* Scenes measure the stage itself, so a scrollbar beside the page does not skew the layout. */
+  container-type: size;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: transform;
+
+  /* One unit of the sheet, and the margins left over when the sheet is fitted to the stage. */
+  --u: min(100cqw / var(--sheet-w), var(--screen-h) / var(--sheet-h));
+  --gutter-x: calc((100cqw - var(--sheet-w) * var(--u)) / 2);
+  --gutter-y: calc((var(--screen-h) - var(--sheet-h) * var(--u)) / 2);
+  /* The bar's side margin measured from inside the sheet, for content that lines up with the logo. */
+  --bar-side-in: calc(var(--bar-side) - var(--gutter-x));
+}
+
+.scene[data-shown='false'] {
+  visibility: hidden;
+}
+
+.scene__body {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+/* The sheet: the 1400 by 1000 drawing, centred. Scenes place their parts on it in units. */
+.sheet {
+  position: absolute;
+  left: var(--gutter-x);
+  top: var(--gutter-y);
+  width: calc(var(--sheet-w) * var(--u));
+  height: calc(var(--sheet-h) * var(--u));
+}
+
+/* ---- the bar ---- */
+
+.nav {
+  position: absolute;
+  z-index: 5;
+  left: var(--bar-side);
+  right: var(--bar-side);
+  top: var(--bar-top);
+  height: calc(47 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink);
+}
+
+.nav--dark {
+  color: #fff;
+}
+
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  font-size: calc(24 * var(--u));
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.nav__mark {
+  width: calc(21 * var(--u));
+  opacity: 0.55;
+}
+
+/* The Waitlist pill. On hover it fills the way Cuberto's buttons do (RollLabel, roll.css): ink rising
+   on the light bar, white on the dark one, the label rolling over in the other colour. */
+.nav__button {
+  height: calc(47 * var(--u));
+  min-height: 32px;
+  padding: 0 calc(33 * var(--u));
+  border-radius: 999px;
+  border: 1px solid rgb(29 30 37 / 0.08);
+  background: rgb(255 255 255 / 0.55);
+  font-size: max(12px, calc(14 * var(--u)));
+  font-weight: 500;
+  --roll-fill: #1d1e25;
+  --roll-ink: #fff;
+  transition: scale 300ms ease, background-color 200ms ease, border-color 200ms ease;
+}
+
+.nav--dark .nav__button {
+  border-color: rgb(255 255 255 / 0.28);
+  background: rgb(8 8 10 / 0.35);
+  --roll-fill: #fff;
+  --roll-ink: #1d1e25;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .nav__button:hover {
+    scale: 1.02 1;
+    transition: scale 600ms cubic-bezier(0.34, 5.56, 0.64, 1), background-color 200ms ease, border-color 200ms ease;
+  }
+}
+
+.nav__button:active {
+  scale: 0.97;
+  transition: scale 160ms var(--ease-out);
+}
+
+/* ---- reduced motion: the scenes become a plain column, nothing is pinned ---- */
+
+.story--static {
+  height: auto;
+}
+
+.story--static .stage {
+  position: static;
+  height: auto;
+  overflow: visible;
+  container-type: inline-size;
+}
+
+.story--static .scene {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+}
+
+/* ---- upright phones: the 390 by 844 sheet ---- */
+
+@media (max-aspect-ratio: 4 / 5) {
+  .nav {
+    left: var(--bar-side);
+    right: var(--bar-side);
+    top: var(--bar-top);
+    height: calc(36 * var(--u));
+  }
+
+  .nav__brand {
+    gap: calc(7 * var(--u));
+    font-size: calc(21 * var(--u));
+  }
+
+  .nav__mark {
+    width: calc(17 * var(--u));
+  }
+
+  .nav__button {
+    height: calc(36 * var(--u));
+    padding: 0 calc(18 * var(--u));
+  }
+}

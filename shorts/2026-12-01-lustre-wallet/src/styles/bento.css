@@ -1,0 +1,454 @@
+/* Scene three: the tile grid. Tile places are sheet units measured on the reference, in its first
+   layout (a) and its second (b). Only the outer columns change between the two. */
+
+.scene--bento {
+  background: var(--page);
+}
+
+/* The dark backdrop that rises behind the tiles before the waitlist picture covers them. It stops
+   under the bar, as in the reference. */
+.bento__under {
+  position: absolute;
+  inset: calc(var(--gutter-y) + 110 * var(--u)) 0 0;
+  background: #060607;
+  will-change: transform;
+}
+
+.bento {
+  position: absolute;
+  inset: 0;
+}
+
+.tile {
+  position: absolute;
+  overflow: hidden;
+  --r: calc(42 * var(--u));
+  border-radius: var(--r);
+  background: #e9ebf3;
+  color: #fff;
+  transition:
+    top 560ms var(--ease-in-out),
+    height 560ms var(--ease-in-out);
+
+  /* Before the scene's cue there is nothing to see. */
+  opacity: 0;
+}
+
+/* On the cue each tile opens from a smaller window onto itself. It is an animation, not a
+   lasting style, so no clip is left on the tile for the reshaping that follows to pay for. */
+.scene--bento[data-on='true'] .tile {
+  opacity: 1;
+  animation: tile-open 760ms var(--ease-out) calc(var(--i) * 55ms) backwards;
+  transition:
+    top 560ms var(--ease-in-out),
+    height 560ms var(--ease-in-out),
+    opacity 420ms ease calc(var(--i) * 55ms);
+}
+
+@keyframes tile-open {
+  from {
+    clip-path: inset(21% 21% 21% 21% round var(--r));
+  }
+  to {
+    clip-path: inset(0 0 0 0 round var(--r));
+  }
+}
+
+/* A tile is darkened by a sheet over its picture: fading a sheet is cheaper than a filter. */
+.tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 560ms var(--ease-in-out);
+}
+
+.tile__picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    transform 560ms var(--ease-in-out),
+    object-position 560ms var(--ease-in-out);
+}
+
+.tile__words {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  transition: transform 560ms var(--ease-in-out), color 600ms ease;
+}
+
+.tile__words b {
+  font-weight: 650;
+}
+
+/* ---- column one ---- */
+
+.tile--partners {
+  left: calc(74 * var(--u));
+  top: calc(159 * var(--u));
+  width: calc(357 * var(--u));
+  height: calc(252 * var(--u));
+  background: #1466a8;
+}
+
+/* The picture is the tile's tall shape and hangs from its top edge, so the stairs stay where they are
+   while the tile grows down, as in the reference. */
+.tile--partners .tile__picture {
+  object-position: 50% 0%;
+}
+
+.tile--partners .tile__words {
+  left: calc(49 * var(--u));
+  top: calc(52 * var(--u));
+  display: grid;
+  font-size: calc(28.5 * var(--u));
+  line-height: 1.16;
+  color: #dbe7ff;
+}
+
+.tile--partners .tile__figure {
+  font-size: calc(75 * var(--u));
+  line-height: 1;
+  margin-bottom: calc(10 * var(--u));
+  letter-spacing: -0.04em;
+}
+
+.tile--planned {
+  left: calc(74 * var(--u));
+  top: calc(444 * var(--u));
+  width: calc(357 * var(--u));
+  height: calc(485 * var(--u));
+  background: #0a0a0c;
+}
+
+/* The picture hangs from the tile's bottom edge, which stays put: when the tile shortens from the top,
+   the phone does not move, as in the reference. */
+.tile--planned .tile__picture {
+  object-position: 50% 100%;
+}
+
+.tile--planned .tile__words {
+  left: calc(47 * var(--u));
+  top: calc(58 * var(--u));
+  display: grid;
+  font-size: calc(34.5 * var(--u));
+  line-height: 1.18;
+}
+
+/* ---- column two ---- */
+
+.tile--studio,
+.tile--helper {
+  left: calc(462 * var(--u));
+  width: calc(469 * var(--u));
+  --r: calc(50 * var(--u));
+}
+
+.tile--studio {
+  top: calc(159 * var(--u));
+  height: calc(148 * var(--u));
+}
+
+.tile--helper {
+  top: calc(780 * var(--u));
+  height: calc(149 * var(--u));
+  color: #2a48c4;
+}
+
+.tile--studio .tile__words,
+.tile--helper .tile__words {
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.24em;
+  font-size: calc(32 * var(--u));
+}
+
+.tile--phone {
+  left: calc(462 * var(--u));
+  top: calc(338 * var(--u));
+  width: calc(469 * var(--u));
+  height: calc(410 * var(--u));
+  background: #060607;
+}
+
+/* The same wall as in the scene before, at three quarters of its size. */
+.tile__wall {
+  position: absolute;
+  left: calc(-665 * var(--u));
+  top: calc(-230 * var(--u));
+  width: calc(1800 * var(--u));
+  max-width: none;
+}
+
+.tile__phone {
+  --pw: calc(372.3 * var(--u));
+  left: calc(48.4 * var(--u));
+  top: calc(-127.5 * var(--u));
+}
+
+/* ---- column three ---- */
+
+.tile--people {
+  left: calc(962 * var(--u));
+  top: calc(159 * var(--u));
+  width: calc(364 * var(--u));
+  height: calc(471 * var(--u));
+  background: #55585f;
+}
+
+/* The picture is a fifth wider than the tile and hangs from its top edge. In the first layout its
+   left fifth is off the tile, so the phone is large in the upper right; in the second it slides
+   right, and the words at the top left stay on bare concrete. */
+.tile--people .tile__picture {
+  left: -20%;
+  width: 120%;
+  object-position: 50% 0%;
+}
+
+.tile--people .tile__words {
+  left: calc(44 * var(--u));
+  top: calc(330 * var(--u));
+  display: grid;
+  font-size: calc(27 * var(--u));
+  line-height: 1.2;
+}
+
+.tile--people .tile__figure {
+  font-size: calc(62 * var(--u));
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.tile--insight {
+  left: calc(962 * var(--u));
+  top: calc(661 * var(--u));
+  width: calc(364 * var(--u));
+  height: calc(268 * var(--u));
+  background: #f0d4ce;
+  color: #8b8189;
+}
+
+/* The picture is the tall layout's shape; the short layout shows its foot, where the shapes stand. */
+.tile--insight .tile__picture {
+  object-position: 50% 100%;
+}
+
+.tile--insight .tile__words {
+  left: calc(45 * var(--u));
+  top: calc(52 * var(--u));
+  font-size: calc(42 * var(--u));
+}
+
+/* ---- the second layout ---- */
+
+.bento[data-layout='b'] .tile--partners {
+  height: calc(486 * var(--u));
+}
+
+/* Measured: every colour of the tall layout is the short layout's at 0.54. */
+.tile--partners::after {
+  background: #000;
+}
+
+.bento[data-layout='b'] .tile--partners::after {
+  opacity: 0.46;
+}
+
+.bento[data-layout='b'] .tile--partners .tile__words {
+  transform: translateY(calc(232 * var(--u)));
+}
+
+.bento[data-layout='b'] .tile--planned {
+  top: calc(675 * var(--u));
+  height: calc(254 * var(--u));
+}
+
+/* The render already has the reference's tones in the first layout; the sheet only deepens the second. */
+.tile--planned::after {
+  background: #000;
+}
+
+.bento[data-layout='b'] .tile--planned::after {
+  opacity: 0.5;
+}
+
+.bento[data-layout='b'] .tile--planned .tile__words {
+  transform: translateY(calc(60 * var(--u)));
+}
+
+.bento[data-layout='b'] .tile--people {
+  height: calc(257 * var(--u));
+}
+
+.bento[data-layout='b'] .tile--people .tile__picture {
+  transform: translateX(16.667%);
+}
+
+/* The concrete is pale in the sun: a thin dark sheet keeps the white words readable on it. */
+.tile--people::after {
+  background: #17181c;
+  opacity: 0.2;
+}
+
+.bento[data-layout='b'] .tile--people .tile__words {
+  transform: translateY(calc(-268 * var(--u)));
+}
+
+.bento[data-layout='b'] .tile--insight {
+  top: calc(446 * var(--u));
+  height: calc(483 * var(--u));
+  color: #fff;
+}
+
+.tile--insight::after {
+  background: #5a4f59;
+}
+
+.bento[data-layout='b'] .tile--insight::after {
+  opacity: 0.42;
+}
+
+.bento[data-layout='b'] .tile--insight .tile__words {
+  transform: translateY(calc(22 * var(--u)));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .tile::after,
+  .tile__picture,
+  .tile__words {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .bento__under {
+    display: none;
+  }
+}
+
+/* ---- upright phones: two columns that trade places, three wide tiles under them ---- */
+
+@media (max-aspect-ratio: 4 / 5) {
+  .bento__under {
+    inset: calc(var(--gutter-y) + 70 * var(--u)) 0 0;
+  }
+
+  .tile,
+  .tile--studio,
+  .tile--helper {
+    --r: calc(24 * var(--u));
+  }
+
+  .tile--partners,
+  .tile--planned {
+    left: calc(16 * var(--u));
+    width: calc(171 * var(--u));
+  }
+
+  .tile--people,
+  .tile--insight {
+    left: calc(203 * var(--u));
+    width: calc(171 * var(--u));
+  }
+
+  .tile--partners,
+  .tile--people {
+    top: calc(92 * var(--u));
+  }
+
+  .tile--partners { height: calc(128 * var(--u)); }
+  .tile--planned { top: calc(232 * var(--u)); height: calc(250 * var(--u)); }
+  .tile--people { height: calc(250 * var(--u)); }
+  .tile--insight { top: calc(354 * var(--u)); height: calc(128 * var(--u)); }
+
+  .bento[data-layout='b'] .tile--partners { height: calc(250 * var(--u)); }
+  .bento[data-layout='b'] .tile--planned { top: calc(354 * var(--u)); height: calc(128 * var(--u)); }
+  .bento[data-layout='b'] .tile--people { height: calc(128 * var(--u)); }
+  .bento[data-layout='b'] .tile--insight { top: calc(232 * var(--u)); height: calc(250 * var(--u)); }
+
+  .tile--studio,
+  .tile--phone,
+  .tile--helper {
+    left: calc(16 * var(--u));
+    width: calc(358 * var(--u));
+  }
+
+  .tile--studio { top: calc(494 * var(--u)); height: calc(66 * var(--u)); }
+  .tile--phone { top: calc(572 * var(--u)); height: calc(176 * var(--u)); }
+  .tile--helper { top: calc(760 * var(--u)); height: calc(66 * var(--u)); }
+
+  .tile--partners .tile__words {
+    left: calc(20 * var(--u));
+    top: calc(18 * var(--u));
+    font-size: calc(15 * var(--u));
+  }
+
+  .tile--partners .tile__figure {
+    font-size: calc(40 * var(--u));
+    margin-bottom: calc(4 * var(--u));
+  }
+
+  .bento[data-layout='b'] .tile--partners .tile__words {
+    transform: translateY(calc(122 * var(--u)));
+  }
+
+  .tile--planned .tile__words {
+    left: calc(20 * var(--u));
+    top: calc(20 * var(--u));
+    font-size: calc(19 * var(--u));
+  }
+
+  .bento[data-layout='b'] .tile--planned .tile__words {
+    transform: translateY(calc(44 * var(--u)));
+  }
+
+  .tile--people .tile__words {
+    left: calc(20 * var(--u));
+    top: calc(172 * var(--u));
+    font-size: calc(14.5 * var(--u));
+  }
+
+  .tile--people .tile__figure {
+    font-size: calc(34 * var(--u));
+  }
+
+  .bento[data-layout='b'] .tile--people .tile__words {
+    transform: translateY(calc(-152 * var(--u)));
+  }
+
+  .tile--insight .tile__words {
+    left: calc(20 * var(--u));
+    top: calc(20 * var(--u));
+    font-size: calc(24 * var(--u));
+  }
+
+  .bento[data-layout='b'] .tile--insight .tile__words {
+    transform: translateY(calc(6 * var(--u)));
+  }
+
+  .tile--studio .tile__words,
+  .tile--helper .tile__words {
+    font-size: calc(20 * var(--u));
+  }
+
+  .tile__wall {
+    left: calc(-560 * var(--u));
+    top: calc(-160 * var(--u));
+    width: calc(1500 * var(--u));
+  }
+
+  .tile__phone {
+    --pw: calc(300 * var(--u));
+    left: calc(29 * var(--u));
+    top: calc(-96 * var(--u));
+  }
+}

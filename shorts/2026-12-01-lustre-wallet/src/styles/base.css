@@ -1,0 +1,154 @@
+/* Tokens, reset and the unit every scene is measured in. */
+
+:root {
+  /* Colours measured from the reference frames. */
+  --page: #f8f9fd;
+  --backdrop: #e6e7eb;
+  --ink: #1d1e25;
+  --ink-soft: #55565f;
+  --ink-faint: #9a9ba6;
+  --line: #dcdde6;
+  --night: #0b0b0d;
+  --night-soft: #1b1c20;
+  --blue: #2f5bf5;
+  --blue-deep: #1a2fc8;
+  --violet: #6d3df2;
+  --pink: #ff5c9a;
+  --orange: #ff7a1a;
+  --red: #f0321e;
+
+  --sans: 'Outfit Variable', 'Outfit', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  /* What is printed on the cards: a second geometric face whose heavy digits outline cleanly. */
+  --print: 'Urbanist Variable', 'Urbanist', 'Outfit Variable', system-ui, sans-serif;
+
+  /* Strong curves: the stock CSS ones are too soft to read as deliberate. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* The design was drawn on a 1400 by 1000 sheet. One unit is one sheet pixel, scaled so the sheet
+     fits the screen. Upright screens use a 390 by 844 sheet instead. */
+  --sheet-w: 1400;
+  --sheet-h: 1000;
+  --screen-h: 100vh;
+  --u: min(100vw / var(--sheet-w), var(--screen-h) / var(--sheet-h));
+
+  /* The bar keeps to the screen's own top corners on any screen; everything else stays on the centred sheet. */
+  --bar-top: 16px;
+  --bar-side: clamp(24px, 3vw, 56px);
+}
+
+/* Phones change the height of the screen as their address bar slides away. The small height never
+   changes, so the layout is measured against it and nothing jumps while scrolling. */
+@supports (height: 100svh) {
+  :root {
+    --screen-h: 100svh;
+  }
+}
+
+@media (max-aspect-ratio: 4 / 5) {
+  :root {
+    --sheet-w: 390;
+    --sheet-h: 844;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--page);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 400;
+  line-height: 1.2;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Every asterisk on the page turns clockwise as the page scrolls, about a turn for each screen scrolled
+   (the story scrolls 6.6 screens), and back again on the way up. 2400 degrees in all: a six-armed
+   asterisk looks the same every 60 degrees, so a multiple of 60 has every one upright again at the
+   end of the page (6.6 whole turns, 2376 degrees, left them 36 degrees askew there). Smooth scrolling
+   moves the window itself, so the turn follows it. Browsers without scroll timelines leave the
+   asterisks still. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .asterisk {
+      animation: asterisk-turn linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@keyframes asterisk-turn {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 2400deg;
+  }
+}
