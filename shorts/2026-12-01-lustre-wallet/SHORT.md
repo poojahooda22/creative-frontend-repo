@@ -424,6 +424,21 @@ After the pass:
 - No sideways scroll.
 - The fan and the frames still have a clear top edge, and the hand-over still matches (mask within 0.0003).
 
+## A flicker as the front card lands, 2026-12-06
+
+She saw a glitch on the first card as the cards land.
+
+- **Where:** stepped frame by frame on a virtual clock, the page changed smoothly except for a burst of four frames at
+  1.08 to 1.13 s, where the change per frame nearly doubled (about 7.7 against 4). The film's own frames placed it:
+  frame 28 rendered the front card about 20% too dark, with a dark diagonal band. Its neighbours matched each
+  other, and older renders had the same fault on the same frame.
+- **Why:** not the animation. The front card's transform, the focus and the f-stop are identical across frames 27 to
+  29. Rendered small with Cycles' persistent data on, frame 28 came out at 94 against 118 round it; with it off, 118
+  like the rest.
+- **Fix:** `bake/cards.py` renders the arrival without persistent data, and all 32 frames were rendered again.
+- **Checked:** the film's change per frame now falls smoothly to zero. On the page, frames 65 to 68 change by 4.1 to 3.8,
+  in line with their neighbours, and the front card stays bright through the landing.
+
 ## Credits
 
 - The clay look: inspired by four photographs of Coop Pank's bank cards on Pinterest (pins listed in the sixth pass); the shapes and arrangements on this page are our own, without their marks. The chip's pattern, size and colour, and the place of the network's mark, were measured on the cards in one of them (pin 383720830768055360).

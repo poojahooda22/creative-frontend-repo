@@ -307,7 +307,10 @@ def run_fly(work, faces, frames=32, fps=30, size=(840, 600), samples=96):
         camera.data.dof.keyframe_insert("aperture_fstop", frame=frame)
     scene.render.use_motion_blur = True
     scene.render.motion_blur_shutter = 0.6
-    scene.render.use_persistent_data = True
+    # No persistent data: with it on, Cycles rendered frame 28 with the front card about 20% too dark
+    # (front card's mean 94 against 118 on every frame round it, the scene's transforms, focus and lights
+    # identical across 27 to 29), the same frame on every run; off, every frame matches its neighbours.
+    # On the page that one frame flickered dark as the front card landed.
     size = with_headroom(scene, size)
     out = os.path.join(work, "hero")
     os.makedirs(out, exist_ok=True)
