@@ -1,0 +1,72 @@
+.bend-slider {
+  position: relative;
+  /* The drawing's box (VIEW in geometry.ts): about four fifths of the screen's height, as in the
+     reference, never wider than the screen. It is vector, so it stays sharp at any size. */
+  aspect-ratio: 400 / 500;
+  height: min(82svh, calc(100svh - 112px), calc((100vw - 32px) * 1.25));
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  opacity: 0;
+  transition: opacity 500ms ease-out;
+}
+
+.bend-slider[data-ready='true'] {
+  opacity: 1;
+}
+
+.bend-slider__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bend-slider__art text {
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  font-synthesis: none;
+}
+
+.bend-slider__label {
+  font-weight: 250;
+  fill: #e6e6e6;
+}
+
+.bend-slider__label--unit {
+  fill: #f2f2f2;
+  font-weight: 200;
+  letter-spacing: -0.04em;
+}
+
+.bend-slider__number {
+  font-weight: 200;
+  letter-spacing: -0.02em;
+}
+
+/* The slider itself: a transparent layer over the drawing. Its focus ring is drawn round the knob. */
+.bend-slider__hit {
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bend-slider__hit:active {
+  cursor: grabbing;
+}
+
+@media (forced-colors: active) {
+  .bend-slider__hit:focus-visible {
+    outline: 2px solid CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bend-slider {
+    transition: none;
+  }
+}
