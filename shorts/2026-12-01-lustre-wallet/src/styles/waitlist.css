@@ -1,0 +1,244 @@
+/* Scene four: the two phones on concrete, and the giant word the picture is seen through. */
+
+.scene--waitlist {
+  background: var(--page);
+  color: #fff;
+}
+
+/* The picture fills the screen edge to edge, with no border round it. */
+.wait__frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #050506;
+}
+
+/* 2400 by 1160 units with the sheet in its middle, centred, in picture units (--pu, story.css) so it
+   covers the stage on any shape of screen. */
+.wait__picture {
+  position: absolute;
+  left: calc(50cqw - 1200 * var(--pu));
+  top: calc(var(--screen-h) / 2 - 580 * var(--pu));
+  width: calc(2400 * var(--pu));
+  height: calc(1160 * var(--pu));
+  max-width: none;
+  object-fit: cover;
+  /* Nothing in the picture may be lighter than the page, or it would show through the sheet the
+     giant word is cut from (the blend keeps whichever is lighter). */
+  filter: brightness(0.96);
+}
+
+/* ---- the white merge mark laid over the dark phone, with its shadow copy ---- */
+
+/* It lies on the dark phone in the picture, so it is placed in picture units about the sheet's
+   centre (700, 500): (268, 345) on the sheet. */
+.wait__mark {
+  position: absolute;
+  left: calc(700 * var(--u) - 432 * var(--pu));
+  top: calc(500 * var(--u) - 155 * var(--pu));
+  width: calc(194 * var(--pu));
+  height: calc(335 * var(--pu));
+}
+
+/* The mark is drawn arms-up; turned a quarter it points left with its arms to the right. */
+.wait__mark svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(335 * var(--pu));
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.wait__mark-solid {
+  color: #fff;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 200ms ease;
+}
+
+.wait__mark-ghost {
+  color: rgb(40 40 44 / 0.62);
+  opacity: 0;
+  transition: opacity 200ms ease, margin 200ms ease;
+}
+
+.scene--waitlist[data-on='true'] .wait__mark-solid {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 320ms var(--ease-out) 500ms;
+}
+
+.scene--waitlist[data-on='true'] .wait__mark-ghost {
+  opacity: 1;
+  margin-left: calc(183 * var(--pu));
+  transition: opacity 220ms ease 640ms, margin 380ms var(--ease-out) 640ms;
+}
+
+/* ---- the words ---- */
+
+.wait__words {
+  position: absolute;
+  left: calc(85 * var(--u));
+  top: calc(574 * var(--u));
+  display: grid;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+.wait__words span {
+  font-size: calc(161 * var(--u));
+  font-weight: 150;
+  background: linear-gradient(180deg, #fff 30%, #c5c7cf);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  transform: translateY(0.1em);
+  filter: blur(6px);
+  transition: opacity 200ms ease, transform 200ms ease, filter 200ms ease;
+}
+
+.wait__words .is-strong {
+  font-size: calc(151 * var(--u));
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  /* Room for the descender-free word to keep its gradient from clipping at the foot. */
+  padding-bottom: 0.08em;
+}
+
+/* The reference's words are up within a quarter of a second of the picture: first the thin one,
+   then the heavy one. */
+.scene--waitlist[data-on='true'] .wait__words span {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: opacity 260ms ease, transform 420ms var(--ease-out), filter 260ms ease;
+}
+
+.scene--waitlist[data-on='true'] .wait__words .is-strong {
+  transition-delay: 180ms;
+}
+
+/* ---- the giant word ---- */
+
+.word {
+  position: absolute;
+  inset: 0;
+  background: var(--page);
+  mix-blend-mode: lighten;
+  overflow: hidden;
+}
+
+/* The bar in the page's colours, for while the word is on screen. The timeline shows both. */
+.word,
+.word__nav {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.word__slide {
+  position: absolute;
+  left: var(--gutter-x);
+  top: var(--gutter-y);
+  width: calc(3300 * var(--u));
+  height: calc(1000 * var(--u));
+  will-change: transform;
+}
+
+.word__type {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 0 52%;
+}
+
+/* The reference's word is one even, round-ended stroke about 97 units thick. That is drawn here as
+   the thinnest cut of the page's face with a heavy round outline around it: the outline is the
+   stroke, and its round joins are the round ends. Sizes are from the reference's frames. */
+.word__type text {
+  font-family: var(--sans);
+  font-size: 666px;
+  font-weight: 100;
+  letter-spacing: 11px;
+  fill: #000;
+  stroke: #000;
+  stroke-width: 75px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word,
+  .word__nav {
+    display: none;
+  }
+
+  .wait__words span,
+  .wait__mark-solid,
+  .wait__mark-ghost {
+    transition: none !important;
+  }
+}
+
+/* ---- upright and square screens ---- */
+
+/* In the 390 by 844 drawing the picture (2026 by 979 units) hangs 68 above the top, centred on the
+   dark phone, the mark lies on that phone at 250 to 440, and the words end the screen from 566.
+   The words keep their distance to the screen's foot; on a screen shorter than 758 units the
+   picture, and the mark with it, is lifted by the difference so the two stay apart. */
+@media (max-aspect-ratio: 1 / 1) {
+  .scene.scene--waitlist {
+    --lift: max(0px, 758 * var(--u) - var(--screen-h));
+    --pu: max(var(--u), (var(--screen-h) + var(--lift)) / 911);
+  }
+
+  /* Upright screens are given the middle 45% of the picture (pictures.tsx): 911.7 of its 2026
+     units about the centre. */
+  .wait__picture {
+    left: calc(50cqw - 455.85 * var(--pu));
+    top: calc(-68 * var(--pu) - var(--lift));
+    width: calc(911.7 * var(--pu));
+    height: calc(979 * var(--pu));
+  }
+
+  .wait__mark {
+    left: calc(50% - 75 * var(--pu));
+    top: calc(250 * var(--pu) - var(--lift));
+    width: calc(110 * var(--pu));
+    height: calc(190 * var(--pu));
+  }
+
+  .wait__mark svg {
+    width: calc(190 * var(--pu));
+  }
+
+  .scene--waitlist[data-on='true'] .wait__mark-ghost {
+    margin-left: calc(104 * var(--pu));
+  }
+
+  .wait__words {
+    left: var(--bar-side-in);
+    top: calc(var(--screen-h) - 278 * var(--u) - var(--safe-b));
+  }
+
+  .wait__words span {
+    font-size: calc(74 * var(--u));
+  }
+
+  .wait__words .is-strong {
+    font-size: calc(68 * var(--u));
+  }
+
+  /* The word is drawn 0.555 times its wide size here and is 1203 units long, centred on the
+     screen's height. The slide moves it by 26.4% of this box, so the box is as wide as makes that
+     move end with the last letter 16 units inside the screen's right edge: 1203 + 16 units less the
+     screen's width, divided by 0.264. */
+  .word__slide {
+    top: calc((var(--screen-h) - 555 * var(--u)) / 2);
+    width: calc((1219 * var(--u) - 100cqw) * 3.788);
+    height: calc(555 * var(--u));
+  }
+
+  .word__type {
+    width: calc(1832 * var(--u));
+    height: calc(555 * var(--u));
+  }
+}

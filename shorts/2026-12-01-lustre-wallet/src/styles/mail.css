@@ -1,0 +1,415 @@
+/* Scene five: the sign-up. Sheet units, measured on the reference. */
+
+.scene--mail {
+  color: var(--ink);
+}
+
+/* The page colour that closes over the giant word. The timeline fades it in. */
+.mail__ground {
+  position: absolute;
+  inset: 0;
+  background: var(--page);
+}
+
+/* ---- the two cards that hang in from the top ---- */
+
+.mail__cards {
+  position: absolute;
+  left: var(--gutter-x);
+  top: 0;
+  width: calc(1400 * var(--u));
+  height: calc(1000 * var(--u));
+  max-width: none;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, -46%, 0) rotate(-5deg);
+  transform-origin: 60% 0;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.scene--mail[data-on='true'] .mail__cards {
+  opacity: 1;
+  transform: none;
+  transition: opacity 500ms ease 250ms, transform 3400ms cubic-bezier(0.16, 1, 0.3, 1) 250ms;
+}
+
+/* ---- the capsules: long rounded windows onto shelves of clay shapes ---- */
+
+.mail__capsule {
+  position: absolute;
+  height: calc(127 * var(--u));
+  overflow: hidden;
+  transition: transform 200ms ease;
+}
+
+.mail__capsule img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mail__capsule--right {
+  left: calc(var(--gutter-x) + 455 * var(--u));
+  right: 0;
+  top: calc(var(--gutter-y) + 530 * var(--u));
+  border-radius: 999px 0 0 999px;
+  transform: translateX(102%);
+}
+
+/* Each picture is drawn for its capsule's rounded end and hangs from it; past the picture's far end, on
+   very wide screens, the capsule carries the picture's own wall colour on. */
+.mail__capsule--right {
+  background: #1466a8;
+}
+
+.mail__capsule--right img {
+  object-position: 0% 50%;
+}
+
+.mail__capsule--left {
+  left: 0;
+  right: calc(var(--gutter-x) + 828 * var(--u));
+  top: calc(var(--gutter-y) + 738 * var(--u));
+  border-radius: 0 999px 999px 0;
+  transform: translateX(-102%);
+}
+
+.mail__capsule--left {
+  background: #1cbacc;
+}
+
+.mail__capsule--left img {
+  object-position: 100% 50%;
+}
+
+.scene--mail[data-on='true'] .mail__capsule {
+  transform: none;
+  transition: transform 1900ms cubic-bezier(0.16, 1, 0.3, 1) 60ms;
+}
+
+.scene--mail[data-on='true'] .mail__capsule--left {
+  transition-duration: 2300ms;
+}
+
+/* ---- the words ---- */
+
+.mail__words {
+  position: absolute;
+  left: calc(85 * var(--u));
+  top: calc(497 * var(--u));
+  display: grid;
+  font-size: calc(70 * var(--u));
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: -0.042em;
+}
+
+.mail__words .is-strong {
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+.mail__words span {
+  opacity: 0;
+  transform: translateY(0.2em);
+  filter: blur(8px);
+  transition: opacity 200ms ease, transform 200ms ease, filter 200ms ease;
+}
+
+.scene--mail[data-on='true'] .mail__words span {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: opacity 300ms ease 40ms, transform 480ms var(--ease-out) 40ms, filter 300ms ease 40ms;
+}
+
+.scene--mail[data-on='true'] .mail__words .is-strong {
+  transition-delay: 190ms;
+}
+
+/* ---- the form ---- */
+
+/* The form follows the unit, but never gets too small to type in: 40 px tall, and the field wide
+   enough for an address at the 16 px it is set in (a phone on its side draws the sheet at a third). */
+.mail__form {
+  position: absolute;
+  left: calc(638 * var(--u));
+  top: calc(763 * var(--u));
+  height: max(40px, calc(76 * var(--u)));
+  display: flex;
+  align-items: center;
+}
+
+.mail__field,
+.mail__button {
+  opacity: 0;
+  transform: translateX(calc(380 * var(--u)));
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.scene--mail[data-on='true'] .mail__field,
+.scene--mail[data-on='true'] .mail__button {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 500ms ease 900ms,
+    transform 1500ms cubic-bezier(0.16, 1, 0.3, 1) 900ms,
+    background-color 300ms ease,
+    color 300ms ease;
+}
+
+/* The star rises into place from below once the field has landed, out of its slot: a box the star's
+   size that hides whatever is outside it, so the star seems to come up out of nowhere. It rises on
+   `translate`, which is applied after the turn it makes with the page (base.css), so it comes straight
+   up whatever its turn; a slide on `transform` would be turned with it. */
+.mail__star {
+  translate: 0 110%;
+  transition: translate 200ms ease;
+}
+
+.scene--mail[data-on='true'] .mail__star {
+  translate: 0 0;
+  transition: translate 900ms cubic-bezier(0.16, 1, 0.3, 1) 1300ms;
+}
+
+/* The button also stretches on hover (its own `scale`, so its arrival's `transform` is left alone). */
+.scene--mail[data-on='true'] .mail__button {
+  transition:
+    opacity 500ms ease 1140ms,
+    transform 1500ms cubic-bezier(0.16, 1, 0.3, 1) 1140ms,
+    background-color 300ms ease,
+    color 300ms ease,
+    scale 300ms ease;
+}
+
+.mail__field {
+  position: relative;
+  width: max(220px, calc(447 * var(--u)));
+  height: 100%;
+}
+
+.mail__field input {
+  width: 100%;
+  height: 100%;
+  padding: 0 calc(49 * var(--u));
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  /* Phones zoom the page when a field's text is under 16px, so it never is. */
+  font-size: max(16px, calc(20 * var(--u)));
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.mail__field input::placeholder {
+  font-weight: 400;
+  color: #b9bac6;
+}
+
+.mail__field input:focus-visible {
+  outline: none;
+  border-color: var(--blue);
+  background: #fff;
+}
+
+.mail__field input[aria-invalid='true'] {
+  border-color: var(--red);
+}
+
+/* The typed hint stays on one line inside the field: on a narrow field its end is cut, it never
+   wraps under itself. */
+.mail__hint {
+  position: absolute;
+  left: calc(49 * var(--u));
+  right: calc(49 * var(--u));
+  top: 50%;
+  transform: translateY(-50%);
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: max(16px, calc(20 * var(--u)));
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  pointer-events: none;
+}
+
+/* The cursor of the typed hint. */
+.mail__hint::after {
+  content: '';
+  display: inline-block;
+  width: 1.5px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.18em;
+  background: var(--ink);
+  animation: mail-caret 900ms steps(1) infinite;
+}
+
+@keyframes mail-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Exactly the star's square: a six-armed star turned any way stays inside it, so only the rise is cut. */
+.mail__slot {
+  display: block;
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+  margin: 0 calc(36 * var(--u));
+  overflow: hidden;
+  flex: none;
+}
+
+.mail__star {
+  width: 100%;
+  color: #c4c5d0;
+  --weight: 1.3;
+}
+
+.mail__button {
+  height: calc(62 * var(--u));
+  min-height: 36px;
+  width: calc(129 * var(--u));
+  min-width: 72px;
+  border-radius: 999px;
+  background: #e4e5ec;
+  color: #6f707c;
+  font-size: max(13px, calc(17 * var(--u)));
+  font-weight: 600;
+  flex: none;
+  /* On hover (RollLabel, roll.css): black rises while the form is empty, a preview of the ready
+     button; once it is black, white rises, with an ink edge so the pill holds on the pale page. */
+  --roll-fill: #050506;
+  --roll-ink: #fff;
+}
+
+.mail__form[data-ready='true'] .mail__button {
+  background: #050506;
+  color: #fff;
+  --roll-fill: #fff;
+  --roll-ink: #050506;
+  --roll-edge: #050506;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .scene--mail[data-on='true'] .mail__button:hover {
+    scale: 1.02 1;
+    transition:
+      opacity 500ms ease 1140ms,
+      transform 1500ms cubic-bezier(0.16, 1, 0.3, 1) 1140ms,
+      background-color 300ms ease,
+      color 300ms ease,
+      scale 600ms cubic-bezier(0.34, 5.56, 0.64, 1);
+  }
+}
+
+.scene--mail[data-on='true'] .mail__button:active {
+  scale: 0.97;
+  transition: scale 160ms var(--ease-out);
+}
+
+.mail__status {
+  position: absolute;
+  left: calc(49 * var(--u));
+  top: calc(100% + 14 * var(--u));
+  font-size: max(13px, calc(16 * var(--u)));
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.mail__status[data-result='invalid'] {
+  color: #c2261a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mail__cards,
+  .mail__capsule,
+  .mail__words span,
+  .mail__field,
+  .mail__star,
+  .mail__button {
+    transition: none !important;
+  }
+
+  .mail__hint::after {
+    animation: none;
+  }
+}
+
+/* ---- upright and square screens ---- */
+
+/* In the 390 by 844 drawing the cards hang in from the top right, the words are at 352, the two
+   capsules at 478 and 570, and the form at 676, 116 units above the screen's foot. On any other
+   height everything keeps its distance to the form, which keeps its distance to the foot; on a
+   screen shorter than the drawing the hanging cards rise by part of the difference, so they stay
+   clear of the words. On a wider screen the cards keep to the right edge and the form grows a
+   little. */
+@media (max-aspect-ratio: 1 / 1) {
+  .scene--mail {
+    --form-top: calc(var(--screen-h) - 168 * var(--u) - var(--safe-b));
+  }
+
+  .mail__cards {
+    left: calc(100cqw - 540 * var(--u));
+    top: min(0px, (var(--form-top) - 676 * var(--u)) * 0.6);
+    width: calc(600 * var(--u));
+    height: calc(428 * var(--u));
+  }
+
+  .mail__words {
+    left: var(--bar-side-in);
+    top: calc(var(--form-top) - 324 * var(--u));
+    font-size: calc(44 * var(--u));
+  }
+
+  .mail__capsule {
+    height: calc(70 * var(--u));
+  }
+
+  .mail__capsule--right {
+    left: calc(120 * var(--u));
+    top: calc(var(--form-top) - 198 * var(--u));
+  }
+
+  .mail__capsule--left {
+    right: calc(150 * var(--u));
+    top: calc(var(--form-top) - 106 * var(--u));
+  }
+
+  .mail__form {
+    left: var(--bar-side-in);
+    top: var(--form-top);
+    width: min(calc(100cqw - 2 * var(--bar-side)), calc(460 * var(--u)));
+    height: max(44px, calc(52 * var(--u)));
+  }
+
+  .mail__field {
+    flex: 1;
+    width: auto;
+  }
+
+  .mail__field input {
+    padding: 0 calc(20 * var(--u));
+  }
+
+  .mail__hint,
+  .mail__status {
+    left: calc(20 * var(--u));
+  }
+
+  .mail__hint {
+    right: calc(20 * var(--u));
+  }
+
+  .mail__slot {
+    display: none;
+  }
+
+  .mail__button {
+    width: calc(88 * var(--u));
+    height: max(44px, calc(52 * var(--u)));
+    margin-left: calc(10 * var(--u));
+  }
+}

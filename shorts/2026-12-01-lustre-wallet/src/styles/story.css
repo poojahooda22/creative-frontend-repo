@@ -1,0 +1,198 @@
+/* The pinned stage, the scenes stacked on it, and the bar every scene carries. */
+
+.story {
+  position: relative;
+  /* 6.6 screens of scrolling, plus the screen the stage itself fills. Keep in step with SCREENS. */
+  height: 760vh;
+  height: 760lvh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  background: var(--page);
+  /* Scenes measure the stage itself, so a scrollbar beside the page does not skew the layout. */
+  container-type: size;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: transform;
+
+  /* One unit of the sheet, and the margins left over when the sheet is fitted to the stage. */
+  --u: min(100cqw / var(--sheet-w), var(--screen-h) / var(--sheet-h));
+  --gutter-x: calc((100cqw - var(--sheet-w) * var(--u)) / 2);
+  --gutter-y: calc((var(--screen-h) - var(--sheet-h) * var(--u)) / 2);
+  /* The unit of the two wide scene pictures (2400 by 1160 units with the sheet in their middle).
+     It is the sheet's own unit unless the stage is taller than the picture (a squarish window) or
+     wider (an ultrawide screen); then the picture grows to cover it, and so does whatever stands on
+     the picture (the phone on the wall, the mark on the dark phone). */
+  --pu: max(var(--u), 100cqw / 2400, var(--screen-h) / 1160);
+  /* The bar's side margin measured from inside the sheet, for content that lines up with the logo. */
+  --bar-side-in: calc(var(--bar-side) - var(--gutter-x));
+}
+
+.scene[data-shown='false'] {
+  visibility: hidden;
+}
+
+.scene__body {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+/* The sheet: the 1400 by 1000 drawing, centred. Scenes place their parts on it in units. */
+.sheet {
+  position: absolute;
+  left: var(--gutter-x);
+  top: var(--gutter-y);
+  width: calc(var(--sheet-w) * var(--u));
+  height: calc(var(--sheet-h) * var(--u));
+}
+
+/* Upright and square screens: the 390-unit-wide drawing. Rather than shrinking the whole drawing
+   until it fits, which left empty strips beside it on phones, the unit fills the screen's width and
+   the drawing takes whatever height the screen has, so the sheet is the whole screen: each scene
+   holds its parts to its top or bottom edge, or to its middle. The unit stops growing with the
+   width where the screen is short (under 640 units tall) or wide (a tablet: at most 1.3 px, or 640
+   units across), so the drawing is between 390 and 640 units wide and at least 640 tall. (After
+   the rules above, which these replace.) */
+@media (max-aspect-ratio: 1 / 1) {
+  .scene {
+    --u: min(100cqw / 390, var(--screen-h) / 640, max(1.3px, 100cqw / 640));
+    --gutter-x: 0px;
+    --gutter-y: 0px;
+  }
+
+  .sheet {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: var(--screen-h);
+  }
+}
+
+/* ---- the bar ---- */
+
+.nav {
+  position: absolute;
+  z-index: 5;
+  left: var(--bar-side);
+  right: var(--bar-side);
+  top: var(--bar-top);
+  height: max(32px, calc(47 * var(--u)));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink);
+}
+
+.nav--dark {
+  color: #fff;
+}
+
+/* The bar follows the unit, with floors so it stays readable where the unit is small (a phone on
+   its side draws the wide sheet at a third of its size). */
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: max(6px, calc(10 * var(--u)));
+  font-size: max(16px, calc(24 * var(--u)));
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.nav__mark {
+  width: max(14px, calc(21 * var(--u)));
+  opacity: 0.55;
+}
+
+/* The Waitlist pill. On hover it fills the way Cuberto's buttons do (RollLabel, roll.css): ink rising
+   on the light bar, white on the dark one, the label rolling over in the other colour. */
+.nav__button {
+  height: calc(47 * var(--u));
+  min-height: 32px;
+  padding: 0 max(14px, calc(33 * var(--u)));
+  border-radius: 999px;
+  border: 1px solid rgb(29 30 37 / 0.08);
+  background: rgb(255 255 255 / 0.55);
+  font-size: max(12px, calc(14 * var(--u)));
+  font-weight: 500;
+  --roll-fill: #1d1e25;
+  --roll-ink: #fff;
+  transition: scale 300ms ease, background-color 200ms ease, border-color 200ms ease;
+}
+
+.nav--dark .nav__button {
+  border-color: rgb(255 255 255 / 0.28);
+  background: rgb(8 8 10 / 0.35);
+  --roll-fill: #fff;
+  --roll-ink: #1d1e25;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .nav__button:hover {
+    scale: 1.02 1;
+    transition: scale 600ms cubic-bezier(0.34, 5.56, 0.64, 1), background-color 200ms ease, border-color 200ms ease;
+  }
+}
+
+.nav__button:active {
+  scale: 0.97;
+  transition: scale 160ms var(--ease-out);
+}
+
+/* A finger needs a larger target than a pointer. (The pill clips what is outside it, so the target
+   cannot be enlarged invisibly around it.) */
+@media (pointer: coarse) {
+  .nav__button {
+    min-height: 40px;
+  }
+}
+
+/* ---- reduced motion: the scenes become a plain column, nothing is pinned ---- */
+
+.story--static {
+  height: auto;
+}
+
+.story--static .stage {
+  position: static;
+  height: auto;
+  overflow: visible;
+  container-type: inline-size;
+}
+
+.story--static .scene {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+}
+
+/* ---- upright and square screens: the upright drawing ---- */
+
+@media (max-aspect-ratio: 1 / 1) {
+  .nav {
+    height: max(32px, calc(36 * var(--u)));
+  }
+
+  .nav__brand {
+    gap: max(6px, calc(7 * var(--u)));
+    font-size: max(16px, calc(21 * var(--u)));
+  }
+
+  .nav__mark {
+    width: max(14px, calc(17 * var(--u)));
+  }
+
+  .nav__button {
+    height: calc(36 * var(--u));
+    padding: 0 max(14px, calc(18 * var(--u)));
+  }
+}
