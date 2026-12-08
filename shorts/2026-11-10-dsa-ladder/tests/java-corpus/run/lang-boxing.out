@@ -1,0 +1,29 @@
+equals true true true 0 1 -1
+int-vs-long false true false true false
+IntegerLongDoubleCharacterBooleanStringIntegerLongDoubleCharacterBoolean
+arith 10 7.5 121 2 2.5 25 5.0 2
+updated 16 6 1.25 y
+conv 16 16 16.0 1 6 y true
+methods 16 6 121 1231 -1 1 1237
+str 1661.25ytrue 73.0
+remove(int) [10, 30, 40, 3, 2, 1]
+remove(Integer) [10, 30, 40, 2, 1]
+remove(cast) [10, 30, 2, 1] 1 true -1
+after [30, 2, 1]
+map one null true false two
+two true
+counts {1=3, 2=2, 3=1} 3 null
+103
+{e=false, h=false, l=true, o=false}
+null null true false
+unbox npe
+unbox npe 2
+passing 5 9
+7 7 a true false true true 2.0
+longs [0, 1000000000, 2000000000, 3000000000] 6000000000
+doubles [1.0, 2.5] 3.5
+chars [a, b, c] 98 c
+sum 6
+max 2147483647 -2147483648 true
+cmp -1 1 -2 0 -1 1
+ternary-unbox 16.0

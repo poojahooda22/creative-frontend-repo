@@ -1,0 +1,5 @@
+{
+  "line": 7,
+  "message": "local variables referenced from a lambda expression must be final or effectively final",
+  "errors": 1
+}

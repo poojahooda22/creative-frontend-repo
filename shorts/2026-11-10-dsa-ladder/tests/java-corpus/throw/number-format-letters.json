@@ -1,0 +1,6 @@
+{
+  "exception": "NumberFormatException",
+  "message": "For input string: \"12ab\"",
+  "line": 4,
+  "out": "123\n"
+}

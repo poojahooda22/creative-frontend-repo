@@ -1,0 +1,6 @@
+{
+  "exception": "IllegalStateException",
+  "message": "door already open",
+  "line": 5,
+  "out": "opened once\n"
+}

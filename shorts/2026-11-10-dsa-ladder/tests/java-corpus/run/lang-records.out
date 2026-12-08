@@ -1,0 +1,22 @@
+P[x=3, y=-4] 3 -4 7
+equals true false false false false
+hash-eq true
+plus P[x=6, y=-8] P[x=0, y=0] true
+Named[name=ann, score=9.5, ok=true] ann 9.5 true
+Named[name=null, score=1.0E10, ok=false]
+Pair[a=1, b=x] Pair[a=null, b=P[x=1, y=2]] Pair[a=2.0, b=c]
+Cell[c=z, v=9223372036854775807] true
+[P[x=2, y=2], P[x=1, y=5], P[x=2, y=1], P[x=1, y=5]]
+contains true 1 3 false
+sorted [P[x=1, y=5], P[x=1, y=5], P[x=2, y=1], P[x=2, y=2]]
+removed [P[x=1, y=5], P[x=2, y=1], P[x=2, y=2]]
+set 3
+map 1 UP null
+{a=P[x=1, y=0], b=P[x=2, y=0]}
+arr 5 2
+Range[lo=2, hi=9] 7
+false -4
+null P[x=7, y=7]
+2 P[x=-1, y=-1]
+P[x=-2147483648, y=1] 4
+11

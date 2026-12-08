@@ -1,0 +1,40 @@
+run0 try after finally
+run1 try app:app failure42 finally
+run2 try bad:bad state finally
+run3 try rt:illegal arg finally
+1 fin 
+2 1
+arith / by zero
+aioobe Index 3 out of bounds for length 3
+sioobe caught
+substring Range [2, 1) out of bounds for length 3
+nfe For input string: "12x"
+nfe For input string: ""
+nfe For input string: "99999999999999999999"
+npe
+cce
+ioobe Index 0 out of bounds for length 0
+nsee
+nsee2
+exc checked
+inner finally
+outer caught inner
+wrapped first
+log again
+cleanup
+rethrown again
+unwound 0123 bottom
+attempt 1
+fin 1
+attempt 2
+fin 2
+fin 3
+body 0
+loop-fin 0
+loop-fin 1
+body 2
+loop-fin 2
+multi-catch multi
+true false poly
+unsupported
+done

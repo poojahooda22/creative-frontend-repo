@@ -1,0 +1,6 @@
+{
+  "exception": "InsufficientFundsException",
+  "message": "need 500 have 70",
+  "line": 11,
+  "out": "balance 70\n"
+}

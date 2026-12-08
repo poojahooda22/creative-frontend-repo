@@ -1,0 +1,23 @@
+add true true true [10, 20, 30]
+add-index [5, 10, 15, 20, 30, 99]
+addAll true false [5, 10, 15, 20, 30, 99, 1, 2]
+addAll-index true [5, -1, -2, 10, 15, 20, 30, 99, 1, 2]
+get 5 2
+set 5 -1 [100, -1, -2, 10, 15, 20, 30, 99, 1, 2]
+size 10 isEmpty false true
+contains true false false
+indexOf 8 -1 9 0
+dup-index 0 4 1 3
+copy-ctor [1, 2, 1, 2, 1] [1, 2, 1, 2, 1, 3]
+equals true false true false true
+hashCode 29613278 1 4066 992
+nested [[0], [0, 1], [0, 2, 4]] 4 119261
+null-elem [a, null, c] 3 true 1 null
+set-null a [null, null, c]
+clear [] 0 true
+chars [h, e, y] true 2
+str-contains true true 1
+get-empty Index 0 out of bounds for length 0
+add-oob Index: 5, Size: 2
+set-oob Index 2 out of bounds for length 2
+toString-empty [] [[]]

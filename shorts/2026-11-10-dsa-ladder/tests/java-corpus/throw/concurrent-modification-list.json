@@ -1,0 +1,6 @@
+{
+  "exception": "ConcurrentModificationException",
+  "message": null,
+  "line": 8,
+  "out": "visit 1\nvisit 2\n"
+}

@@ -1,0 +1,33 @@
+Point(int,int) 0,0 note=none
+Point()
+(0,0)none
+Point(int,int) 3,3 note=none
+Point(int)
+(3,3)none
+Point(int,int) 1,2 note=none
+(1,2)none
+Point(int,int) 7,8 note=none
+Point(int,int) 8,9 note=none
+(8,9)copy
+Point(int,int) 5,-1 note=none
+Point(long)
+(5,-1)none
+Point(int,int) 2,2 note=none
+Point(int)
+Point(double)
+(2,2)none
+Point(int,int) 97,97 note=none
+Point(int)
+(97,97)none
+Point(int,int) 3,3 note=none
+Point(int)
+(3,3)none
+Shape(square) sides=0
+Shape sides set 4
+Square() len=5
+Square(int) len=6
+square 4 6 36
+1 2 8 100 | 18 100
+1 12 108 seq=3
+9 94 1
+arr null 2

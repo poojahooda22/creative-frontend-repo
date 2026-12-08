@@ -1,0 +1,5 @@
+{
+  "line": 4,
+  "message": "variable x is already defined in method main(String[])",
+  "errors": 1
+}

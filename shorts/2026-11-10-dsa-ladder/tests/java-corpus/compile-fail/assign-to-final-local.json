@@ -1,0 +1,5 @@
+{
+  "line": 4,
+  "message": "cannot assign a value to final variable x",
+  "errors": 1
+}

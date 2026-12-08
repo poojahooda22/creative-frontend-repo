@@ -1,0 +1,41 @@
+fill [7, 7, 7, 7, 7, 7]
+fill-range [7, 0, 0, 0, 7, 7]
+fill-long [9223372036854775807, 9223372036854775807, 9223372036854775807]
+boolean [true, false, true]
+grid [[-1, -1, -1], [-1, -1, -1]]
+copyOf-short [1, 2, 3]
+copyOf-long [1, 2, 3, 4, 5, 0, 0, 0]
+copyOf-zero []
+copyOfRange [2, 3, 4] [4, 5, 0, 0, 0] []
+copyOf-string [a, b, null, null]
+copyOf-double [1.5, 0.0, 0.0]
+copyOf-char [q]
+copyOf-boolean [true, false, false]
+toString-long [1, -2]
+toString-double [1.0, 2.5, -0.0, 1.0E10]
+toString-char [a, b]
+toString-string [x, null, ]
+toString-byte [1, -1, 127]
+toString-short [1, -1]
+toString-empty []
+toString-null null
+deepToString [[1, 2], [], [3]] [[a], [b, null]]
+deepToString-3d [[[0], [0]], [[0], [0]]]
+equals true false false true true
+deepEquals true false
+equals-nested false
+hashCode 30817 1 0 4066 287
+hashCode-deep 31809 1073217567 128 40359
+asList [x, y, z] 3
+asList-after-array-write [CHANGED, y, z]
+asList-after-list-write [CHANGED, y, viaList]
+asList-reversed [viaList, y, CHANGED] [viaList, y, CHANGED]
+asList-varargs [1, 2, 3]
+asList-add UnsupportedOperationException
+overlap-right [1, 1, 2, 3, 4, 5]
+overlap-left [3, 4, 5, 6, 5, 6]
+arraycopy [0, 0, 8, 7, 0]
+arraycopy-char ababcf
+clone [1, 2, 3, 4, 5] [99, 2, 3, 4, 5]
+clone-shallow [[42], [2]]
+asList-len 3 0 a

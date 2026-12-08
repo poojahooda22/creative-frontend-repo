@@ -1,0 +1,5 @@
+{
+  "line": 3,
+  "message": "incompatible types: int[][] cannot be converted to int[]",
+  "errors": 1
+}

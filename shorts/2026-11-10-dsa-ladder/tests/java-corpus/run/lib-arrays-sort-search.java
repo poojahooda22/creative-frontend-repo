@@ -1,0 +1,68 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] a = {5, -2, 9, 0, 3, -2};
+        Arrays.sort(a);
+        System.out.println("int " + Arrays.toString(a));
+        long[] l = {10000000000L, -1L, 5L};
+        Arrays.sort(l);
+        System.out.println("long " + Arrays.toString(l));
+        double[] d = {2.5, -0.5, 10.0, 0.0};
+        Arrays.sort(d);
+        System.out.println("double " + Arrays.toString(d));
+        char[] c = "hello world".toCharArray();
+        Arrays.sort(c);
+        System.out.println("char [" + new String(c) + "]");
+        String[] s = {"pear", "Apple", "fig", "apple", "Fig", ""};
+        Arrays.sort(s);
+        System.out.println("string " + Arrays.toString(s));
+        int[] r = {9, 8, 7, 6, 5, 4, 3, 2, 1};
+        Arrays.sort(r, 2, 6);
+        System.out.println("range " + Arrays.toString(r));
+        Arrays.sort(r, 0, 0);
+        Arrays.sort(r, 8, 9);
+        System.out.println("range-noop " + Arrays.toString(r));
+        Integer[] boxed = {3, 1, 4, 1, 5, 9, 2, 6};
+        Arrays.sort(boxed, Collections.reverseOrder());
+        System.out.println("reverse " + Arrays.toString(boxed));
+        Arrays.sort(boxed);
+        System.out.println("boxed-natural " + Arrays.toString(boxed));
+        Arrays.sort(boxed, (x, y) -> y - x);
+        System.out.println("boxed-lambda " + Arrays.toString(boxed));
+        Arrays.sort(boxed, 1, 4, Comparator.naturalOrder());
+        System.out.println("boxed-range " + Arrays.toString(boxed));
+        int[][] pairs = {{3, 1}, {1, 9}, {3, 0}, {2, 5}, {1, 2}};
+        Arrays.sort(pairs, (x, y) -> x[0] - y[0]);
+        StringBuilder sb = new StringBuilder();
+        for (int[] p : pairs) sb.append(Arrays.toString(p));
+        System.out.println("pairs-stable " + sb);
+        Arrays.sort(pairs, (x, y) -> x[0] != y[0] ? Integer.compare(y[0], x[0]) : Integer.compare(x[1], y[1]));
+        System.out.println("pairs-two-key " + Arrays.deepToString(pairs));
+        Arrays.sort(pairs, Comparator.comparingInt(p -> p[1]));
+        System.out.println("pairs-by-second " + Arrays.deepToString(pairs));
+        String[] words = {"bb", "a", "ccc", "dd", "e", "fff"};
+        Arrays.sort(words, (x, y) -> x.length() - y.length());
+        System.out.println("by-length-stable " + Arrays.toString(words));
+        Arrays.sort(words, (x, y) -> y.length() - x.length());
+        System.out.println("by-length-desc " + Arrays.toString(words));
+        String[] byLen = {"bb", "a", "ccc", "dd", "e", "fff"};
+        Arrays.sort(byLen, Comparator.comparing(String::length).thenComparing(Comparator.reverseOrder()));
+        System.out.println("len-then-reverse " + Arrays.toString(byLen));
+        int[] sorted = {1, 3, 5, 7, 9, 11};
+        System.out.println("bs-hit " + Arrays.binarySearch(sorted, 1) + " " + Arrays.binarySearch(sorted, 7) + " " + Arrays.binarySearch(sorted, 11));
+        System.out.println("bs-miss " + Arrays.binarySearch(sorted, 0) + " " + Arrays.binarySearch(sorted, 4) + " " + Arrays.binarySearch(sorted, 12) + " " + Arrays.binarySearch(sorted, 10));
+        System.out.println("bs-range " + Arrays.binarySearch(sorted, 1, 4, 5) + " " + Arrays.binarySearch(sorted, 1, 4, 9) + " " + Arrays.binarySearch(sorted, 1, 4, 3));
+        System.out.println("bs-empty " + Arrays.binarySearch(new int[0], 5));
+        System.out.println("bs-string " + Arrays.binarySearch(new String[]{"a", "c", "e"}, "c") + " " + Arrays.binarySearch(new String[]{"a", "c", "e"}, "d"));
+        System.out.println("bs-char " + Arrays.binarySearch(new char[]{'a', 'c', 'e'}, 'e') + " " + Arrays.binarySearch(new char[]{'a', 'c', 'e'}, 'b'));
+        System.out.println("bs-comparator " + Arrays.binarySearch(new Integer[]{9, 7, 5, 3}, 5, Collections.reverseOrder()) + " " + Arrays.binarySearch(new Integer[]{9, 7, 5, 3}, 6, Collections.reverseOrder()));
+        int[] big = new int[20];
+        for (int i = 0; i < big.length; i++) big[i] = (i * 7) % 20;
+        Arrays.sort(big);
+        System.out.println("big " + Arrays.toString(big));
+        int[] empty = {};
+        Arrays.sort(empty);
+        System.out.println("empty " + Arrays.toString(empty) + " " + empty.length);
+    }
+}

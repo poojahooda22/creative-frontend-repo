@@ -1,0 +1,5 @@
+{
+  "line": 3,
+  "message": "incompatible types: String cannot be converted to char",
+  "errors": 1
+}

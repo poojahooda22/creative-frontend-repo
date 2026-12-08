@@ -1,0 +1,6 @@
+{
+  "exception": "NoSuchElementException",
+  "message": null,
+  "line": 7,
+  "out": "first entry null\n"
+}

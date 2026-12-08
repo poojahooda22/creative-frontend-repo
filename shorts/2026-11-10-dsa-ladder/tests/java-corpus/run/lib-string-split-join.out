@@ -1,0 +1,39 @@
+space 3 [a][b][c]
+space-double 4 [a][][b][c]
+space-lead 3 [][a][b]
+space-trail 2 [a][b]
+space-trail3 2 [a][b]
+comma 3 [1][2][3]
+comma-empty-mid 3 [1][][3]
+comma-lead 3 [][1][2]
+comma-trail 2 [1][2]
+comma-only 0 
+comma-none 1 [abc]
+empty-input 1 []
+ws 4 [][a][b][c]
+ws-trim 3 [a][b][c]
+dot 3 [a][b][c]
+pipe 4 [a][b][][c]
+empty-sep 3 [a][b][c]
+empty-sep-one 1 [a]
+limit2 2 [a][b,c,d]
+limit-neg 4 [a][b][][]
+limit0 2 [a][b]
+limit-big 2 [a][b]
+limit1 1 [a,b]
+multi-char 3 [a][b][c]
+class 4 [a][b][c][d]
+alt 3 [a][b][c]
+join-array x-y-z xyz p, q
+join-list one/two/three |
+join-single only
+replaceAll-digits a#b#c# a_b__c___
+replaceAll-ws a b c xy
+replaceAll-nonalpha hithere
+replaceAll-dot a!b!c xxx
+replaceFirst baa a#b2 abc
+matches-digits true false true false
+matches-word true false true false
+matches-alnum true false false
+matches-opt true true false
+word-count 4

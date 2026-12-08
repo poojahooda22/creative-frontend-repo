@@ -1,0 +1,55 @@
+f a
+and-sc false
+t a
+t b
+and-sc2 true
+t a
+or-sc true
+f a
+t b
+or-sc2 true
+f a
+t b
+and-nosc false
+t a
+f b
+or-nosc true
+t a
+t b
+t a
+f b
+xor false true
+calls 14
+prec true false true
+f 1
+t 3
+f 4
+mixed false
+f n
+t m
+not false true true true
+b&=false false
+b|=true true
+b^=true false
+b^=true true
+t rhs
+b&=t true
+t rhs2
+f rhs3
+compound-eval false
+sc-side false 1
+nosc-side false 2
+or-side true 1
+or-nosc-side true 2
+guard false
+null-guard false true
+eq false true true false
+tern no 1 was-false
+assign-in-if
+flag false
+count 3
+arr falsetruetrue
+boxed true true true false
+tostr false true 1 false
+de-morgan true
+total calls 22

@@ -1,0 +1,21 @@
+42 9 true false HEY!
+5 [x] true 77 13 5 fixed
+Yo Al
+Hey Bo
+Cy:18 Di:9 [z] 4
+byAge [Cat:5, Amy:12, Zed:30, Bob:30]
+byName [Amy:12, Bob:30, Cat:5, Zed:30]
+comparing [Cat:5, Amy:12, Bob:30, Zed:30]
+reversed 30 Cat:5
+adults [Bob:30, Zed:30]
+[a, bb, ccc]
+[a, bb, ccc]
+[ccc, bb, a]
+<ccc><bb><a>
+cccbba
+1
+2
+3
+{even=[2, 4, 6], odd=[1, 3, 5]}
+{2=[to, be, or], 3=[not, bee]}
+{i=4, m=1, p=2, s=4}

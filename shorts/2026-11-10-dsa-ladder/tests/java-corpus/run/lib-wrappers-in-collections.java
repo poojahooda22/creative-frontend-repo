@@ -1,0 +1,90 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Long> longs = new ArrayList<>(List.of(5000000000L, 3L, -7L));
+        System.out.println("longs " + longs + " max " + Collections.max(longs) + " min " + Collections.min(longs));
+        longs.add(10L);
+        System.out.println("longs-contains " + longs.contains(10L) + " " + longs.contains(10L + 0) + " " + longs.indexOf(3L) + " " + longs.remove(Long.valueOf(3L)) + " " + longs);
+        long total = 0;
+        for (long v : longs) total += v;
+        System.out.println("longs-sum " + total);
+        Collections.sort(longs);
+        System.out.println("longs-sorted " + longs);
+        List<Double> doubles = new ArrayList<>(List.of(2.5, -1.0, 10.0, 0.1, 3.0));
+        System.out.println("doubles " + doubles + " max " + Collections.max(doubles) + " min " + Collections.min(doubles));
+        Collections.sort(doubles);
+        System.out.println("doubles-sorted " + doubles);
+        doubles.sort(Comparator.reverseOrder());
+        System.out.println("doubles-reverse " + doubles);
+        double dsum = 0;
+        for (double d : doubles) dsum += d;
+        System.out.println("doubles-sum " + dsum);
+        doubles.add(0.1 + 0.2);
+        System.out.println("doubles-float-fuzz " + doubles.get(doubles.size() - 1) + " " + doubles.contains(0.3) + " " + doubles.contains(0.30000000000000004));
+        System.out.println("doubles-compare " + Double.compare(1.5, 2.5) + " " + Double.compare(0.0, -0.0) + " " + Double.valueOf(2.0).equals(2.0) + " " + Double.valueOf(2.0).compareTo(3.0) + " " + Double.MAX_VALUE + " " + Double.MIN_VALUE);
+        System.out.println("doubles-special " + (1.0 / 0) + " " + (-1.0 / 0) + " " + (0.0 / 0) + " " + Double.isNaN(0.0 / 0) + " " + (int) 3.99 + " " + (int) -3.99 + " " + Math.round(2.5) + " " + Math.round(-2.5) + " " + Math.round(3.49));
+        List<Character> chars = new ArrayList<>();
+        for (char c : "hello".toCharArray()) chars.add(c);
+        System.out.println("chars " + chars + " max " + Collections.max(chars) + " min " + Collections.min(chars));
+        Collections.sort(chars);
+        System.out.println("chars-sorted " + chars);
+        StringBuilder sb = new StringBuilder();
+        for (char c : chars) sb.append(c);
+        System.out.println("chars-to-string " + sb + " " + chars.get(0) + chars.get(1) + " " + (chars.get(0) + chars.get(1)) + " " + (char) (chars.get(0) + 1));
+        Map<Character, List<Integer>> positions = new HashMap<>();
+        String text = "banana";
+        for (int i = 0; i < text.length(); i++) positions.computeIfAbsent(text.charAt(i), k -> new ArrayList<>()).add(i);
+        System.out.println("char-positions " + positions);
+        List<Boolean> flags = new ArrayList<>(List.of(true, false, true));
+        System.out.println("booleans " + flags + " " + flags.contains(false) + " " + flags.indexOf(true) + " " + flags.lastIndexOf(true));
+        int trues = 0;
+        for (boolean f : flags) if (f) trues++;
+        System.out.println("booleans-count " + trues);
+        Collections.sort(flags);
+        System.out.println("booleans-sorted " + flags);
+        List<Integer> ints = new ArrayList<>(List.of(3, 1, 4, 1, 5, 9, 2, 6));
+        int sum = 0;
+        for (int v : ints) sum += v;
+        int sum2 = 0;
+        for (Integer v : ints) sum2 += v;
+        System.out.println("unboxed-sums " + sum + " " + sum2);
+        int[] arr = new int[ints.size()];
+        for (int i = 0; i < arr.length; i++) arr[i] = ints.get(i);
+        System.out.println("to-int[] " + Arrays.toString(arr));
+        List<Integer> back = new ArrayList<>();
+        for (int v : arr) back.add(v);
+        System.out.println("back-to-list " + back + " " + back.equals(ints));
+        int[] viaStream = ints.stream().mapToInt(Integer::intValue).toArray();
+        System.out.println("stream-to-int[] " + Arrays.toString(viaStream));
+        Integer[] boxed = ints.toArray(new Integer[0]);
+        System.out.println("boxed-array " + Arrays.toString(boxed) + " " + boxed.length);
+        System.out.println("equals-boxed " + ints.get(0).equals(3) + " " + ints.get(0).equals(3L) + " " + (ints.get(0) == 3) + " " + ints.get(1).equals(ints.get(3)) + " " + ints.get(0).compareTo(ints.get(1)));
+        Integer big1 = 1000;
+        Integer big2 = 1000;
+        System.out.println("big-equals " + big1.equals(big2) + " " + (big1.intValue() == big2.intValue()) + " " + (big1 <= big2) + " " + (big1 + 0 == big2));
+        Integer maybe = null;
+        List<Integer> withNull = new ArrayList<>();
+        withNull.add(maybe);
+        withNull.add(7);
+        System.out.println("null-element " + withNull + " " + withNull.contains(null) + " " + withNull.indexOf(7));
+        try {
+            int boom = withNull.get(0);
+            System.out.println("unreachable " + boom);
+        } catch (NullPointerException e) {
+            System.out.println("unbox-null NullPointerException");
+        }
+        Map<String, Long> lm = new HashMap<>();
+        lm.put("a", 1L);
+        lm.merge("a", 5L, Long::sum);
+        lm.merge("b", 2L, Long::sum);
+        System.out.println("long-values " + lm);
+        Map<String, Double> dm = new TreeMap<>();
+        dm.put("x", 1.0);
+        dm.merge("x", 0.5, Double::sum);
+        dm.put("y", 2.0 / 3);
+        System.out.println("double-values " + dm);
+        System.out.println("limits " + Integer.MAX_VALUE + " " + Integer.MIN_VALUE + " " + Long.MAX_VALUE + " " + Long.MIN_VALUE + " " + (Integer.MAX_VALUE + 1) + " " + (Long.MAX_VALUE + 1) + " " + Math.abs(Integer.MIN_VALUE));
+        System.out.println("wrapper-methods " + Integer.compare(3, 5) + " " + Integer.max(3, 5) + " " + Integer.min(3, 5) + " " + Integer.sum(3, 5) + " " + Integer.signum(-9) + " " + Integer.bitCount(255) + " " + Long.compare(5L, 3L) + " " + Character.isDigit('7') + " " + Character.isLetter('x') + " " + Character.isUpperCase('x') + " " + Character.toUpperCase('x') + " " + Character.isLetterOrDigit('_') + " " + Character.isWhitespace(' '));
+    }
+}

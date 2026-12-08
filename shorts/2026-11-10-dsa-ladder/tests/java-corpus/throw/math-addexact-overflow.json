@@ -1,0 +1,6 @@
+{
+  "exception": "ArithmeticException",
+  "message": "integer overflow",
+  "line": 5,
+  "out": "2147483647\n"
+}

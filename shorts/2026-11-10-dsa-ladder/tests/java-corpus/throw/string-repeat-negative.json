@@ -1,0 +1,6 @@
+{
+  "exception": "IllegalArgumentException",
+  "message": "count is negative: -1",
+  "line": 5,
+  "out": "abab\n"
+}

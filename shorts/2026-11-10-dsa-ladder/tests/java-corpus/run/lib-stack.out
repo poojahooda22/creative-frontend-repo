@@ -1,0 +1,21 @@
+empty true true 0 []
+pop-empty EmptyStackException
+peek-empty EmptyStackException
+push 10 20 30 20
+toString [10, 20, 30, 20] size 4
+peek 20 4
+get 10 20 10 20 20
+search 1 2 4 -1
+indexOf 1 3 true
+iteration-bottom-to-top 10 20 30 20
+pop 20 30 [10, 20]
+add true [10, 20, 5]
+add-index [-1, 10, 20, 5] -1 true [10, 20]
+set 10 [11, 20]
+balanced false leftover [(]
+reverse-words not or be to
+frames 3 2
+rpn 7 true
+null [null] null 1
+clear [] 0
+equals true 994

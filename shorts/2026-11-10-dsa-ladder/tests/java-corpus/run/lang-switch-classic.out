@@ -1,0 +1,38 @@
+int -2 -> dflt four
+int -1 -> neg
+int 0 -> dflt four
+int 1 -> one two
+int 2 -> two
+int 3 -> three dflt four
+int 4 -> four
+int 5 -> five
+int 6 -> dflt four
+str 'apple' -> 1
+str 'banana' -> 2
+str 'cherry' -> 2
+str '' -> 0
+str 'durian' -> -1
+str 'Apple' -> -1
+char 97 -> vowel
+char 105 -> vowel
+char 32 -> space
+char 122 -> consonant
+char 49 -> bit
+char 63 -> other
+nomatch 10 0
+inner 5
+inner 6 (fall)
+after inner
+outer 3 (fall)
+loop-sum 6422
+evaluated once 1
+byte 3
+b+1 is c
+const case
+expr 6
+concat key
+npe on null switch
+boxed 2
+min
+only default
+done

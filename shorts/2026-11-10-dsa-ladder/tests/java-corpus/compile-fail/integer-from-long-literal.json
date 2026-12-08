@@ -1,0 +1,5 @@
+{
+  "line": 3,
+  "message": "incompatible types: long cannot be converted to Integer",
+  "errors": 1
+}

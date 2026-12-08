@@ -1,0 +1,6 @@
+{
+  "exception": "NumberFormatException",
+  "message": "For input string: \"2147483648\"",
+  "line": 4,
+  "out": "2147483647\n"
+}

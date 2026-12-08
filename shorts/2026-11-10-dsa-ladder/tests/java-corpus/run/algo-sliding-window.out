@@ -1,0 +1,17 @@
+unique(abcabcbb) = 3
+unique(bbbbb) = 1
+unique(pwwkew) = 3
+unique() = 0
+unique(a) = 1
+unique(abba) = 2
+[BANC]
+[]
+[a]
+[ab]
+9
+-3
+0
+6
+0
+3
+0

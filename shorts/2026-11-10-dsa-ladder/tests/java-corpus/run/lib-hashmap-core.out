@@ -1,0 +1,27 @@
+put-new null null null
+put-existing 1 10 {a=11, b=2, c=3}
+get 11 null null
+getOrDefault 11 -1 null
+containsKey true false false
+containsValue true false
+remove 2 null {a=11, c=3}
+remove-kv false true {c=3}
+size 1 false true
+putAll {c=33, x=24} 2
+null-value null null true false 1 {k=null}
+null-getOrDefault null 5
+null-key 7 true 2
+int-keys null null null {1=one, 2=two, 3=three}
+int-lookup one null true
+int-remove two {1=one, 3=three}
+char-keys {p=2, s=4, i=4, m=1} 4 null
+long-keys {1=one, 10000000000=big} one big
+boolean-keys {false=F, true=T}
+double-keys {0.0=zero, -2.0=neg, 1.5=x} x
+equals true true true false 192 192
+equals-diff false
+clear {} 0 null
+list-values {evens=[2, 4, 6]}
+sum-values 30 5
+toString-empty {}
+empty-strings {=empty-key, a=} empty-key||

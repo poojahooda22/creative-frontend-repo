@@ -1,0 +1,6 @@
+{
+  "exception": "NullPointerException",
+  "message": "Cannot invoke \"Main$Counter.bump()\" because \"<local1>[1]\" is null",
+  "line": 12,
+  "out": "1\n"
+}

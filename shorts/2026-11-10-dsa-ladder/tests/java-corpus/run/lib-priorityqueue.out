@@ -1,0 +1,39 @@
+empty null null 0 true []
+offer 5 -> [5]
+offer 3 -> [3, 5]
+offer 8 -> [3, 5, 8]
+offer 1 -> [1, 3, 8, 5]
+offer 9 -> [1, 3, 8, 5, 9]
+offer 2 -> [1, 3, 2, 5, 9, 8]
+offer 7 -> [1, 3, 2, 5, 9, 8, 7]
+peek 1 size 7
+foreach 1 3 2 5 9 8 7
+poll 1 -> [2, 3, 7, 5, 9, 8]
+poll 2 -> [3, 5, 7, 8, 9]
+poll 3 -> [5, 8, 7, 9]
+poll 5 -> [7, 8, 9]
+poll 7 -> [8, 9]
+poll 8 -> [9]
+poll 9 -> []
+add true true true true [1, 4, 4, 4]
+dup-poll 1 4 [4, 4]
+max-heap [9, 8, 7, 1, 3, 2, 5] peek 9
+max-poll 9 8 [7, 5, 2, 1, 3]
+lambda-max [6, 2, 4] 6
+int[] (5,1)(4,3)(2,3)(3,5)(1,5)
+strings [fig, date, apple, pear, kiwi, banana, cherry]
+strings-sorted fig date kiwi pear apple banana cherry
+from-collection [a, b, d, c] a
+from-list [1, 2, 3, 6, 5, 4, 7, 8, 9]
+from-pq [1, 2, 3, 6, 5, 4, 7, 8, 9] 9
+before-remove [1, 2, 3, 4, 5, 6, 7, 8]
+remove-object true false [1, 2, 6, 4, 5, 8, 7]
+remove-root true [2, 4, 6, 7, 5, 8]
+contains true false 6
+remove-head 2 4 [4, 5, 6, 7, 8]
+clear [] 0
+remove-empty NoSuchElementException
+element-empty NoSuchElementException
+longs [-3, 5000000000]
+chars [a, h, e, p] ae
+top-2 [5, 6] kth 5

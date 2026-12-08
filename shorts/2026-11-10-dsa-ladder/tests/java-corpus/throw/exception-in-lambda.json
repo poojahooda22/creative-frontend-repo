@@ -1,0 +1,6 @@
+{
+  "exception": "StringIndexOutOfBoundsException",
+  "message": "Index 4 out of bounds for length 3",
+  "line": 12,
+  "out": "[pear, fig, apple]\n"
+}

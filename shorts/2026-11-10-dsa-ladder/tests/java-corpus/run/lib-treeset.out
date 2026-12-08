@@ -1,0 +1,28 @@
+empty true 0 null null null null []
+first-empty NoSuchElementException
+last-empty NoSuchElementException
+add true true false true true true [10, 20, 30, 40, 50]
+first/last 10 50 size 5 contains true false
+floor 30 30 null 50
+ceiling 40 30 null 10
+lower 20 null 30 50
+higher 40 null 30 10
+headSet [10, 20] [10, 20, 30] [] [10, 20, 30, 40, 50]
+tailSet [30, 40, 50] [40, 50] [] [10, 20, 30, 40, 50]
+subSet [20, 30] [20, 30, 40] [] [30, 40]
+descendingSet [50, 40, 30, 20, 10] first 50
+descendingIterator 50 40 30 20 10
+iterate 10 20 30 40 50
+pollFirst 10 pollLast 50 [20, 30, 40]
+remove true false [20, 40]
+view-sees-add [5, 20] [5, 20, 40]
+reverse-comparator [9, 5, 3, 1] first 9 floor(4) 5 ceiling(4) 3 higher(5) 3 headSet(5) [9]
+custom-comparator [fig, date, kiwi, pear, apple, banana] 6
+case-insensitive true false true [Apple, banana]
+strings [Fig, Kiwi, apple, date, pear] floor(b) apple ceiling(b) date first Fig
+chars [e, r, s, t] et r null
+from-list [1, 3, 5] [1, 3, 5]
+int-arrays 3 [1, 9][2, 0][2, 1]
+equals true 65
+iterator-remove [5, 20, 40]
+clear [] 0

@@ -1,0 +1,29 @@
+empty-peek null null null poll null null null
+add true true true true true [0, 1, 2, 3, 4]
+addFirst/addLast [-1, 0, 1, 2, 3, 4, 5]
+get -1 5 2 -1 -1
+removeFirst -1 [0, 1, 2, 3, 4, 5]
+removeLast 5 [0, 1, 2, 3, 4]
+poll 0 [1, 2, 3, 4]
+pollLast 4 [1, 2, 3]
+push 3
+[20, 10, 1, 2, 3] pop 20 [10, 1, 2, 3] peek 10
+add-index [98, 10, 99, 1, 2, 3, 97]
+remove-index 10 [98, 99, 1, 2, 3, 97]
+remove-object true false [98, 99, 1, 2, 3]
+remove-head 98 [99, 1, 2, 3]
+set 99 [7, 1, 2, 3]
+indexOf 0 -1 true 4
+removeFirstOccurrence true [a, c, b]
+removeLastOccurrence true [a, c] false
+addAll [a, p, q, c, x, y]
+lastIndexOf 4 a y
+iterate apqcxy|yxcqpa
+iterator-remove [a, p, q, c]
+as-list [7] true 38
+1,2,3
+deque-char [b, a, c] b c b [a, c]
+nulls [null, null] 2 null true
+removeFirst-empty NoSuchElementException
+pop-empty NoSuchElementException
+getFirst-empty NoSuchElementException

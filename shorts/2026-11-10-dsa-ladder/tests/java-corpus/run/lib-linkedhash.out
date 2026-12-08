@@ -1,0 +1,24 @@
+put null null null {zebra=1, apple=2, mango=3}
+re-put 1 {zebra=10, apple=2, mango=3}
+remove 2 null {zebra=10, mango=3}
+add-again null {zebra=10, mango=3, apple=22}
+keySet [zebra, mango, apple] values [10, 3, 22] entrySet [zebra=10, mango=3, apple=22]
+iterate zebra->10 mango->3 apple->22
+compute-family {zebra=10, mango=103, apple=23, kiwi=4, fig=3}
+int-keys-insertion-order {50=v50, 3=v3, 100=v100, 16=v16, 32=v32, 1=v1}
+char-counts {h=1, e=1, l=3, o=2,  =1, w=1, r=1, d=1}
+remove-singles {l=3, o=2}
+first-key l size 2
+equals-ignores-order true {a=1, b=2} {b=2, a=1}
+set-add true true true false [c, a, b]
+set-remove true false [a, b]
+set-readd [a, b, c]
+set-from-list [9, 1, 8, 2, 7] 5
+dedupe [4, 5, 6, 7] [4, 5, 6, 7] 4
+set-equals true true
+chars [m, i, s, p]
+set-iterator-remove [1, 8, 2, 7]
+copy 6 5 [zebra, mango, apple, kiwi, fig, extra]
+clear {} true
+keys-to-list [zebra, mango, apple, kiwi, fig, extra]
+list-keys {[2, 1]=b, [1, 2]=a}

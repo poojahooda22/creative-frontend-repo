@@ -1,0 +1,20 @@
+Dog rex says woof legs=4 Animal[rex]
+Dog rex jr says yip legs=4 Puppy:Animal[rex jr]
+tweety says tweet legs=2 Animal[tweety]
+legs 10 count 3
+rex fetches
+puppy rex jr
+not a dog true
+yip true true false
+cce
+true true false
+null instanceof false
+$12.50 $3.05 true false false false false
+true
+set 2 true
+map 1 b
+B B A.field B.field A.st B.st
+mix Animal[d]
+mix $0.05
+mix s
+mix 4

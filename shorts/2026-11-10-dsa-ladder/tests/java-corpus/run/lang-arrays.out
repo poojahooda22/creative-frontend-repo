@@ -1,0 +1,31 @@
+defaults 0 0 0.0 false 0 0 0 null null
+2d 2 3 5 [0, 0, 5] [[0, 0, 0], [0, 0, 5]]
+jag null true
+jag [[0], [1, 1], [2, 2, 2]]
+cube 8 2 2
+init 3223 null
+clone 5 100 true
+shallow 77 3 8
+alias 50 true false
+arg 99 50
+grow [99, 50, 7] 2
+swap-rows [[3, 3, 3], [2, 2], [1]]
+swap-el [30, 20, 10]
+eq true false true
+chars ehllo 5 hl
+bool [false, false, false, true, false]
+long [9223372036854775807, -9223372036854775808, 5]
+double [0.3333333333333333, 2.5, 1.0E10]
+string [null, mid, null]
+byte [-56, -126]
+counts [0, 3, -1]
+aioobe Index 2 out of bounds for length 2
+aioobe Index -1 out of bounds for length 2
+negsize -1
+empty 0 [] 0
+copyOf [5, 3, 9, 0, 0] [3, 9]
+arraycopy [5, 3, 5, 3, 9]
+arraycopy-overlap [5, 5, 3, 5, 3]
+boxed [3, 2, 1]
+dp [[-1, -1, -1, -1], [-1, -1, -1, -1], [-1, -1, -1, 0]]
+objs [1, two, 3.0, c, null, 5]

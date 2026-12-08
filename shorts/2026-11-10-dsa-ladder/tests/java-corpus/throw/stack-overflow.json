@@ -1,0 +1,6 @@
+{
+  "exception": "StackOverflowError",
+  "message": null,
+  "line": 3,
+  "out": "recursing\n"
+}

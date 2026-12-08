@@ -1,0 +1,20 @@
+search 8: 6
+search 4: -1
+search in empty: -1
+search single: 0
+range 3: [3, 5]
+range -5: [0, 0]
+range 9: [-1, -1]
+insert 4 at 6
+insert 100 at 8
+insert -100 at 0
+rotated 9: 2
+rotated 1: 4
+rotated 4: 6
+rotated 5: -1
+sqrt 0 = 0
+sqrt 1 = 1
+sqrt 8 = 2
+sqrt 15 = 3
+sqrt 16 = 4
+sqrt 2147483647 = 46340

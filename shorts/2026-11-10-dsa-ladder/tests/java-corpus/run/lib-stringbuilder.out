@@ -1,0 +1,28 @@
+append c121.5truesxyobjnullnull 24
+append2 c121.5truesxyobjnullnull1.0k-598b
+insert [Ztruehe42llo]
+insert2 71.5[Ztruehe42llo]
+delete abefgh abefg abefg
+deleteCharAt befg bef 3
+reverse cba |x
+setCharAt cZa
+setLength-short cZ 2
+setLength-zero [] 0
+setLength-long 4 0 0
+charAt ba
+indexOf 1 3 -1 3 5 0
+replace XYana XY! >>XY!
+chain cbad 4 false
+stack ( -> ( 1
+stack ( -> (( 2
+stack ) -> ( 1
+stack [ -> ([ 2
+stack ] -> ( 1
+stack { -> ({ 2
+stack } -> ( 1
+stack-last (
+capacity-ctor [] 0 true
+self seedseed
+compare true -1 seed eds
+loop 01234 0,1,2,3,4
+string-concat abcd

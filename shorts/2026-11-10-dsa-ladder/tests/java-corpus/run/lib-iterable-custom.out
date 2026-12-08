@@ -1,0 +1,20 @@
+range-foreach 0 1 2 3 4
+range-down 10 7 4 1
+range-empty []
+explicit true 1 true 2 false
+exhausted range exhausted
+toList [2, 6, 10]
+two-iterators-independent
+0 1 0 2 1
+sum-1-to-100 5050
+linked 16 9 4 1 size 4
+linked-explicit 2
+linked-toList [16, 9, 4, 1]
+empty-bag false []
+3 2 1 
+lambda-iterable 2
+lambda-iterable 1
+anonymous xy
+forEach-default [0, 1, 2, 3]
+list-iterator-remove ok
+default-remove UnsupportedOperationException

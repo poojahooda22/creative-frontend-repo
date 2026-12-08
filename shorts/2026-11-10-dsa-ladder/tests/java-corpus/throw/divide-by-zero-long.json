@@ -1,0 +1,6 @@
+{
+  "exception": "ArithmeticException",
+  "message": "/ by zero",
+  "line": 6,
+  "out": "total 10000000000\n"
+}

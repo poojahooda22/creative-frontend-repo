@@ -1,0 +1,5 @@
+{
+  "line": 5,
+  "message": "Polite is not abstract and does not override abstract method greet(String) in Greeter",
+  "errors": 1
+}

@@ -1,0 +1,6 @@
+{
+  "exception": "ArrayIndexOutOfBoundsException",
+  "message": "Index 4 out of bounds for length 4",
+  "line": 7,
+  "out": "rows 3 cols 4\n"
+}

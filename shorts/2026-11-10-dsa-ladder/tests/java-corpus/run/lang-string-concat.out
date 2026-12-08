@@ -1,0 +1,46 @@
+3a12
+a12
+a3
+3
+12
+195
+195
+ab
+98x
+xa1
+xb
+d 1.0 2.5 1000.0 25.0
+l 5 6 9223372036854775807
+b true false true false
+null null null
+nullxnull
+boxed null
+obj null
+a12c1.5truenull
+x3
+x12
+3x12
+loop 01234
+loop-rev 43210
+loop-char 9899100101102
+loop-char2 bcdef
+tern big 1
+m 77 14
+call a
+call b
+call c
+abc
+order 599
+neg -9 9 -9
+inc 910 11
+minus 5-3
+arr 0 3
+list [1, 2] 2[1, 2]
+chars ab195
+esc tab	here q"uote back\slash nl\n
+chararr hi2
+concat abcd xxx||
+0.1f 0.10.2 0.30000000000000004
+98bc1
+obj1
+hex ff 31 8

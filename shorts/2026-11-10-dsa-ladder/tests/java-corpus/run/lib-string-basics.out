@@ -1,0 +1,32 @@
+length 12 0
+charAt H d 102
+substring1 World||Hello, World
+substring2 Hello||, World
+indexOf-char 4 8 -1 -1
+indexOf-str 7 4 10 0 5
+lastIndexOf 8 4 10 3 -1
+contains true true false
+startsWith true true false true
+endsWith true true false
+isEmpty true false
+isBlank true true false
+equals true false false
+equalsIgnoreCase true false false
+compareTo -1 1 0
+compareTo-prefix -2 2 -1 1
+compareTo-case -7 7 -32
+compareToIgnoreCase 25 -1 0 1
+concat abcd ab|
+repeat ababab||-----
+trim [hi there] []
+strip [hi] [hi  ] [  hi]
+case mixed 123 MIXED 123
+replace-char bonono banana
+replace-str bANANa bb -a-b-c- ba
+hash-empty 0
+hash-a 97 3105 96354
+hash-hello 99162322 -505841268
+hash-long -2082818701
+hash-neg -2147483648 -1580979136
+plus x1c2.5truenull 3a12 195c cab
+chars bc9865
