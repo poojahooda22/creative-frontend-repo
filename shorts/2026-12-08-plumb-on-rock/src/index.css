@@ -1,0 +1,289 @@
+@font-face {
+  font-family: 'Geist';
+  src: url('./assets/fonts/Geist.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: block;
+}
+
+:root {
+  --carbon: #0c0c0d;
+  --smoke: #1d1d1f;
+  --hairline: rgba(255, 255, 255, 0.09);
+  --chalk: #f2f2f0;
+  --mist: #a6a6a2;
+  --ash: #8a8a86;
+  --fog: #34343a;
+  --volt: #d7f94a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  background: var(--carbon);
+}
+
+body {
+  font-family: 'Geist', system-ui, sans-serif;
+  color: var(--chalk);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* The phone's screen, in points: every part is placed on it like a drawing. */
+.screen {
+  position: relative;
+  width: 393px;
+  height: 852px;
+  overflow: hidden;
+  background: var(--carbon);
+}
+
+.screen > * {
+  position: absolute;
+  margin: 0;
+}
+
+/* A fine dot grid behind the top of the screen only: it fades out downwards and is gone where the
+   line under the question ends (.lede: top 172px, two lines of 23.2px, so 218px). */
+.screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(176, 186, 210, 0.42) 0.7px, transparent 1.05px);
+  background-size: 6px 6px;
+  mask-image: linear-gradient(to bottom, #000 0, rgba(0, 0, 0, 0.6) 99px, transparent 220px);
+  pointer-events: none;
+}
+
+/* ---- status bar and the island (hardware, so the island is true black) ---- */
+
+.status {
+  inset: 0 0 auto 0;
+  height: 54px;
+}
+
+.status > * {
+  position: absolute;
+}
+
+.status__time {
+  left: 44px;
+  top: 17px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.status__island {
+  left: 134px;
+  top: 11px;
+  width: 125px;
+  height: 37px;
+  border-radius: 19px;
+  background: #000;
+}
+
+.status__lens {
+  position: absolute;
+  right: 12px;
+  top: 13px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #5b74c9 0 14%, #1d2b5e 32%, #0a0f24 72%);
+}
+
+.status__icons {
+  right: 26px;
+  top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 12px;
+}
+
+.bars > span {
+  width: 3px;
+  border-radius: 1px;
+  background: var(--chalk);
+}
+
+.bars > span:nth-child(1) {
+  height: 4px;
+}
+
+.bars > span:nth-child(2) {
+  height: 6.5px;
+}
+
+.bars > span:nth-child(3) {
+  height: 9px;
+}
+
+.bars > span:nth-child(4) {
+  height: 11.5px;
+}
+
+/* ---- back and progress, on one row ---- */
+
+.back {
+  left: 20px;
+  top: 62px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  background: var(--smoke);
+}
+
+/* As in the reference: segments from the middle of the row to the right margin, the done ones lit. */
+.steps {
+  right: 20px;
+  top: 82.5px;
+  width: 190px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  padding: 0;
+  list-style: none;
+}
+
+.steps__step {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--fog);
+}
+
+.steps__step--done {
+  background: var(--volt);
+}
+
+/* ---- the question ---- */
+
+.title {
+  left: 20px;
+  top: 128px;
+  font-size: 31px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.lede {
+  left: 20px;
+  top: 172px;
+  width: 290px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--mist);
+  text-wrap: balance;
+}
+
+/* ---- the answer: units, then the slider on the screen itself ---- */
+
+.units {
+  left: 50%;
+  top: 252px;
+  transform: translateX(-50%);
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: #19191b;
+}
+
+/* The lit pill slides under the chosen unit. */
+.units__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 52px;
+  height: 30px;
+  border-radius: 999px;
+  background: #2b2b2e;
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.units[data-unit='lb'] .units__thumb {
+  transform: translateX(52px);
+}
+
+.units__option {
+  position: relative;
+  width: 52px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ash);
+  transition: color 300ms ease;
+}
+
+.units__option[aria-checked='true'] {
+  color: var(--chalk);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .units__thumb,
+  .units__option {
+    transition: none;
+  }
+}
+
+.screen > .bend-slider {
+  left: 50%;
+  top: 300px;
+  height: 420px;
+  transform: translateX(-50%);
+}
+
+.bend-slider__unit {
+  fill: var(--ash);
+  font-weight: 400;
+}
+
+/* ---- the step's one action ---- */
+
+.continue {
+  left: 20px;
+  top: 742px;
+  width: 353px;
+  height: 56px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--volt);
+  color: #141414;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.home-indicator {
+  left: 129.5px;
+  top: 839px;
+  width: 134px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--chalk);
+}

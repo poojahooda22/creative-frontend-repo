@@ -1,0 +1,6 @@
+# Rock scans from Poly Haven, fetched by bake/fetch_scans.py, not committed.
+scans/
+# Third-party mockup images (ls.graphics previews and the like): unlicensed for publishing, never committed.
+third-party/
+# Films made by check/film.mjs: large, kept out of git.
+captures/
