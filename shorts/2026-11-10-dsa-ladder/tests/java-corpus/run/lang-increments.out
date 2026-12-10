@@ -1,0 +1,29 @@
+post 5 6
+pre 7 7
+post-- 7 6
+pre-- 5 5
+i=i++ 5
+i=++i 6
+i++ + i++ 11 7
+i++ + ++i 12 7
+++i + i++ 12 7
+i-- - --i 2 3
+x+=x++ 6
+x+=++x 7
+x=x++*2+x 10
+x-=x---- 1
+a[i++]=i 122 i=3
+a[i]=i=3 3 0 i=3
+arr 11 25 31 i=2
+b[0]++ twice 23 13
+b[i]=b[i++]+100 113 25 i=1
+field 7 7 8
+inst 11 13
+inst2 26
+side 4 1510
+char y y {
+long -9223372036854775808
+double 1.5 1.5 -0.5
+byte -128 -128
+cnt 12
+minus 2 1 0

@@ -1,0 +1,17 @@
+[apple] search=true prefix=true
+[app] search=true prefix=true
+[ap] search=false prefix=true
+[bat] search=true prefix=true
+[bath] search=true prefix=true
+[bathe] search=false prefix=false
+[a] search=true prefix=true
+[b] search=false prefix=true
+[] search=false prefix=true
+[cat] search=false prefix=false
+prefix t -> 4 word=false
+prefix te -> 3 word=false
+prefix tea -> 2 word=true
+prefix i -> 2 word=false
+prefix inn -> 1 word=true
+prefix x -> 0 word=false
+prefix  -> 0 word=false

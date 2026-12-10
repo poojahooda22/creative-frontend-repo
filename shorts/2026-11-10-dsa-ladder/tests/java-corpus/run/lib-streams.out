@@ -1,0 +1,38 @@
+sum 33 0
+max 9 min 1
+max-empty false true
+count 6
+map [16, 64, 1, 81, 9, 64]
+filter [4, 8, 8]
+filter-map-sum 290
+boxed [4, 8, 1, 9, 3, 8]
+range [0, 1, 2, 3, 4] [1, 2, 3, 4, 5] 0
+range-sum 5050 18
+range-map [1, 3, 5, 7]
+list-map [PEAR, FIG, APPLE, FIG, KIWI, BANANA]
+list-filter [pear, apple, kiwi, banana]
+mapToInt 25 [4, 3, 5, 3, 4, 6]
+sorted [apple, banana, fig, fig, kiwi, pear]
+sorted-comparator [fig, fig, pear, kiwi, apple, banana]
+distinct [pear, fig, apple, kiwi, banana]
+distinct-count 5 6
+joining pear,fig,apple,fig,kiwi,banana | [pear, fig, apple, kiwi, banana]
+joining-empty []
+map-joining 1+2+3
+forEach pear;apple;banana;
+toArray 5 pear
+int-list [1, 3, 3, 5, 8] 8 20
+int-map [10, 6, 16, 6]
+sorted-desc [8, 5, 3, 3, 1] [8, 5, 3, 3, 1]
+distinct-sorted [1, 3, 5, 8]
+original-unchanged [5, 3, 8, 3, 1]
+mapToInt-boxed-roundtrip [5, 3, 8, 3, 1]
+filter-none [] 0
+squares [1, 4, 9, 16, 25] 55
+chars abc
+nested-sizes 3 [2, 1, 0]
+count-matching 2
+average-by-hand 5.5
+sorted-arrays [1, 3, 4, 8, 8, 9] [4, 8, 1, 9, 3]
+max-of-lengths 6 3
+stream-of [a, b] [1, 9]

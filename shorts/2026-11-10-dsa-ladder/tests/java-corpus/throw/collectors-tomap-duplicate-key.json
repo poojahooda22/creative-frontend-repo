@@ -1,0 +1,6 @@
+{
+  "exception": "IllegalStateException",
+  "message": "Duplicate key 4 (attempted merging values pear and plum)",
+  "line": 8,
+  "out": "ok {plum=4, pear=4, fig=3}\n"
+}

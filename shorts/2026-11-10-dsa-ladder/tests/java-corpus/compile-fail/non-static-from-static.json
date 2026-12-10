@@ -1,0 +1,5 @@
+{
+  "line": 7,
+  "message": "non-static method greet() cannot be referenced from a static context",
+  "errors": 1
+}

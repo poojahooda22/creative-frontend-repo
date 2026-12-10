@@ -1,0 +1,30 @@
+equals true true false true false true true
+ignoreCase true false false
+compareTo -1 1 0 -2 -2 2 -1 -32 -7
+compareToIgnoreCase -1 1 0
+hashCode 0 97 99162322 1498789909 -2093879032 1718487168 2112 2112
+hash-equal true false
+unchanged immutable
+reassigned IMMUTABLE
+arg orig ORIG orig
+sb-arg sb!
+chars Xb
+alias orig orig-more
+built 0-2-4-
+sb2 0,1,2,3,4 9 4,3,2,1,0 1
+sb3 <Z,3> , Z,3> ,3> RR3>
+sb-equals false true true
+ops 5 e 2 3 3 -1 3 true true true false true true
+substring ello el [] []
+replace heLLo heo ba a/b/c -x-
+case/trim [pad] hello HELLO [a b]
+split [a, b, , c] [a, b, , c] [a, b, c] 1 [a, b, c]
+join/valueOf a,b 121.5truec null
+chars [h, e, y] ok bc
+null-safe true false true 30817 0 true
+[Apple, apple, fig, pear]
+[Apple, apple, fig, pear]
+set 1 true
+map 1 2
+true true repeatrepeat 1
+format 42|   42|s|     right|c|true|ff|3.14|   2.718

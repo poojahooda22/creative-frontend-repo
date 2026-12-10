@@ -1,0 +1,6 @@
+{
+  "exception": "NoSuchElementException",
+  "message": null,
+  "line": 9,
+  "out": "peek null\npoll null\n"
+}

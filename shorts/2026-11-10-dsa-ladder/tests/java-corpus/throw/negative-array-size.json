@@ -1,0 +1,6 @@
+{
+  "exception": "NegativeArraySizeException",
+  "message": "-2",
+  "line": 7,
+  "out": "3\n"
+}

@@ -1,0 +1,68 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Set<Integer> s = new HashSet<>();
+        System.out.println("add " + s.add(3) + " " + s.add(1) + " " + s.add(3) + " " + s.add(2) + " " + s);
+        System.out.println("contains " + s.contains(1) + " " + s.contains(9) + " size " + s.size() + " " + s.isEmpty());
+        System.out.println("remove " + s.remove(1) + " " + s.remove(1) + " " + s.remove(100) + " " + s);
+        System.out.println("addAll " + s.addAll(List.of(2, 3)) + " " + s.addAll(List.of(7, 8, 3)) + " " + s.addAll(new ArrayList<Integer>()) + " " + s);
+        Set<Integer> other = new HashSet<>(List.of(2, 3, 4, 5));
+        Set<Integer> r = new HashSet<>(s);
+        System.out.println("retainAll " + r.retainAll(other) + " " + r + " " + r.retainAll(other) + " " + r);
+        Set<Integer> d = new HashSet<>(s);
+        System.out.println("removeAll " + d.removeAll(other) + " " + d + " " + d.removeAll(other) + " " + d);
+        System.out.println("containsAll " + s.containsAll(List.of(2, 3)) + " " + s.containsAll(List.of(2, 99)) + " " + s.containsAll(new ArrayList<Integer>()));
+        Set<Integer> a = new HashSet<>(List.of(1, 2, 3));
+        Set<Integer> b = new HashSet<>(List.of(3, 2, 1));
+        Set<Integer> c = new TreeSet<>(List.of(1, 2, 3));
+        System.out.println("equals " + a.equals(b) + " " + a.equals(c) + " " + c.equals(a) + " " + a.equals(Set.of(1, 2, 3)) + " " + a.equals(List.of(1, 2, 3)) + " " + a.hashCode() + " " + b.hashCode());
+        System.out.println("hashCode-str " + new HashSet<>(List.of("a", "b")).hashCode() + " " + new HashSet<Integer>().hashCode());
+        Set<String> strs = new HashSet<>();
+        for (String w : "delta alpha charlie bravo echo alpha delta".split(" ")) System.out.print(strs.add(w) + " ");
+        System.out.println();
+        System.out.println("strings " + strs + " " + strs.size());
+        Set<Character> chars = new HashSet<>();
+        for (char ch : "abracadabra".toCharArray()) chars.add(ch);
+        System.out.println("chars " + chars + " " + chars.contains('r') + " " + chars.contains('z'));
+        Set<List<Integer>> pairs = new HashSet<>();
+        int[][] raw = {{1, 2}, {2, 1}, {1, 2}, {3, 3}, {2, 1}};
+        for (int[] p : raw) System.out.print(pairs.add(Arrays.asList(p[0], p[1])) + " ");
+        System.out.println();
+        System.out.println("list-set " + pairs + " " + pairs.size() + " " + pairs.contains(List.of(3, 3)) + " " + pairs.contains(List.of(3, 4)));
+        List<Integer> withDups = new ArrayList<>(List.of(5, 3, 5, 1, 3, 9, 1));
+        Set<Integer> uniq = new HashSet<>(withDups);
+        System.out.println("from-list " + uniq + " " + uniq.size());
+        List<Integer> back = new ArrayList<>(uniq);
+        Collections.sort(back);
+        System.out.println("sorted-back " + back);
+        List<Integer> order = new ArrayList<>();
+        Set<Integer> seen = new HashSet<>();
+        for (int x : withDups) if (seen.add(x)) order.add(x);
+        System.out.println("dedupe-keep-order " + order);
+        Iterator<Integer> it = uniq.iterator();
+        while (it.hasNext()) if (it.next() > 4) it.remove();
+        System.out.println("iterator-remove " + uniq);
+        System.out.println("removeIf " + uniq.removeIf(x -> x == 1) + " " + uniq);
+        uniq.clear();
+        System.out.println("clear " + uniq + " " + uniq.isEmpty());
+        Set<Integer> nul = new HashSet<>();
+        System.out.println("null " + nul.add(null) + " " + nul.add(null) + " " + nul.contains(null) + " " + nul);
+        Set<Integer> big = new HashSet<>();
+        for (int i = 0; i < 40; i++) big.add(i * i % 31);
+        System.out.println("squares-mod " + big + " " + big.size());
+        Set<Integer> intersect = new HashSet<>(List.of(1, 2, 3, 4, 5, 6));
+        intersect.retainAll(Set.of(2, 4, 6, 8));
+        Set<Integer> union = new HashSet<>(List.of(1, 2, 3));
+        union.addAll(List.of(3, 4, 5));
+        System.out.println("intersect " + intersect + " union " + union);
+        Object[] arr = union.toArray();
+        Integer[] arr2 = union.toArray(new Integer[0]);
+        System.out.println("toArray " + arr.length + " " + Arrays.toString(arr2));
+        int sum = 0;
+        for (int x : union) sum += x;
+        System.out.println("sum " + sum);
+        Set<Long> ls = new HashSet<>(List.of(1L, 2L));
+        System.out.println("longs " + ls + " " + ls.contains(1L) + " " + ls.contains(1));
+    }
+}

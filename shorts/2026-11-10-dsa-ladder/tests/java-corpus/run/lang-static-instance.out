@@ -1,0 +1,25 @@
+Main static init
+main start, mainStatic=5
+constants 3 ctr
+Counter static block, created=0
+before first use, created=0
+Counter ctor id=1 hits=0 label=null flag=false ratio=0.0 ch=0 big=0
+Counter ctor id=2 hits=0 label=null flag=false ratio=0.0 ch=0 big=0
+hits 2 1 total 2 2 6
+shared 12 12 12
+Counter ctor id=13 hits=0 label=null flag=false ratio=0.0 ch=0 big=0
+c3.id 13 table len 3
+static a;static block;static b;instance x;instance block;instance y;ctor;
+115
+Base static
+Derived static
+Base instance
+Base ctor
+Derived init, value=0
+Derived instance, value=42
+Derived ctor, value=42
+Base instance
+Base ctor
+Derived init, value=0
+Derived instance, value=42
+Derived ctor, value=42

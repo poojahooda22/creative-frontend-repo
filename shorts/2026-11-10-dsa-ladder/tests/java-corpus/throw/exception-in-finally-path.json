@@ -1,0 +1,6 @@
+{
+  "exception": "ArithmeticException",
+  "message": "/ by zero",
+  "line": 5,
+  "out": "in try\n5\ncleanup\nin try\ncleanup\n"
+}

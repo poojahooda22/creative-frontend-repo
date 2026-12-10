@@ -1,0 +1,22 @@
+rect 7.0
+circle 12.0
+rect 1.0
+op 9
+op 18
+op 3
+add 13
+mul 36
+max 9
+visited 42
+108 109
+210
+201
+[fig, date, kiwi, pear, apple, banana]
+[pear, kiwi, fig, date, banana, apple]
+fig banana
+3:3 2:3 1:5 4:9
+run 1 1001
+run 2 1003
+anon-object
+custom42.0 true
+total 62.0

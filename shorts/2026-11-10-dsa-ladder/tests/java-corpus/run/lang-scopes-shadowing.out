@@ -1,0 +1,22 @@
+7174 4
+1016 6
+local 50 field 4
+block 51
+sibling block 52
+params 42 n! | 6 static
+params 12 static! | 6 static
+1032
+finals 3 9 big
+copy 4 3
+capture 17 6
+6 6 2
+37788
+w a1
+w 2.51
+w c1
+21 12
+9
+main local x 9 static 6
+loop 9
+loop 10
+local static

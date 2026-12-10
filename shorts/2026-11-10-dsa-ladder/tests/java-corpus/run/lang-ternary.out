@@ -1,0 +1,39 @@
+sign -5 -1
+sign 0 0
+sign 5 1
+class small
+class medium
+class large
+class huge
+int-char 7
+int-char2 
+int-char3 a
+char-char a
+char-int-var 97
+int-double 1.0
+int-double2 2.0
+int-long 1
+long-double 1.0
+int-char-neg -1
+byte-int 5
+int-Integer 7
+Integer-null null
+maybe 5 null
+m==null true
+dflt -1
+str-null none null null
+name yes
+overload int:1 obj:a obj:1
+obj 1 1.0
+nested tt
+nested2 2
+x 6
+y 6 x 7
+lazy ok
+guard -1
+assoc 1 3
+cond-cmp false
+big 2147483648
+to-double 1.0
+list [1, 2]
+max 3 ge

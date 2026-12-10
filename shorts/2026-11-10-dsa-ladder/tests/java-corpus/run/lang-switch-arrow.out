@@ -1,0 +1,29 @@
+day 0 invalid
+day 1 weekend
+day 2 weekday
+day 3 weekday
+day 4 weekday
+day 5 weekday
+day 6 weekday-fri
+day 7 weekend
+day 8 invalid
+size S 1
+size small 1
+size M 20
+size L 3
+size XL 3
+size XXL -1
+expr 0 0
+expr 1 10
+expr 2 20
+expr 3 20
+expr 4 0
+exprStr first later none
+exprChar 129
+count 222
+hits 32
+y 15
+big 5
+dd 1.0
+noFall 2
+end

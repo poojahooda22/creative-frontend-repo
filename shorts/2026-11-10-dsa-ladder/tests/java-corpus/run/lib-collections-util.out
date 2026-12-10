@@ -1,0 +1,32 @@
+sort [1, 2, 3, 4, 5]
+sort-comparator [5, 4, 3, 2, 1]
+sort-reverseOrder [5, 4, 3, 2, 1]
+reverse [1, 2, 3, 4, 5]
+swap [5, 2, 3, 4, 1]
+max 5 min 1
+max-comparator 5 min-comparator 5
+max-str pear apple apple fig
+frequency 3 0 0
+emptyList [] 0 true
+singletonList [solo] 1 solo
+nCopies [ab, ab, ab] [] [7, 7]
+nCopies-mutable [0, 0, 5, 0]
+addAll true [x, y, z] false [x, y, z]
+unmodifiable [1, 2, 3] 2 3 true 2
+unmodifiable-sees-base [1, 2, 3, 4]
+unmodifiable-add UnsupportedOperationException
+List.of-add UnsupportedOperationException
+stable-ties [b1, d1, a2, c2, f2, e3]
+stable-ties-desc [e3, a2, c2, f2, b1, d1]
+reverse-items [d1, b1, f2, c2, a2, e3]
+rotate [5, 6, 1, 2, 3, 4]
+rotate-neg [6, 1, 2, 3, 4, 5]
+fill [0, 0, 0, 0, 0, 0]
+binarySearch 2 -3 -5 -1
+disjoint true false
+reverseOrder-of-comparator [3, 2, 1]
+single [9] 9 9
+max-empty NoSuchElementException
+unmodifiableMap {k=1} 1
+unmodifiableSet [1, 2]
+emptyMap {} [] [5] {a=1}

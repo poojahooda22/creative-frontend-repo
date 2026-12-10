@@ -1,0 +1,33 @@
+49 5 hi true false ABC 9
+consumed p
+bi k5
+ran
+block 55 0
+cap 101
+counter 3
+field 24 12
+static 18
+curry 7 deep
+pick 8 3
+compose 26 36
+chain 35
+pred true false false true
+array 10 11 12
+list 5
+op + 16
+op - 8
+op * 48
+op / 3
+8;5;3;1;
+removeIf [3, 1]
+replaceAll [300, 100]
+merge {a=3, b=2, c=1}
+a3 b2 c1 
+gcd 12
+before
+evaluating
+evaluating
+2
+fact 3628800
+andThen 13
+arr 3 3

@@ -1,0 +1,6 @@
+{
+  "exception": "StringIndexOutOfBoundsException",
+  "message": "Range [3, 2) out of bounds for length 2",
+  "line": 11,
+  "out": "caught Index 2 out of bounds for length 2\ncontinuing\n"
+}

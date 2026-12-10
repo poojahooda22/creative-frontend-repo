@@ -1,0 +1,6 @@
+{
+  "exception": "EmptyStackException",
+  "message": null,
+  "line": 9,
+  "out": "8\nempty true\n"
+}

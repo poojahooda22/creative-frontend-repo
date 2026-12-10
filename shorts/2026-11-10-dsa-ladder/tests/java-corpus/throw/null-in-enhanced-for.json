@@ -1,0 +1,6 @@
+{
+  "exception": "NullPointerException",
+  "message": "Cannot invoke \"java.util.List.iterator()\" because \"<local1>\" is null",
+  "line": 7,
+  "out": "about to loop\n"
+}

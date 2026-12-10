@@ -1,0 +1,6 @@
+{
+  "exception": "NullPointerException",
+  "message": "Cannot invoke \"java.lang.Integer.intValue()\" because \"<local1>\" is null",
+  "line": 5,
+  "out": "n is null\n"
+}

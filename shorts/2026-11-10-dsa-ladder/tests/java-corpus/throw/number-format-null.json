@@ -1,0 +1,6 @@
+{
+  "exception": "NumberFormatException",
+  "message": "Cannot parse null string",
+  "line": 5,
+  "out": "token is null\n"
+}

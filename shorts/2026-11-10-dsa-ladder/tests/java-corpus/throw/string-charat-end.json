@@ -1,0 +1,6 @@
+{
+  "exception": "StringIndexOutOfBoundsException",
+  "message": "Index 5 out of bounds for length 5",
+  "line": 5,
+  "out": "o\n"
+}

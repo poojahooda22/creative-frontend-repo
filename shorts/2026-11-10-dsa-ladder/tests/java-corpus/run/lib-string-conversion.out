@@ -1,0 +1,30 @@
+valueOf-int 42-7
+valueOf-long 123456789012
+valueOf-double 1.5 10.0 0.30000000000000004 1.0E7 1.0E-4 33.333333333333336
+valueOf-bool truefalse
+valueOf-char x
+valueOf-chars abc
+valueOf-obj obj null null
+toCharArray 3 y 0
+sorted-chars abcd abcd bc |
+parseInt 123 -45 7 7
+parseInt-radix 255 5 -35
+parseLong 9223372036854775807 -9223372036854775808
+parseDouble 3.25 -0.5 1000.0 7.0
+roundtrip 2147483647 -9223372036854775808 0.1
+valueOf-wrap 12 12 5 2.5 true false
+digits 9071 9 5 8 15
+toString 255 ff -11111111 99 1010 ff ffffffff 10
+concat-num 56 11 c1 5 -56 4464
+fmt-d 42|   42|42   |00042|-42
+fmt-s ab|      ab|ab      |12|true
+fmt-c x|A|z
+fmt-b true|false|false
+fmt-x ff|FF|000000ff|ffffffff
+fmt-f 3.14|3|   2.718|0.1|1.500000|-0.01
+fmt-round 0.3 0.4 0.5 1.01 1 2
+fmt-mix cart has 3 items costing 20.00
+printf 7-x
+printf-width [  3.14] [12    ] [    hi]
+fmt-long 123456789012
+fmt-null null       null|

@@ -1,0 +1,237 @@
+/* Scene two: the phone against the wall of cubes. Sheet units, measured on the reference. */
+
+.scene--wall {
+  background: var(--night);
+  color: #fff;
+}
+
+/* The render is 2400 by 1160 units with the sheet in its middle, centred on the stage. It is drawn
+   in picture units (--pu, story.css), so it covers the stage on any shape of screen. */
+.wall__picture {
+  position: absolute;
+  left: calc(50cqw - 1200 * var(--pu));
+  top: calc(var(--screen-h) / 2 - 580 * var(--pu));
+  width: calc(2400 * var(--pu));
+  height: calc(1160 * var(--pu));
+  max-width: none;
+  object-fit: cover;
+}
+
+/* The phone is 559 units wide and stands on the step with its foot at 856; its top is above the
+   screen. It stands on the picture, so it is placed and sized in picture units about the sheet's
+   centre (700, 500): x = 700u + (420.5 - 700)pu, y = 500u + (-144 - 500)pu. */
+.wall__phone {
+  --pw: calc(559 * var(--pu));
+  left: calc(700 * var(--u) - 279.5 * var(--pu));
+  top: calc(500 * var(--u) - 644 * var(--pu));
+}
+
+/* ---- the two grey arrows either side of the phone ---- */
+
+/* Each is 356 units wide. At rest the top of its arms is at 846 and its tip just off the bottom of
+   the sheet; the shaft starts 200 above the arms, fading in under the words. As in the reference
+   an arrow does not travel in: it fades up where it stands, then nods for as long as the scene is
+   up. The nod is timed from the height of the arms measured in the reference's frames: a lift of
+   50 units (0.3 s), a hold (0.77 s), then a slower glide back down the way it points (0.48 s). */
+.wall__mark {
+  position: absolute;
+  /* On the step too: 646 on the sheet, in picture units about its centre. */
+  top: calc(500 * var(--u) + 146 * var(--pu));
+  width: calc(356 * var(--pu));
+  color: #b4b5ba;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 3%, rgb(0 0 0 / 0.5) 26%, #000 48%);
+  mask-image: linear-gradient(to bottom, transparent 3%, rgb(0 0 0 / 0.5) 26%, #000 48%);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.wall__mark--left {
+  left: calc(700 * var(--u) - 658 * var(--pu));
+}
+
+.wall__mark--right {
+  left: calc(700 * var(--u) + 302 * var(--pu));
+}
+
+.scene--wall[data-on='true'] .wall__mark {
+  opacity: 0.9;
+  transition: opacity 520ms ease 250ms;
+  animation: arrow-nod 2600ms 250ms infinite;
+}
+
+@keyframes arrow-nod {
+  0%,
+  33% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  44.5%,
+  74% {
+    transform: translateY(calc(-50 * var(--pu)));
+    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
+  }
+  92.5%,
+  100% {
+    transform: none;
+  }
+}
+
+/* The coloured mark at the foot of the phone's screen answers the arrows: while they are lifted
+   it sinks, 21 units (4.07% of the screen's width), and it rises as they glide back down. Measured
+   on the reference frame by frame; the beat is the arrows' own. */
+.scene--wall[data-on='true'] .wallet__merge {
+  animation: mark-nod 2600ms 250ms infinite;
+}
+
+@keyframes mark-nod {
+  0%,
+  33% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  44.5%,
+  74% {
+    transform: translateY(4.07cqw);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
+  }
+  92.5%,
+  100% {
+    transform: none;
+  }
+}
+
+/* ---- the words either side of the phone ---- */
+
+.wall__words {
+  position: absolute;
+  display: grid;
+  font-size: calc(75.5 * var(--u));
+  font-weight: 300;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+/* Where the picture, and the phone on it, are drawn larger than the sheet (--pu over --u), the words
+   move out by as much as the phone's sides do (279.5 units each way), so they keep their distance. */
+.wall__words--left {
+  left: calc(153 * var(--u) - 279.5 * (var(--pu) - var(--u)));
+  top: calc(414 * var(--u));
+}
+
+.wall__words--right {
+  right: calc(128 * var(--u) - 279.5 * (var(--pu) - var(--u)));
+  top: calc(481 * var(--u));
+  justify-items: end;
+}
+
+.wall__words span,
+.wall__star {
+  opacity: 0;
+  transform: translateY(0.22em);
+  filter: blur(8px);
+  transition: opacity 200ms ease, transform 200ms ease, filter 200ms ease;
+}
+
+.wall__words span {
+  color: rgb(255 255 255 / 0.8);
+}
+
+.wall__words .is-strong {
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  color: #fff;
+}
+
+.wall__words .is-faint {
+  color: rgb(255 255 255 / 0.42);
+}
+
+.wall__star {
+  position: absolute;
+  right: calc(-3 * var(--u));
+  top: calc(-44 * var(--u));
+  width: calc(33 * var(--u));
+  --weight: 1.3;
+}
+
+.scene--wall[data-on='true'] .wall__words span,
+.scene--wall[data-on='true'] .wall__star {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: opacity 600ms ease, transform 800ms var(--ease-out), filter 600ms ease;
+}
+
+/* One line after the other on the left; on the right the brand comes before the word above it. */
+.scene--wall[data-on='true'] .wall__words--left span:nth-child(2) { transition-delay: 110ms; }
+.scene--wall[data-on='true'] .wall__words--left span:nth-child(3) { transition-delay: 220ms; }
+.scene--wall[data-on='true'] .wall__star { transition-delay: 60ms; }
+.scene--wall[data-on='true'] .wall__words--right .is-strong { transition-delay: 300ms; }
+.scene--wall[data-on='true'] .wall__words--right .is-faint { transition-delay: 480ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wall__mark,
+  .wall__words span,
+  .wall__star,
+  .scene--wall .wallet__merge {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---- upright and square screens: the words above the phone, no arrows ---- */
+
+/* In the 390 by 844 drawing the words are at the top, the phone stands on the step with its foot
+   at 694 and the step runs 150 units on below it. On a shorter screen there is less step below the
+   foot; the phone is as wide as it was unless that would bring its top (it is 1.79 times as tall as
+   it is wide) up into the words, which end at 246. The picture hangs from the step: the step is at
+   754 in its 1920 by 928 units, which it draws in its own unit only to cover a taller screen. */
+@media (max-aspect-ratio: 1 / 1) {
+  .scene.scene--wall {
+    --below: clamp(56 * var(--u), (var(--screen-h) - 640 * var(--u)) * 0.46 + 56 * var(--u), 150 * var(--u));
+    --foot: calc(var(--screen-h) - var(--below));
+    --pu: max(var(--u), var(--foot) / 754);
+  }
+
+  /* Upright screens are given the middle 45% of the picture (pictures.tsx), drawn here: 864 of its
+     1920 units about the centre. (Any screen up to 640 units wide sees less than that.) */
+  .wall__picture {
+    left: calc(50cqw - 432 * var(--pu));
+    top: calc(var(--foot) - 754 * var(--pu));
+    width: calc(864 * var(--pu));
+    height: calc(928 * var(--pu));
+  }
+
+  .wall__phone {
+    --pw: min(
+      calc(250 * var(--u) + (100cqw - 390 * var(--u)) * 0.2),
+      calc((var(--foot) - 246 * var(--u)) / 1.79)
+    );
+    left: calc(50% - var(--pw) / 2);
+    top: calc(var(--foot) - var(--pw) * 1.79);
+  }
+
+  .wall__mark {
+    display: none;
+  }
+
+  .wall__words {
+    font-size: calc(40 * var(--u));
+  }
+
+  .wall__words--left {
+    left: var(--bar-side-in);
+    top: calc(92 * var(--u));
+  }
+
+  .wall__words--right {
+    right: var(--bar-side);
+    top: calc(131 * var(--u));
+  }
+
+  .wall__star {
+    right: 0;
+    top: calc(-26 * var(--u));
+    width: calc(20 * var(--u));
+  }
+}

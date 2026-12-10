@@ -1,0 +1,6 @@
+{
+  "exception": "EmptyStackException",
+  "message": null,
+  "line": 7,
+  "out": "size 0\n"
+}

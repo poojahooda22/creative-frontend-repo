@@ -1,0 +1,384 @@
+/* The printed faces of the wallet cards, laid out as the reference's flat cards are: they are seen
+   largest in its phone carousel and on the top card of its hero. Every length is a share of the
+   card's own width (cqw), so a face looks the same at any size. A card is 100cqw wide and 63.05cqw
+   tall; positions were measured on enlarged frames of the reference. */
+
+.card {
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 1.586;
+  flex: none;
+  font-family: var(--print);
+}
+
+.card__face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 4.4cqw;
+  background: #fdfcfe;
+  color: #17171c;
+  box-shadow: inset 0 0 0 0.16cqw rgb(255 255 255 / 0.7);
+}
+
+.card__art {
+  position: absolute;
+  object-fit: cover;
+}
+
+/* The holder's name: upright and heavy, with "Wallet" in grey under it. */
+.card__holder {
+  position: absolute;
+  display: grid;
+  row-gap: 0.75cqw;
+  line-height: 1;
+  font-size: 3.3cqw;
+}
+
+.card__holder b {
+  font-size: 4.3cqw;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.card__holder span {
+  font-weight: 400;
+  color: #a19fab;
+}
+
+/* The cards' type draws a plain zero. Card numbers cross it, so each zero carries a slash. */
+.card__zero {
+  position: relative;
+  font-style: normal;
+}
+
+.card__zero::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.075em;
+  height: 0.44em;
+  border-radius: 0.04em;
+  background: currentColor;
+  transform: translate(-50%, -50%) rotate(30deg);
+}
+
+b > .card__zero::after {
+  width: 0.11em;
+  height: 0.4em;
+}
+
+/* The large figure drawn in outline only, running off the card's right edge. */
+.card__figure {
+  position: absolute;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: var(--line) var(--line-colour);
+}
+
+/* The figure gives way to the network's mark: it fades out over 8cqw and is gone 2cqw before the
+   mark's left edge, 76cqw across the card, so the mark's corner stays clear as on the reference's
+   cards. (--at is the figure's own left edge; the gradient runs in the figure's box.) */
+.card__figure {
+  --fade: linear-gradient(to right, #000 calc(66cqw - var(--at)), transparent calc(74cqw - var(--at)));
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+}
+
+.card__figure .card__zero::after {
+  /* Half the letter spacing back, so the slash sits in the middle of the glyph itself. */
+  left: calc(50% - 0.035em);
+  width: 0.1em;
+  height: 0.37em;
+  border: solid var(--line-colour);
+  border-width: 0 var(--line);
+  border-radius: 0;
+  background: none;
+}
+
+.card__wave {
+  position: absolute;
+  color: #c2c0ca;
+}
+
+/* The chip: a real card's 10.6 by 7.8 mm contact plate, 12.4% of the card's width. On the clay-card
+   reference its middle sits 43% of the card's height down. Its left edge lines up with the face's
+   own column of print (the holder's name, the brand mark), 9.6% in, where a real card's plate
+   starts about 10.5% in. Faces whose picture or print is in the way move it (--chip-x, --chip-y). */
+.card__chip {
+  position: absolute;
+  left: var(--chip-x, 9.6cqw);
+  top: var(--chip-y, 22.8cqw);
+  width: 12.4cqw;
+  height: 9.12cqw;
+}
+
+/* The network's mark in one place on every card, as on the four cards of the clay-card reference.
+   Measured on its two upright cards against their own edges: 17.4 to 17.5 mm wide, 3.1 mm from the
+   right edge and 3.6 mm from the bottom. On this 85.6 mm card that is 20.4cqw, 3.6cqw and 4.2cqw.
+   Like the reference's, it prints over whatever the face has in that corner. */
+.card__network {
+  position: absolute;
+  right: 3.6cqw;
+  bottom: 4.2cqw;
+  width: 20.4cqw;
+  height: 12.6cqw;
+}
+
+/* ---- bars: glass bars and a pearl on the left, the number on the right ---- */
+
+.card--bars .card__face {
+  background: linear-gradient(100deg, #fbf8fc 45%, #f3f0f6);
+}
+
+/* The picture is painted for exactly this box: the card's left 47%, top to bottom. */
+.card--bars .card__art {
+  inset: 0 auto 0 0;
+  width: 47%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.card--bars .card__holder {
+  top: 5.2cqw;
+  right: 9.1cqw;
+  text-align: right;
+}
+
+/* Above the pearl on the arc's tip. */
+.card--bars .card__chip {
+  --chip-y: 17cqw;
+}
+
+.card__digits {
+  position: absolute;
+  top: 26cqw;
+  right: 9.1cqw;
+  display: grid;
+  justify-items: end;
+  row-gap: 1.7cqw;
+  line-height: 1;
+  font-size: 4.7cqw;
+  letter-spacing: 0.06em;
+  color: #5b5965;
+}
+
+.card__digits span {
+  font-weight: 400;
+}
+
+.card__digits b {
+  font-weight: 800;
+  color: #17171c;
+}
+
+/* Beside the network's mark, 3cqw to its left and level with its middle. */
+.card__expiry {
+  position: absolute;
+  right: 27cqw;
+  bottom: 9.25cqw;
+  line-height: 1;
+  font-size: 2.5cqw;
+  font-weight: 500;
+  color: #a09eaa;
+}
+
+.card__expiry span {
+  color: #c6c4cd;
+}
+
+/* ---- ring: the glass lens on blue above a white band ---- */
+
+.card--ring .card__art {
+  inset: 0 0 auto;
+  width: 100%;
+  height: 63%;
+  object-fit: fill;
+}
+
+.card--ring .card__band {
+  position: absolute;
+  inset: 63% 0 0;
+  background: #fdfcfe;
+}
+
+.card--ring .card__holder,
+.card--cubes .card__holder,
+.card--sheets .card__holder {
+  left: 9.6cqw;
+  bottom: 6.9cqw;
+}
+
+/* On the ring card the name sits nearer the edge: 6.7% of the card's width in. */
+.card--ring .card__holder {
+  left: 7cqw;
+}
+
+.card--ring .card__figure {
+  --line: 0.26cqw;
+  --line-colour: #a9b3dc;
+  --at: 54cqw;
+  left: var(--at);
+  top: 44.7cqw;
+  font-size: 19.3cqw;
+}
+
+/* The lens reaches into the chip's usual place; the chip keeps to this face's name column, clear of it. */
+.card--ring .card__chip {
+  --chip-x: 7cqw;
+}
+
+/* ---- blocks: clay shapes on periwinkle under a raised strip with the number ---- */
+
+.card--blocks .card__face {
+  background: #c1cee7;
+}
+
+/* The picture fills the face; its shapes stand below the strip. */
+.card--blocks .card__art {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.card__strip {
+  position: absolute;
+  inset: 18.5% 0 auto;
+  height: 26%;
+  display: flex;
+  align-items: center;
+  padding-left: 7.8cqw;
+  border-top-left-radius: 2.6cqw;
+  background: #fdfcfe;
+  box-shadow:
+    0 0.9cqw 2.2cqw rgb(70 60 120 / 0.16),
+    0 -0.3cqw 1cqw rgb(70 60 120 / 0.06);
+}
+
+/* The hidden part of the number: four groups of four dots. */
+.card__masked {
+  display: flex;
+  gap: 2cqw;
+  color: #bdbbc6;
+}
+
+.card__masked i {
+  width: 8.8cqw;
+  height: 1cqw;
+  background: radial-gradient(circle, currentColor 0 0.46cqw, transparent 0.52cqw) 0 0 / 2.2cqw 100%;
+}
+
+.card__strip b {
+  margin-left: 1.5cqw;
+  line-height: 1;
+  font-size: 5.7cqw;
+  font-weight: 800;
+}
+
+.card__strip .card__wave {
+  right: 9.4cqw;
+  top: 50%;
+  width: 4.6cqw;
+  height: 4.6cqw;
+  transform: translateY(-50%);
+}
+
+/* On the strip cards the chip lines up with the number. The blocks strip covers the chip's usual
+   height, so there it sits just under the strip. */
+.card--blocks .card__chip,
+.card--blush .card__chip {
+  --chip-x: 7.8cqw;
+}
+
+.card--blocks .card__chip {
+  --chip-y: 31.5cqw;
+}
+
+/* ---- cubes: a band of clay shapes on royal blue over a pale foot with an outlined figure ---- */
+
+.card--cubes .card__face {
+  background: #faf6fb;
+}
+
+/* The picture fills the card's top 64.2% (40.5cqw of its 63.05cqw), edge to edge. */
+.card--cubes .card__art {
+  inset: 0 0 auto;
+  width: 100%;
+  height: 40.5cqw;
+}
+
+/* The star and the figure as the flattened front card places them: the figure's digits 20cqw high,
+   their tops at 49.7cqw, running off the card's bottom edge. */
+.card--cubes .card__star {
+  position: absolute;
+  left: 49.7cqw;
+  top: 50cqw;
+  width: 2.3cqw;
+  height: 2.3cqw;
+  color: #c9c4cd;
+}
+
+.card--cubes .card__figure {
+  --line: 0.28cqw;
+  --line-colour: #b3aeba;
+  --at: 53.8cqw;
+  left: var(--at);
+  top: 46.7cqw;
+  font-size: 20cqw;
+}
+
+/* ---- sheets: clay shapes on navy, edge to edge ---- */
+
+.card--sheets .card__face {
+  background: #233267;
+  color: #fff;
+}
+
+.card--sheets .card__art {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.card--sheets .card__mark,
+.card--sheets .card__holder {
+  z-index: 1;
+}
+
+.card--sheets .card__mark {
+  position: absolute;
+  top: 6cqw;
+  left: 9.6cqw;
+  width: 7cqw;
+  color: #fff;
+}
+
+.card--sheets .card__holder span {
+  color: rgb(255 255 255 / 0.72);
+}
+
+/* ---- blush: the pale card that lies under the mosaic one ---- */
+
+/* The rendered wall of its picture, so the number's band and the picture read as one surface. */
+.card--blush .card__face {
+  background: #f0d4ce;
+}
+
+.card--blush .card__strip {
+  top: 0;
+  height: 30%;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+}
+
+.card--blush .card__art {
+  inset: 30% 0 0;
+  width: 100%;
+  height: 70%;
+}

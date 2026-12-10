@@ -1,0 +1,21 @@
+put null a null null null
+size 4 get b null true
+order {(0,0)=origin, (1,2)=b, (0,33)=z, (2,1)=c} [(0,0), (1,2), (0,33), (2,1)]
+remove c null 3
+set-add true false true 2 true
+set-order [(3,4), (4,3)]
+equals true false false false hash 65
+list-lookup true 1 true [(6,6)]
+record-lookups 2 6 7 null true
+record-set 1 true true Cell[row=3, col=4] 3 4
+treemap {1.2=A, 1.10=b, 2.0=c} first 1.2 floor 1.2 ceiling 1.10 c
+treeset [0.9, 3.0, 3.1] 0.9 3.1 true 3.1
+pq 1.9 2.1 2.2 null
+sort [1.1, 5.5, 9.0] max 9.0 min 1.1
+array-sort [1.0, 2.0] 0
+Objects.equals true false false true true false
+Objects.hash 30817 1 128 1074037727 31 1215861
+Objects.hashCode 0 97 32
+Objects.isNull true false false kept
+requireNonNull NullPointerException
+boxed-hash 7 1 1073217536 1231 1237 97 0

@@ -1,0 +1,6 @@
+{
+  "exception": "NullPointerException",
+  "message": null,
+  "line": 10,
+  "out": "adding null\n"
+}

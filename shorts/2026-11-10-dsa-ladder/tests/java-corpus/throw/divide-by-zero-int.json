@@ -1,0 +1,6 @@
+{
+  "exception": "ArithmeticException",
+  "message": "/ by zero",
+  "line": 3,
+  "out": "2\n"
+}

@@ -1,0 +1,6 @@
+{
+  "exception": "NullPointerException",
+  "message": "Cannot read the array length because \"<local1>\" is null",
+  "line": 12,
+  "out": "searched\n"
+}

@@ -1,0 +1,452 @@
+/* One dark theme, one accent, pills for anything you can press. */
+:root {
+  --ground: #15161a;
+  --ink: #f1f2f4;
+  --ink-soft: rgb(241 242 244 / 0.66);
+  --ink-dim: rgb(241 242 244 / 0.52);
+  --line: rgb(241 242 244 / 0.14);
+  --accent: #8ea2ff;
+  --on-ink: #121317;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --gutter: clamp(20px, 4.4vw, 72px);
+  /* How long a product stays up before the next one takes over. */
+  --dwell: 7s;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.hero {
+  position: relative;
+  height: 100dvh;
+  min-height: 560px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ground);
+}
+
+/* Fine grain over everything hides banding in the dark gradients. */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+}
+
+.stage canvas {
+  display: block;
+}
+
+/* A dark side for the words to sit on, and darker corners to hold the eye on the tiles. */
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(21 22 26 / 0.78) 0%, rgb(21 22 26 / 0.4) 30%, rgb(21 22 26 / 0) 54%),
+    radial-gradient(120% 90% at 66% 48%, rgb(12 13 16 / 0) 46%, rgb(12 13 16 / 0.62) 100%);
+}
+
+/* Shown when WebGL is missing: a still pool of light where the tiles would stand. */
+.hero.is-flat .stage {
+  background: radial-gradient(60% 55% at 68% 52%, #3b3d44 0%, var(--ground) 100%);
+}
+
+.ui {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0 var(--gutter);
+  pointer-events: none;
+}
+
+.ui a,
+.ui button {
+  pointer-events: auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Navigation */
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  height: 72px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+}
+
+.brand__mark {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.nav__links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav__links a {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.nav__actions {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms ease;
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button:focus-visible {
+  border-radius: 999px;
+}
+
+.button--ghost {
+  color: var(--ink);
+  background: rgb(241 242 244 / 0.07);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.button--solid,
+.button--primary {
+  color: var(--on-ink);
+  background: var(--ink);
+}
+
+.button--primary {
+  height: 46px;
+  padding: 0 24px;
+  font-size: 0.9375rem;
+}
+
+/* The pitch: headline, product switcher, one action */
+
+.pitch {
+  align-self: center;
+  display: grid;
+  gap: clamp(22px, 4.2vh, 44px);
+  width: min(430px, 36vw);
+  padding-bottom: 4vh;
+}
+
+.pitch h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3.3vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.switcher {
+  display: grid;
+  gap: clamp(20px, 3.4vh, 32px);
+}
+
+.tabs {
+  display: grid;
+}
+
+.tab {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 15px 0 17px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tab__name {
+  color: var(--ink-dim);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  transition: color 220ms ease;
+}
+
+.tab__line {
+  color: var(--ink-dim);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  transition: color 220ms ease;
+}
+
+.tab[aria-selected='true'] .tab__name {
+  color: var(--ink);
+}
+
+.tab[aria-selected='true'] .tab__line {
+  color: var(--ink-soft);
+}
+
+.tab__track {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+/* The line under the open product fills while it is on show, then the next product opens. */
+.tab__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform-origin: left center;
+  animation: fill var(--dwell) linear forwards;
+}
+
+.tabs:has(.tab:focus-visible) .tab__fill {
+  animation-play-state: paused;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.panel {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+
+/* On wide screens each product carries its own line, so the shared one stays hidden. */
+.panel__line {
+  display: none;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.credit {
+  justify-self: end;
+  margin: 0;
+  padding-bottom: 22px;
+  color: var(--ink-dim);
+  font-size: 0.75rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav__links a:hover,
+  .tab:hover .tab__name {
+    color: var(--ink);
+  }
+
+  .button--ghost:hover {
+    background: rgb(241 242 244 / 0.12);
+  }
+
+  .button--solid:hover,
+  .button--primary:hover {
+    background: #ffffff;
+  }
+
+  .tabs:hover .tab__fill {
+    animation-play-state: paused;
+  }
+}
+
+/* Entrance: the page settles in while the tiles drop. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero:not(.is-still) :is(.nav, .pitch h1, .tab, .panel, .credit) {
+    animation: rise 700ms var(--ease-out) both;
+  }
+
+  .hero:not(.is-still) .pitch h1 {
+    animation-delay: 120ms;
+  }
+
+  .hero:not(.is-still) .tab:nth-child(1) {
+    animation-delay: 200ms;
+  }
+
+  .hero:not(.is-still) .tab:nth-child(2) {
+    animation-delay: 260ms;
+  }
+
+  .hero:not(.is-still) .tab:nth-child(3) {
+    animation-delay: 320ms;
+  }
+
+  .hero:not(.is-still) .panel {
+    animation-delay: 400ms;
+  }
+
+  .hero:not(.is-still) .credit {
+    animation-delay: 520ms;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* With reduced motion, or in a held frame, the products change only when chosen. */
+@media (prefers-reduced-motion: reduce) {
+  .tab__fill {
+    animation: none;
+  }
+}
+
+.hero.is-still .tab__fill,
+.tab__fill--held {
+  animation: none;
+}
+
+/* Narrow and upright screens: headline on top, tiles in the middle, products in a row below. */
+@media (max-width: 860px), (orientation: portrait) {
+  .nav {
+    gap: 16px;
+    height: 60px;
+  }
+
+  .nav__links,
+  .button--ghost {
+    display: none;
+  }
+
+  .pitch {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    padding: 6px 0 14px;
+  }
+
+  .pitch h1 {
+    max-width: 13ch;
+    font-size: clamp(1.75rem, 7.6vw, 2.5rem);
+  }
+
+  .switcher {
+    gap: 14px;
+  }
+
+  .tabs {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .tab {
+    padding: 10px 0 12px;
+  }
+
+  .tab__name {
+    font-size: 1.0625rem;
+  }
+
+  .tab__line {
+    display: none;
+  }
+
+  .panel__line {
+    display: block;
+    min-height: 2.9em;
+  }
+
+  .credit {
+    justify-self: start;
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+  /* The words sit above and below the tiles here, so the dark bands move to the top and bottom. */
+  .stage::after {
+    background:
+      linear-gradient(
+        180deg,
+        rgb(21 22 26 / 0.72) 0%,
+        rgb(21 22 26 / 0) 30%,
+        rgb(21 22 26 / 0) 62%,
+        rgb(21 22 26 / 0.8) 84%
+      ),
+      radial-gradient(120% 70% at 50% 44%, rgb(12 13 16 / 0) 50%, rgb(12 13 16 / 0.5) 100%);
+  }
+}

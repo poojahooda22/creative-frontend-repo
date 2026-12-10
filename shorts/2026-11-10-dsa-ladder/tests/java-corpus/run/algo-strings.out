@@ -1,0 +1,22 @@
+[0, 2, 7] [0, 1, 2, 3] [] []
+bab bb x []
+[[ate, eat, tea], [bat], [nat, tan]]
+[[]] []
+a3bc2d4 abc [] z12
+valid(()[]{}) true
+valid(([)]) false
+valid(() false
+valid() true
+valid({[]}) true
+valid(]) false
+atoi[42] = 42
+atoi[   -42] = -42
+atoi[4193 with words] = 4193
+atoi[words 987] = 0
+atoi[-91283472332] = -2147483648
+atoi[91283472332] = 2147483647
+atoi[+] = 0
+atoi[] = 0
+atoi[00012] = 12
+atoi[-2147483648] = -2147483648
+atoi[2147483647] = 2147483647

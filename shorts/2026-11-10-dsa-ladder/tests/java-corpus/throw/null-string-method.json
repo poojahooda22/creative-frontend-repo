@@ -1,0 +1,6 @@
+{
+  "exception": "NullPointerException",
+  "message": "Cannot invoke \"String.length()\" because \"<local1>\" is null",
+  "line": 5,
+  "out": "name is null\n"
+}

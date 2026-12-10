@@ -1,0 +1,36 @@
+a a
+a+1 98
+(char)(a+1) b
+a+a 194
+a+"" a
+""+a+1 a1
+a+1+"" 98
+195c
+cab
+abc
+z-a 25
+A-a -32
+digit 7 7 55
+c++ y
+c+=2 { 123
+c-- z
+lower a
+upper A
+wrap 0
+wrap-neg 65535
+cmp true true true true
+next z{ 65
+count a 3
+count b 1
+count n 2
+byChar 1 1 1
+sw a
+good
+pass
+sb abcdeecaB67D68c
+first h 7 H 104
+cs adcb adcb adcb
+max q 113 1
+u 194
+ternary x y 120
+cc A 10 9 92 39

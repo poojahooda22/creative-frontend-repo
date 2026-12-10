@@ -1,0 +1,6 @@
+{
+  "exception": "IndexOutOfBoundsException",
+  "message": "Index 3 out of bounds for length 1",
+  "line": 10,
+  "out": "[5]\n"
+}

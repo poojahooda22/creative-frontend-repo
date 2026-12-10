@@ -1,0 +1,27 @@
+stack [3, 2, 1] peek 3 size 3
+pop 3 2 [1]
+offer true true true [1, 2, 3]
+peek 1 poll 1 2 [3]
+offerFirst true offerLast true [5, 6]
+addFirst/addLast [4, 5, 6, 7]
+peekFirst 4 peekLast 7 getFirst 4 getLast 7 element 4
+pollFirst 4 pollLast 7 [5, 6]
+removeFirst 5 removeLast 6 []
+empty true 0
+empty-poll null null null peek null null null
+pop-empty NoSuchElementException
+removeLast-empty NoSuchElementException
+getFirst-empty NoSuchElementException
+remove-empty NoSuchElementException
+addFirst-null NullPointerException
+offer-null NullPointerException
+mixed [c, a, b, d] contains true false
+order cabd|dbac
+remove-object true false [c, b, d] true [c, b]
+clear [] 0 true
+pair 0,0 left 2
+pair 1,2 left 1
+pair 3,4 left 0
+chars [[, {, (] [ true [ [{, (]
+sliding-window-max [3, 3, 5, 5, 6, 7]
+grown [39, 36, 33, 30, 27, 24, 21, 18, 15, 12, 9, 6, 3, 0, 1, 2, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 19, 20, 22, 23, 25, 26, 28, 29, 31, 32, 34, 35, 37, 38] 40

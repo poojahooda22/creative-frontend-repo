@@ -1,0 +1,37 @@
+two-vars 0 10
+two-vars 3 8
+after-for 3
+while 3
+zero-iter 100
+do-once 101
+lab 0,0
+lab 0,1
+lab 1,0
+lab 1,1
+lab 2,0
+lab 2,1
+found 67
+in-block
+sw-in-loop 2
+sw-in-loop 3
+n 4
+grid-sum 21
+row [1;2;3;] 3
+row [4;5;] 2
+row [] 0
+row [6;] 1
+copy-semantics 123
+indexed 102030
+word a1
+word bb2
+word ccc3
+odd-total 4
+infinite 4
+10 5 2 1 
+1 1000 1000000 1000000000 
+abcd
+0.0 0.25 0.5 0.75 
+w1 w2 w3 end 4
+d3 d2 d1 
+tri 15
+shadow 8

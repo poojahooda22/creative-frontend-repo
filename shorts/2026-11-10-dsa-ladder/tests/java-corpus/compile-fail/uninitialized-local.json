@@ -1,0 +1,5 @@
+{
+  "line": 4,
+  "message": "variable x might not have been initialized",
+  "errors": 1
+}

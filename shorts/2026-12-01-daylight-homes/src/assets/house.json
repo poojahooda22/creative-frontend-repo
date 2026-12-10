@@ -1,0 +1,33 @@
+{
+  "palette": {
+    "plaster": "#ECE9E3",
+    "card": "#D6D3CC",
+    "wood": "#DDBB92",
+    "glass": "#46525E",
+    "water": "#9CC3CE",
+    "canopy": "#D7DCCF",
+    "trunk": "#A58C70"
+  },
+  "latitude": 41.0,
+  "camera": {
+    "azimuth": -0.56,
+    "elevation": 0.5,
+    "fov": 24.0,
+    "target": [
+      0.0,
+      1.0,
+      -0.2
+    ],
+    "distance": 36.0
+  },
+  "parts": [
+    "canopy",
+    "card",
+    "glass",
+    "plaster",
+    "trunk",
+    "water",
+    "wood"
+  ],
+  "triangles": 1884
+}

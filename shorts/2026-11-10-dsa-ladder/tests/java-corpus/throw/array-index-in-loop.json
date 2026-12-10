@@ -1,0 +1,6 @@
+{
+  "exception": "ArrayIndexOutOfBoundsException",
+  "message": "Index 5 out of bounds for length 5",
+  "line": 6,
+  "out": "sum 3\nsum 4\nsum 8\nsum 9\nsum 14\n"
+}

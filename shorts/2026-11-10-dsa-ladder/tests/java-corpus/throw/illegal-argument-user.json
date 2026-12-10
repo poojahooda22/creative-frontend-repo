@@ -1,0 +1,6 @@
+{
+  "exception": "IllegalArgumentException",
+  "message": "n must be non-negative, got -4",
+  "line": 4,
+  "out": "4\n"
+}

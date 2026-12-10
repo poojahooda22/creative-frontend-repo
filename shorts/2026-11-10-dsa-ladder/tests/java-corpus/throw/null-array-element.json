@@ -1,0 +1,6 @@
+{
+  "exception": "NullPointerException",
+  "message": "Cannot store to int array because \"<local1>[1]\" is null",
+  "line": 7,
+  "out": "rows 3\n"
+}

@@ -1,0 +1,25 @@
+putIfAbsent null 1 null {a=1, b=3}
+putIfAbsent-null-value null 9
+computeIfAbsent 30 30 null false 30
+computeIfPresent 31 null null false
+compute 30 1 10 null false
+merge 1 2 10 null {}
+merge-lambda 403 403 {y=403}
+forEach one=1;two=2;three=3;
+replaceAll {one=4, two=7, three=14}
+replace 4 null true false {one=100, two=8, three=14}
+setValue {one=1100, two=1008, three=1014}
+entry-access one:1100 two:1008 three:1014
+entry-toString one=1100 one 1100 true
+keySet-iterator-remove {three=1014}
+values-remove {three=1014}
+keySet-remove {} false
+entrySet-removeIf {}
+char-count-getOrDefault {a=5, b=2, r=2, c=1, d=1}
+char-count-merge {a=5, r=2, b=2, c=1, d=1} true
+char-count-compute {a=5, r=2, b=2, c=1, d=1}
+word-count {the=1, that=1, not=1, or=1, be=2, question=1, is=1, to=3}
+most-frequent to 3
+int-freq {1=3, 2=2, 4=1}
+group-by-length {3=[one, two, six], 4=[four, five], 5=[three]}
+modify-during-iteration ConcurrentModificationException

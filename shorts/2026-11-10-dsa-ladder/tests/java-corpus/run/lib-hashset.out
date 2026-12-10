@@ -1,0 +1,26 @@
+add true true false true [1, 2, 3]
+contains true false size 3 false
+remove true false false [2, 3]
+addAll false true false [2, 3, 7, 8]
+retainAll true [2, 3] false [2, 3]
+removeAll true [7, 8] false [7, 8]
+containsAll true false true
+equals true true true true false 6 6
+hashCode-str 195 0
+true true true true true false false 
+strings [bravo, alpha, delta, echo, charlie] 5
+chars [a, b, r, c, d] true false
+true true false true false 
+list-set [[2, 1], [3, 3], [1, 2]] 3 true false
+from-list [1, 3, 5, 9] 4
+sorted-back [1, 3, 5, 9]
+dedupe-keep-order [5, 3, 1, 9]
+iterator-remove [1, 3]
+removeIf true [3]
+clear [] true
+null true false true [null]
+squares-mod [0, 1, 2, 4, 5, 7, 8, 9, 10, 14, 16, 18, 19, 20, 25, 28] 16
+intersect [2, 4, 6] union [1, 2, 3, 4, 5]
+toArray 5 [1, 2, 3, 4, 5]
+sum 15
+longs [1, 2] true false

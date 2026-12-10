@@ -1,0 +1,68 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Map<String, Integer> m = new LinkedHashMap<>();
+        System.out.println("put " + m.put("zebra", 1) + " " + m.put("apple", 2) + " " + m.put("mango", 3) + " " + m);
+        System.out.println("re-put " + m.put("zebra", 10) + " " + m);
+        System.out.println("remove " + m.remove("apple") + " " + m.remove("apple") + " " + m);
+        System.out.println("add-again " + m.put("apple", 22) + " " + m);
+        System.out.println("keySet " + m.keySet() + " values " + m.values() + " entrySet " + m.entrySet());
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry<String, Integer> e : m.entrySet()) sb.append(e.getKey()).append("->").append(e.getValue()).append(' ');
+        System.out.println("iterate " + sb.toString().trim());
+        m.putIfAbsent("zebra", 0);
+        m.putIfAbsent("kiwi", 4);
+        m.merge("mango", 100, Integer::sum);
+        m.computeIfAbsent("fig", k -> k.length());
+        m.compute("apple", (k, v) -> v + 1);
+        System.out.println("compute-family " + m);
+        Map<Integer, String> ints = new LinkedHashMap<>();
+        for (int i : new int[]{50, 3, 100, 16, 32, 1}) ints.put(i, "v" + i);
+        System.out.println("int-keys-insertion-order " + ints);
+        Map<Character, Integer> counts = new LinkedHashMap<>();
+        for (char c : "hello world".toCharArray()) counts.merge(c, 1, Integer::sum);
+        System.out.println("char-counts " + counts);
+        Iterator<Map.Entry<Character, Integer>> it = counts.entrySet().iterator();
+        while (it.hasNext()) if (it.next().getValue() == 1) it.remove();
+        System.out.println("remove-singles " + counts);
+        System.out.println("first-key " + counts.keySet().iterator().next() + " size " + counts.size());
+        Map<String, Integer> eq1 = new LinkedHashMap<>();
+        eq1.put("a", 1);
+        eq1.put("b", 2);
+        Map<String, Integer> eq2 = new LinkedHashMap<>();
+        eq2.put("b", 2);
+        eq2.put("a", 1);
+        System.out.println("equals-ignores-order " + eq1.equals(eq2) + " " + eq1 + " " + eq2);
+        Set<String> s = new LinkedHashSet<>();
+        System.out.println("set-add " + s.add("c") + " " + s.add("a") + " " + s.add("b") + " " + s.add("a") + " " + s);
+        System.out.println("set-remove " + s.remove("c") + " " + s.remove("c") + " " + s);
+        s.add("c");
+        System.out.println("set-readd " + s);
+        Set<Integer> is = new LinkedHashSet<>(List.of(9, 1, 8, 2, 9, 7));
+        System.out.println("set-from-list " + is + " " + is.size());
+        Set<Integer> dedupe = new LinkedHashSet<>();
+        for (int x : new int[]{4, 5, 4, 6, 5, 7}) dedupe.add(x);
+        List<Integer> asList = new ArrayList<>(dedupe);
+        System.out.println("dedupe " + dedupe + " " + asList + " " + asList.get(0));
+        System.out.println("set-equals " + is.equals(new HashSet<>(is)) + " " + new LinkedHashSet<>(List.of(1, 2)).equals(new LinkedHashSet<>(List.of(2, 1))));
+        Set<Character> cs = new LinkedHashSet<>();
+        for (char c : "mississippi".toCharArray()) cs.add(c);
+        System.out.println("chars " + cs);
+        Iterator<Integer> sit = is.iterator();
+        sit.next();
+        sit.remove();
+        System.out.println("set-iterator-remove " + is);
+        Map<String, Integer> copy = new LinkedHashMap<>(m);
+        copy.put("extra", 0);
+        System.out.println("copy " + copy.size() + " " + m.size() + " " + copy.keySet());
+        m.clear();
+        System.out.println("clear " + m + " " + m.isEmpty());
+        List<String> order = new ArrayList<>(copy.keySet());
+        System.out.println("keys-to-list " + order);
+        Map<List<Integer>, String> lk = new LinkedHashMap<>();
+        lk.put(List.of(2, 1), "b");
+        lk.put(List.of(1, 2), "a");
+        System.out.println("list-keys " + lk);
+    }
+}

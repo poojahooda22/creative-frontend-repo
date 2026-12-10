@@ -1,0 +1,11 @@
+{
+  "floorSize": 9.0,
+  "atlas": {
+    "columns": 3,
+    "rows": 2
+  },
+  "tileAmbientScale": 3.03665,
+  "tileGlowScale": 1.00633,
+  "floorGlowScale": 1.00309,
+  "openFloorLight": 1.85707
+}

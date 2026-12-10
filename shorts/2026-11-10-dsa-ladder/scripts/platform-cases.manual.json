@@ -1,0 +1,182 @@
+{
+  "lc443": {
+    "cases": [
+      {
+        "site": "LeetCode",
+        "n": 1,
+        "expected": "a2b2c3",
+        "why": "The output line is the returned length, 6. This page compares the first 6 cells joined as text, and the example's explanation lists those cells."
+      },
+      {
+        "site": "LeetCode",
+        "n": 2,
+        "expected": "a",
+        "why": "The output line is the returned length, 1. This page compares the first cell as text, and the example's explanation lists it."
+      },
+      {
+        "site": "LeetCode",
+        "n": 3,
+        "expected": "ab12",
+        "why": "The output line is the returned length, 4. This page compares the first 4 cells joined as text, and the example's explanation lists those cells."
+      }
+    ]
+  },
+  "lc162": {
+    "cases": [
+      {
+        "site": "GeeksforGeeks",
+        "n": 1,
+        "expected": 5,
+        "why": "The platform prints true for any correct index, so its output line is true. The example's explanation names index 5 as the peak. This page accepts any peak, so the expected value is only what the results panel shows."
+      },
+      {
+        "site": "GeeksforGeeks",
+        "n": 2,
+        "expected": 1,
+        "why": "The platform prints true for any correct index, so its output line is true. The example's explanation names index 1 first and index 5 as another peak. This page accepts either."
+      }
+    ]
+  },
+  "lc45": {
+    "leftOut": [
+      {
+        "site": "GeeksforGeeks",
+        "n": 3,
+        "why": "The platform returns -1 when the last index cannot be reached, and this input [0, 10, 20] is such a case. This problem promises that the last index can always be reached and has no -1 answer; its reference solutions return 1 here."
+      }
+    ]
+  },
+  "lc5": {
+    "leftOut": [
+      {
+        "site": "GeeksforGeeks",
+        "n": 2,
+        "why": "The input \"Geeks\" has a capital letter. This problem's constraints promise only lowercase letters and digits, so the input is outside its rules. The reference solutions do return the platform's answer, \"ee\"."
+      }
+    ]
+  },
+  "hr-minimum-swaps-2": {
+    "cases": [
+      {
+        "site": "HackerRank",
+        "n": 1,
+        "from": "the Example section of the statement",
+        "args": [[7, 1, 3, 2, 4, 5, 6]],
+        "expected": 5,
+        "why": "The example is written in prose: an array, then a table of swaps and the sentence that gives their count."
+      },
+      {
+        "site": "HackerRank",
+        "n": 2,
+        "from": "Sample Input 0 and Sample Output 0",
+        "args": [[4, 3, 1, 2]],
+        "expected": 3,
+        "why": "The sample is stdin text: the length on the first line, the array on the second."
+      },
+      {
+        "site": "HackerRank",
+        "n": 3,
+        "from": "Sample Input 1 and Sample Output 1",
+        "args": [[2, 3, 4, 1, 5]],
+        "expected": 3,
+        "why": "The sample is stdin text: the length on the first line, the array on the second."
+      },
+      {
+        "site": "HackerRank",
+        "n": 4,
+        "from": "Sample Input 2 and Sample Output 2",
+        "args": [[1, 3, 5, 2, 4, 6, 7]],
+        "expected": 3,
+        "why": "The sample is stdin text: the length on the first line, the array on the second."
+      }
+    ]
+  },
+  "hr-new-year-chaos": {
+    "cases": [
+      {
+        "site": "HackerRank",
+        "n": 1,
+        "from": "the Example section of the statement, first queue",
+        "args": [[1, 2, 3, 5, 4, 6, 7, 8]],
+        "expected": 1,
+        "why": "The example is written in prose and ends with the number to print."
+      },
+      {
+        "site": "HackerRank",
+        "n": 2,
+        "from": "the Example section of the statement, second queue",
+        "args": [[4, 1, 2, 3]],
+        "expected": -1,
+        "why": "The example is written in prose. The platform prints Too chaotic here; this problem returns -1 for that case, as its statement says."
+      },
+      {
+        "site": "HackerRank",
+        "n": 3,
+        "from": "Sample Input and Sample Output, first test case",
+        "args": [[2, 1, 5, 3, 4]],
+        "expected": 3,
+        "why": "The sample is stdin text holding two test cases, each a length and a queue. One test case is one call here."
+      },
+      {
+        "site": "HackerRank",
+        "n": 4,
+        "from": "Sample Input and Sample Output, second test case",
+        "args": [[2, 5, 1, 3, 4]],
+        "expected": -1,
+        "why": "The sample is stdin text holding two test cases. The platform prints Too chaotic for this one; this problem returns -1 for that case, as its statement says."
+      }
+    ]
+  },
+  "hr-sherlock-valid-string": {
+    "cases": [
+      {
+        "site": "HackerRank",
+        "n": 1,
+        "from": "the Example section of the statement, first string",
+        "args": ["abc"],
+        "expected": "YES",
+        "why": "The example is written in prose: it calls the string valid, and the function returns YES for a valid string."
+      },
+      {
+        "site": "HackerRank",
+        "n": 2,
+        "from": "the Example section of the statement, second string",
+        "args": ["abcc"],
+        "expected": "YES",
+        "why": "The example is written in prose: it calls the string valid, and the function returns YES for a valid string."
+      },
+      {
+        "site": "HackerRank",
+        "n": 3,
+        "from": "the Example section of the statement, third string",
+        "args": ["abccc"],
+        "expected": "NO",
+        "why": "The example is written in prose: it calls the string not valid, and the function returns NO for such a string."
+      },
+      {
+        "site": "HackerRank",
+        "n": 4,
+        "from": "Sample Input 0 and Sample Output 0",
+        "args": ["aabbcd"],
+        "expected": "NO",
+        "why": "The sample is stdin text: the string on one line."
+      },
+      {
+        "site": "HackerRank",
+        "n": 5,
+        "from": "Sample Input 1 and Sample Output 1",
+        "args": ["aabbccddeefghi"],
+        "expected": "NO",
+        "why": "The sample is stdin text: the string on one line."
+      },
+      {
+        "site": "HackerRank",
+        "n": 6,
+        "from": "Sample Input 2 and Sample Output 2",
+        "args": ["abcdefghhgfedecba"],
+        "expected": "YES",
+        "why": "The sample is stdin text: the string on one line."
+      }
+    ]
+  }
+}

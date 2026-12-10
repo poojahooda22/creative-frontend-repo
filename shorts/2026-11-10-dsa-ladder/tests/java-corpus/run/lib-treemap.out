@@ -1,0 +1,34 @@
+empty true 0 null null null null {}
+firstKey-empty NoSuchElementException
+put null null null twenty null null {10=ten, 20=TWENTY, 30=thirty, 50=fifty, 80=eighty}
+get TWENTY null true true
+first/last 10 80
+floorKey 20 20 null 80
+ceilingKey 30 30 null 10
+lowerKey 20 null 30 80
+higherKey 50 null 30 10
+firstEntry 10=ten 10 ten
+lastEntry 80=eighty floorEntry 30=thirty null
+ceilingEntry 50=fifty null lowerEntry 10=ten higherEntry 80=eighty
+headMap {10=ten, 20=TWENTY} {10=ten, 20=TWENTY, 30=thirty} {}
+tailMap {30=thirty, 50=fifty, 80=eighty} {50=fifty, 80=eighty} {}
+subMap {20=TWENTY, 30=thirty} {20=TWENTY, 30=thirty, 50=fifty} {}
+descendingMap {80=eighty, 50=fifty, 30=thirty, 20=TWENTY, 10=ten} [80, 50, 30, 20, 10]
+navigableKeySet [10, 20, 30, 50, 80] keySet [10, 20, 30, 50, 80] values [ten, TWENTY, thirty, fifty, eighty]
+iterate 10=ten 20=TWENTY 30=thirty 50=fifty 80=eighty
+pollFirstEntry 10=ten pollLastEntry 80=eighty {20=TWENTY, 30=thirty, 50=fifty}
+remove thirty null {20=TWENTY, 50=fifty}
+view-sees-put {5=five, 20=TWENTY} {5=five, 20=TWENTY, 50=fifty}
+reverse-comparator {9=81, 5=25, 3=9, 1=1} first 9 floor(4) 5 ceiling(4) 3 head(5) {9=81}
+custom-comparator {fig=3, date=4, kiwi=4, pear=4, apple=5, banana=6}
+string-keys {Fig=3, Kiwi=4, apple=5, banana=6, date=4, pear=4} Fig pear
+string-floor apple banana null {Fig=3, Kiwi=4, apple=5} {date=4, pear=4}
+char-keys { =1, a=1, e=2, m=1, p=1, r=1, t=1}  |t
+interval 3 -> 0-5
+interval 7 -> none
+interval 12 -> 10-15
+interval 25 -> 20-30
+interval 35 -> none
+equals true 3
+null-key NullPointerException
+put-all-order {1=a, 2=b, 3=c}

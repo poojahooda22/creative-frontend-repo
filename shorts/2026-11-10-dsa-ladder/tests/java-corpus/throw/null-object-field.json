@@ -1,0 +1,6 @@
+{
+  "exception": "NullPointerException",
+  "message": "Cannot read field \"val\" because \"<local1>.next.next\" is null",
+  "line": 12,
+  "out": "2\n"
+}
