@@ -5,6 +5,9 @@ dist
 .DS_Store
 .playwright-cli/
 
+# Python's bytecode caches, written beside the bake scripts on every run
+__pycache__/
+
 # Claude Code: personal settings and hook session cache
 .claude/settings.local.json
 .claude/.cache/
