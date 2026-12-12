@@ -1,0 +1,234 @@
+/* Watchlist. Measured from the design's "Watchlist" frame: the head across the page, then an 819 px
+   table column and the 340 px order panel 20 px beside it. */
+
+.dpage--wl {
+  --dpage-pad-r: 12px;
+
+  column-gap: 20px;
+  row-gap: 12px;
+}
+
+.wlp__title {
+  margin: 0;
+  color: #fff;
+  font: 500 16px/24px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.wlp__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.wlp__tabs,
+.wlp__tablist,
+.wlp__tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chip.wlp__tab[aria-selected='true'] {
+  border-color: var(--d-lilac);
+  color: var(--d-lilac);
+  font-weight: 600;
+}
+
+.wlp__add {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 28px;
+  padding: 0 12px 0 8px;
+  border: 1px solid var(--d-lilac);
+  border-radius: 8px;
+  color: var(--d-lilac);
+  font: 600 12px/16px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  transition: background-color 160ms ease-out;
+}
+
+.wlp__add:hover {
+  background: rgb(128 152 249 / 0.08);
+}
+
+.wlp__tool {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--d-rule);
+  color: #d1d1d6;
+  cursor: pointer;
+}
+
+.wlp__tool:hover {
+  color: #fff;
+}
+
+.wlp__empty {
+  margin: 0;
+  padding: 32px;
+  border: 1px solid var(--d-rule);
+  border-radius: 12px;
+  color: #a0a0ab;
+  font: 400 14px/20px var(--font-show);
+  text-align: center;
+}
+
+/* The watchlist's table: 61 px rows with rules between them, its columns as the frame sets them. */
+.itable--watchlist .itable__col-qty {
+  width: 67.5px;
+}
+
+.itable--watchlist .itable__col-price {
+  width: 114.5px;
+}
+
+.itable--watchlist .itable__col-money {
+  width: 122.2px;
+}
+
+.itable--watchlist .itable__col-returns {
+  width: 133.6px;
+}
+
+.itable--watchlist thead th {
+  height: 51px;
+}
+
+.itable--watchlist tbody th,
+.itable--watchlist tbody td {
+  height: 61px;
+  padding-top: 0;
+  background-clip: border-box;
+}
+
+.itable--watchlist tbody tr + tr > * {
+  border-top: 1px solid var(--d-rule);
+}
+
+.itable--watchlist .ipager__button {
+  border-color: #2f3036;
+  background: #1f1f23;
+}
+
+/* ---------------------------------------------------------------- similar stocks */
+
+.dpage--wl .dpage__side > * + * {
+  margin-top: 20px;
+}
+
+.similars {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.similar {
+  position: relative;
+}
+
+.similar__link {
+  position: relative;
+  display: block;
+  height: 150px;
+  border: 1px solid var(--d-rule);
+  border-radius: 12px;
+  background: var(--d-surface);
+  transition: border-color 160ms ease-out;
+}
+
+.similar__link:hover {
+  border-color: #3f3f46;
+}
+
+.similar__head {
+  position: absolute;
+  top: 14px;
+  left: 15px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  font: 500 16px/24px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.similar__label {
+  position: absolute;
+  top: 91px;
+  left: 15px;
+  color: #d1d1d6;
+  font: 400 12px/16px var(--font-show);
+}
+
+.similar__value {
+  position: absolute;
+  top: 110px;
+  left: 15px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: #fff;
+  font: 500 20px/26px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.similar__change {
+  font-size: 12px;
+}
+
+.similar__spark {
+  position: absolute;
+  right: 15px;
+  bottom: 18px;
+}
+
+.similar__add {
+  position: absolute;
+  top: 19px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--d-lilac);
+  cursor: pointer;
+}
+
+.similar__add[aria-pressed='true'] {
+  color: #a6ef67;
+}
+
+@media (max-width: 1199.98px) {
+  .dpage--wl .dpage__side > * + * {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 719.98px) {
+  .wlp__bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .wlp__tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .wlp__tab {
+    flex: none;
+  }
+}

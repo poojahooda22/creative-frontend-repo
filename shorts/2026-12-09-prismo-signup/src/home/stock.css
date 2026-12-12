@@ -1,0 +1,473 @@
+/* A stock's page, measured from the design's "watchlist > Stock page" frame: a 792 px main column from
+   x 256 and the order panel 31 px beside it. */
+
+.dpage--stock {
+  --sec-gap: 16px;
+  --dpage-pad-l: calc(var(--pad-l) + 4px);
+
+  column-gap: 31px;
+}
+
+.crumbs ol {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crumbs li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #a0a0ab;
+  font: 500 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.crumbs a {
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+}
+
+.crumbs li:first-child a {
+  margin: -2px 0;
+  color: #a0a0ab;
+}
+
+.crumbs li .mask-icon {
+  margin: 0 -2px;
+}
+
+.crumbs a[aria-current='page'] {
+  color: var(--d-lilac);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- header */
+
+.shead {
+  position: relative;
+  height: 222px;
+  border: 1px solid rgb(255 255 255 / 0.06);
+  border-radius: 12px;
+  background: linear-gradient(110deg, #26262b 0%, #1b1b1f 100%);
+}
+
+.shead__logo {
+  position: absolute;
+  top: 19px;
+  left: 19px;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #18181b;
+  color: #fff;
+  font: 600 20px/1 var(--font-show);
+}
+
+.shead__logo img {
+  display: block;
+}
+
+.shead__name {
+  position: absolute;
+  top: 20px;
+  left: 96px;
+  margin: 0;
+  color: #fff;
+  font: 500 30px/40px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.shead__tag {
+  position: absolute;
+  top: 68px;
+  left: 96px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: #43454c;
+  color: #f5f6f7;
+  font: 500 14px/24px var(--font-show);
+}
+
+.shead__price {
+  position: absolute;
+  top: 18px;
+  right: 21px;
+  margin: 0;
+  color: #fff;
+  font: 600 32px/40px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.shead__change {
+  position: absolute;
+  top: 65.5px;
+  right: 21px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 27px;
+  margin: 0;
+  padding: 0 12px 0 10px;
+  border-radius: 999px;
+  background: var(--d-rule);
+  font: 400 14px/20px var(--font-show);
+}
+
+.shead__stats {
+  position: absolute;
+  top: 120px;
+  right: 36px;
+  left: 23px;
+  display: grid;
+  grid-template-columns: 330px 270.8px auto;
+  row-gap: 28px;
+  margin: 0;
+}
+
+.shead__stat:nth-child(3n + 1) {
+  width: 225px;
+}
+
+.shead__stat {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  height: 24px;
+}
+
+.shead__stat:nth-child(3n + 1) {
+  justify-content: space-between;
+}
+
+.shead__stat dt {
+  color: #a0a0ab;
+  font: 400 16px/24px var(--font-show);
+  white-space: nowrap;
+}
+
+.shead__stat dd {
+  margin: 0;
+  color: #f4f4f5;
+  font: 500 18px/24px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- delayed-price note */
+
+.delayed {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  margin-bottom: 0;
+  padding: 0 24px 0 7px;
+  border: 1px solid var(--d-rule);
+  border-radius: 12px;
+  background: var(--d-surface);
+}
+
+.delayed img {
+  display: block;
+  flex: none;
+}
+
+.delayed__text {
+  flex: 1;
+  color: #e4e4e7;
+  font: 400 16px/22px var(--font-show);
+}
+
+.delayed__login {
+  border-radius: 4px;
+  color: var(--d-lilac);
+  font: 600 16px/22px var(--font-show);
+}
+
+.pchart-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 29px;
+  margin-bottom: 0;
+  margin-left: -1px;
+  color: #fff;
+  font: 500 18px/24px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.pchart-title .mask-icon:last-child {
+  color: #a0a0ab;
+}
+
+/* ---------------------------------------------------------------- price chart */
+
+.pchart {
+  overflow: hidden;
+  border: 1px solid var(--d-rule);
+  border-radius: 12px;
+  background: var(--d-surface);
+}
+
+.pchart:fullscreen {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  border-radius: 0;
+}
+
+.pchart__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 77.5px;
+  padding: 0 14px 0 15px;
+  background: var(--d-rule);
+}
+
+.pchart__symbol {
+  flex: 1;
+  margin: 0;
+  color: #f4f4f5;
+  font: 500 18px/24px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.pchart__watch,
+.pchart__share {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 39px;
+  padding: 0 20px 0 18px;
+  border-radius: 8px;
+  color: #fff;
+  font: 500 16px/22px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  cursor: pointer;
+}
+
+.pchart__watch {
+  border: 0;
+  background: var(--d-accent);
+}
+
+.pchart__watch[aria-pressed='true'] {
+  background: #3f4bb0;
+}
+
+.pchart__share {
+  gap: 8px;
+  padding: 0 18px 0 14px;
+  border: 1px solid #3f3f46;
+  background: none;
+}
+
+.pchart__more {
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  color: #fff;
+}
+
+.pchart__plot {
+  position: relative;
+  height: 315px;
+}
+
+.pchart__plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The plot stretches with its box; the strokes keep their weight and dashes while it does. */
+.pchart__line,
+.pchart__level,
+.pchart__drop {
+  vector-effect: non-scaling-stroke;
+}
+
+.pchart__line {
+  fill: none;
+  stroke: #a6ef67;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.pchart__level,
+.pchart__drop {
+  stroke: rgb(255 255 255 / 0.25);
+  stroke-dasharray: 4 4;
+}
+
+/* The latest price, 16 px across with a 2 px ring, centred on the line's end (--now-x, --now-y). */
+.pchart__dot {
+  position: absolute;
+  top: var(--now-y);
+  left: var(--now-x);
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 2px solid #a6ef67;
+  border-radius: 50%;
+  background: #1a1a1e;
+  pointer-events: none;
+}
+
+/* The price, level with the dot and 12 px to its right. */
+.pchart__label {
+  position: absolute;
+  top: calc(var(--now-y) - 12px);
+  left: calc(var(--now-x) + 12px);
+  padding: 0 8px;
+  border-radius: 4px;
+  background: #a6ef67;
+  color: #1a1a1e;
+  font: 600 12px/24px var(--font-show);
+}
+
+.pchart__empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  color: #a0a0ab;
+  font: 400 14px/20px var(--font-show);
+}
+
+.pchart__bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 75.5px;
+  padding: 0 16px;
+  background: var(--d-rule);
+}
+
+.pchart__ranges {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+}
+
+.pchart__range {
+  height: 37.5px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #a0a0ab;
+  font: 400 16px/22px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  cursor: pointer;
+}
+
+.pchart__range[aria-pressed='true'] {
+  background: #2f3036;
+  color: var(--d-lilac);
+  font-weight: 500;
+}
+
+.pchart__tool {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  padding: 0;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+@media (max-width: 719.98px) {
+  .shead {
+    height: auto;
+    padding: 16px;
+  }
+
+  .shead__logo,
+  .shead__name,
+  .shead__tag,
+  .shead__price,
+  .shead__change,
+  .shead__stats {
+    position: static;
+  }
+
+  .shead__stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .shead__stat,
+  .shead__stat:nth-child(3n + 1) {
+    width: auto;
+    justify-content: space-between;
+  }
+
+  .delayed {
+    height: auto;
+    padding: 10px 14px 10px 7px;
+  }
+
+  .pchart__top,
+  .pchart__bottom {
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: 12px;
+  }
+
+  .pchart__symbol {
+    white-space: nowrap;
+  }
+
+  .pchart__plot {
+    height: 220px;
+  }
+
+  /* Too little room right of the dot on a phone: the price sits to its left. */
+  .pchart__label {
+    right: calc(100% - var(--now-x) + 12px);
+    left: auto;
+  }
+}
+
+/* The stock page's order panel: as tall as its fields, and the buy button in the cooler gradient. */
+.order--stock {
+  min-height: 0;
+}
+
+.order--stock .order__watch {
+  margin-top: 32px;
+}
+
+.order--stock .order__submit--buy {
+  background: linear-gradient(90deg, #219096 0%, #26b2cb 12%, #2e9ce5 25%, #3c7fef 37%, #586ef0 50%, #6d63e8 62%, #705cdd 75%, #634fb9 87%, #473a7d 100%);
+}
+
+/* The panel lines up with the header card, below the breadcrumb, and marks the product in lilac. */
+.dpage--stock .dpage__side {
+  margin-top: 36px;
+}
+
+.order--stock .order__chip[data-checked]::after {
+  background: var(--d-lilac);
+}
+
+@media (max-width: 1199.98px) {
+  .dpage--stock .dpage__side {
+    margin-top: var(--sec-gap);
+  }
+}

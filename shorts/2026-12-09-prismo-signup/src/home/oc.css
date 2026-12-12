@@ -1,0 +1,337 @@
+/* The option chain, measured from the design's "Option chain" frame: one 1179 px column of calls and puts
+   either side of the strike. */
+
+.dpage--oc {
+  --sec-gap: 13px;
+  --dpage-pad-r: 12px;
+
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.oc-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+}
+
+.oc-crumbs a {
+  display: flex;
+  margin: -1px 0 -1px -2px;
+  border-radius: 4px;
+  color: var(--d-lilac);
+}
+
+.oc-crumbs > .mask-icon {
+  color: #a0a0ab;
+}
+
+.oc-crumbs__title {
+  margin: 0 0 0 4px;
+  color: #fff;
+  font: 500 18px/24px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.oc-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.oc-bar__search {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 283px;
+  height: 32px;
+  padding: 0 12px 0 5px;
+  border-radius: 8px;
+  background: var(--d-rule);
+  color: #fff;
+  font: 500 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.oc-bar__search .mask-icon {
+  color: #d1d1d6;
+}
+
+.oc-bar__tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.oc-bar__expiry {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 150px;
+  height: 32px;
+  padding: 0 8px 0 9px;
+  border-radius: 8px;
+  background: var(--d-rule);
+  color: #a0a0ab;
+  font: 400 14px/20px var(--font-show);
+}
+
+.oc-bar__select {
+  margin-left: auto;
+}
+
+.oc-bar__select .select__button {
+  color: var(--d-lilac);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.oc-bar__icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--d-rule);
+  color: #d1d1d6;
+  cursor: pointer;
+}
+
+.oc-bar__info-wrap {
+  position: relative;
+}
+
+.oc-bar__tip {
+  top: calc(100% + 8px);
+}
+
+.oc__note {
+  margin: 0;
+  color: #a0a0ab;
+  font: 400 12px/16px var(--font-show);
+}
+
+.oc__note:empty {
+  display: none;
+}
+
+.oc {
+  overflow-x: auto;
+  border: 1px solid var(--d-rule);
+  border-radius: 12px;
+  background: var(--d-surface);
+}
+
+.oc__table {
+  width: 100%;
+  min-width: 1100px;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.oc__col-0,
+.oc__col-1,
+.oc__col-3,
+.oc__col-9 {
+  width: 104px;
+}
+
+.oc__col-2 {
+  width: 106px;
+}
+
+.oc__col-4 {
+  width: 119.3px;
+}
+
+.oc__col-5 {
+  width: 104.7px;
+}
+
+.oc__col-6 {
+  width: 118px;
+}
+
+.oc__col-7,
+.oc__col-8,
+.oc__col-10 {
+  width: 105px;
+}
+
+.oc__table th,
+.oc__table td {
+  height: 36px;
+  padding: 0 0 0 15px;
+  color: #fff;
+  font: 400 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* CALLS and PUTS centre on the strike column's middle, where the line between them runs. */
+.oc__sides th,
+.oc__sides td {
+  height: 35px;
+  color: #fff;
+  font: 400 16px/22px var(--font-show);
+  text-align: center;
+}
+
+.oc__sides th:first-child {
+  padding: 0 0 0 52px;
+}
+
+.oc__sides th:last-child {
+  padding: 0 54px 0 0;
+}
+
+.oc__sides td {
+  padding: 0;
+  background: linear-gradient(var(--d-rule), var(--d-rule)) center / 1px 100% no-repeat;
+}
+
+.oc__heads th {
+  height: 37px;
+  border-top: 1px solid var(--d-rule);
+  font-weight: 600;
+}
+
+.oc__unit {
+  margin-left: 4px;
+  color: #87878b;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.oc__table tbody tr > * {
+  border-top: 1px solid var(--d-rule);
+}
+
+.oc__table tbody tr {
+  transition: background-color 120ms ease-out;
+}
+
+.oc__table tbody tr:hover,
+.oc__table tbody tr:focus-within {
+  background: #242429;
+}
+
+.oc__table .oc__strike {
+  padding: 0;
+  border-right: 1px solid var(--d-rule);
+  border-left: 1px solid var(--d-rule);
+  color: var(--d-lilac);
+  font-weight: 600;
+  text-align: center;
+}
+
+.oc__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--d-lilac);
+  font: 600 14px/20px var(--font-show);
+  cursor: pointer;
+}
+
+.oc__move {
+  margin-left: 2px;
+  font-size: 13px;
+}
+
+.oc__oi {
+  position: relative;
+}
+
+.oc__oi-value {
+  font-weight: 500;
+}
+
+/* Buy and sell take the OI cell over while the row is pointed at or holds focus. */
+.oc__trade {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.oc__table tbody tr:hover .oc__trade,
+.oc__table tbody tr:focus-within .oc__trade {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.oc__table tbody tr:hover .oc__oi-value,
+.oc__table tbody tr:focus-within .oc__oi-value {
+  visibility: hidden;
+}
+
+.oc__buy,
+.oc__sell {
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  color: #131316;
+  font: 600 13px/18px var(--font-show);
+  cursor: pointer;
+}
+
+.oc__buy {
+  background: #5fc3ef;
+}
+
+.oc__sell {
+  background: #f97066;
+}
+
+.oc__empty {
+  margin: 0;
+  padding: 48px 24px;
+  color: #a0a0ab;
+  font: 400 14px/20px var(--font-show);
+  text-align: center;
+}
+
+@media (hover: none) {
+  /* No hover on touch screens: keep buy and sell visible after the OI figure instead. */
+  .oc__trade {
+    position: static;
+    display: inline-flex;
+    margin-left: 6px;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .oc__table tbody tr:hover .oc__oi-value {
+    visibility: visible;
+  }
+}
+
+@media (max-width: 719.98px) {
+  .oc-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .oc-bar__search {
+    width: auto;
+  }
+
+  .oc-bar__tools {
+    justify-content: flex-end;
+  }
+}

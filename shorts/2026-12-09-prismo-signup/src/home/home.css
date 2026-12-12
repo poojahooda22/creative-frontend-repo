@@ -1,0 +1,2005 @@
+/* Prismo dashboard: Explore, Stocks. Rebuilt from the reference shot of the "Credly" dashboard, whose
+   design frame is 1440 px wide (the shot is at 104.72%). Every size and colour below was measured
+   from it in design px. DM Sans throughout; DM Mono on the portfolio card. */
+
+.dash {
+  /* The page, its lines and surfaces, and the greys and indigos below are the Figma file's own
+     (gray-iron and indigo scales); the rest was measured from the Stocks shot. */
+  --d-bg: #17171a;
+  --d-rule: #26272b;
+  --d-surface: #1a1a1e;
+  --d-surface-open: #212025;
+  --d-edge: rgb(255 255 255 / 0.045);
+  --d-text: #ececee;
+  --d-text-2: #e5e5e8;
+  --d-text-3: #c2c1c6;
+  --d-muted: #a0a0ab;
+  --d-dim: #70707b;
+  --d-accent: #6172f3;
+  --d-lilac: #8098f9;
+  --d-link: #7381c5;
+  /* Figures and lines differ: the shot draws its sparklines a shade softer than its numbers. */
+  --d-up: #97bf66;
+  --d-down: #cc6866;
+  --d-up-line: #86b659;
+  --d-down-line: #c35958;
+  --side-w: 240px;
+  --aside-w: 340px;
+  --col-gap: 36px;
+  --pad-l: 12px;
+  --pad-r: 24px;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--side-w) minmax(0, 1fr);
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--d-bg);
+  color: var(--d-text);
+  font-family: var(--font-show);
+}
+
+/* Zero specificity, so every class below styles its own links. */
+:where(.dash) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.dash :where(a, button, input, summary):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--d-accent);
+  color: #fff;
+  font: 600 14px/20px var(--font-show);
+  transform: translateY(-160%);
+}
+
+.skip:focus-visible {
+  transform: none;
+}
+
+/* ---------------------------------------------------------------- sidebar */
+
+/* From the Figma file (both Explore frames share this sidebar). Figma draws strokes inside a box without
+   taking space, so a 1 px border here comes out of the padding to keep the design's sizes. */
+.side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 20px 11px 16px 16px;
+  overflow-y: auto;
+  border-right: 1px solid var(--d-rule);
+  scrollbar-width: none;
+}
+
+.side__brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  height: 36px;
+  border-radius: 8px;
+}
+
+.side__mark {
+  width: 34px;
+  height: auto;
+}
+
+/* The design sets the name on a 39.8 px line in a 36 px row, top-aligned. */
+.side__name {
+  align-self: flex-start;
+  font: 500 24px/39.82px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  color: #fff;
+}
+
+/* The bottom padding keeps a gap above the Masterclass card on short windows. */
+.side__nav {
+  margin-top: 29px;
+  padding-bottom: 24px;
+}
+
+.side__list,
+.side__tree {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.side__list > li + li,
+.side__tree > li {
+  margin-top: 4px;
+}
+
+.side__group {
+  position: relative;
+}
+
+.side__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 6px;
+  color: var(--d-dim);
+  font: 400 14px/18.23px var(--font-show);
+  font-variation-settings: 'opsz' 9;
+  transition: color 160ms ease-out;
+}
+
+.side__item:hover,
+.side__leaf:hover {
+  color: #a0a0ab;
+}
+
+.side__icon {
+  flex: none;
+}
+
+/* The open section: a lilac wash that fades out by 86% of the row, and a rounded bar on its left edge. */
+.side__item[data-active] {
+  color: var(--d-lilac);
+  font-weight: 500;
+  font-variation-settings: 'opsz' 14;
+  background: linear-gradient(90deg, rgb(128 152 249 / 0.36) 0%, rgb(90 92 98 / 0) 85.643%);
+}
+
+.side__item[data-active]::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 14.37px);
+  left: 0;
+  width: 4px;
+  height: 28px;
+  border-radius: 2px;
+  background: var(--d-lilac);
+}
+
+.side__item[aria-current] {
+  color: var(--d-text-2);
+}
+
+/* The tree's lines (drawn in Sidebar.tsx): from under the Explore icon to each entry. */
+.side__stem {
+  position: absolute;
+  top: 38px;
+  left: 20px;
+  pointer-events: none;
+}
+
+.side__leaf {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 34.23px;
+  padding-left: 40px;
+  color: var(--d-dim);
+  font: 400 14px/18.23px var(--font-show);
+  font-variation-settings: 'opsz' 9;
+  transition: color 160ms ease-out;
+}
+
+/* The open page: a smaller wash that starts where its branch ends, with a short bar. */
+.side__leaf[aria-current='page'] {
+  color: var(--d-lilac);
+  font-weight: 500;
+  font-variation-settings: 'opsz' 14;
+}
+
+.side__leaf[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 31px;
+  width: 173px;
+  height: 26px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgb(128 152 249 / 0.36) 0%, rgb(90 92 98 / 0) 85.643%);
+}
+
+.side__leaf[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  top: 10.5px;
+  left: 31px;
+  width: 2px;
+  height: 15px;
+  border-radius: 1px;
+  background: var(--d-lilac);
+}
+
+/* The course card at the foot of the sidebar: 212 px wide, as in the design. */
+.promo {
+  position: relative;
+  flex: none;
+  margin-top: auto;
+  padding: 16px;
+  border-radius: 8px;
+  background: linear-gradient(115.81deg, rgb(63 63 70 / 0.5) 4.326%, #131316 95.422%);
+}
+
+/* Its stroke: the file says #51525c, but the export shows a card stroke that is light at the upper left and
+   dark down the right edge. Two fades fitted to the stroke's pixels along all four edges. */
+.promo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background:
+    linear-gradient(105deg, rgb(255 255 255 / 0.22) 0%, rgb(255 255 255 / 0) 25%),
+    linear-gradient(265deg, rgb(0 0 0 / 0.4) 0%, rgb(0 0 0 / 0) 15%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+.promo__title {
+  margin: 0;
+  padding-right: 24px;
+  font: 600 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  color: #fafafa;
+}
+
+.promo__close {
+  position: absolute;
+  z-index: 1;
+  top: 4px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--d-dim);
+  cursor: pointer;
+  transition: color 160ms ease-out;
+}
+
+.promo__close:hover {
+  color: #d1d1d6;
+}
+
+.promo__body {
+  margin: 4px 0 0;
+  font: 400 11px/18px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  color: var(--d-muted);
+}
+
+/* Stocks' picture is the design's export, with its own corners and play button. */
+.promo__picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 16px;
+}
+
+/* F&O's is put together as the design builds it: the photo, cropped by a 6 px frame, under a frosted play button. */
+.promo__frame {
+  position: relative;
+  display: block;
+  height: 136px;
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.04);
+}
+
+.promo__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(0 0 0 / 0.08);
+  border-radius: inherit;
+}
+
+.promo__photo {
+  position: absolute;
+  top: calc(50% + var(--photo-dy, 30.5px));
+  left: 50%;
+  width: 182px;
+  height: 241px;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+}
+
+.promo__play {
+  position: absolute;
+  bottom: 7px;
+  left: 7px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.promo__play svg {
+  display: block;
+}
+
+.promo__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.promo__dismiss,
+.promo__explore {
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  font: 600 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  cursor: pointer;
+}
+
+.promo__dismiss {
+  color: var(--d-muted);
+}
+
+.promo__dismiss:hover {
+  color: #d1d1d6;
+}
+
+.promo__explore {
+  color: var(--d-lilac);
+}
+
+.promo__explore:hover {
+  color: #a4b4fc;
+}
+
+/* ---------------------------------------------------------------- body and top bar */
+
+.dash__body {
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.dash__main:focus {
+  outline: none;
+}
+
+/* From the Figma file: 16 px above a 48 px row, the line 75 px down. */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--aside-w);
+  column-gap: var(--col-gap);
+  align-items: center;
+  height: 76px;
+  padding: 16px var(--pad-r) 11px var(--pad-l);
+  border-bottom: 1px solid var(--d-rule);
+  background: var(--d-bg);
+}
+
+.top__start {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 48px;
+}
+
+.account {
+  position: relative;
+  min-width: 0;
+}
+
+.top__member {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.avatar__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* The account menu: one line of who is signed in, and Log out. */
+.account__menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 8;
+  display: grid;
+  gap: 6px;
+  width: 260px;
+  padding: 12px;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 12px;
+  background: #1f1e24;
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.75);
+}
+
+.account__menu[hidden] {
+  display: none;
+}
+
+.account__who {
+  margin: 0 0 4px;
+  overflow: hidden;
+  font: 400 12px/16px var(--font-show);
+  color: var(--d-muted);
+  text-overflow: ellipsis;
+}
+
+.account__action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--d-text);
+  font: 500 14px/20px var(--font-show);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms ease-out;
+}
+
+.account__action:hover {
+  background: rgb(255 255 255 / 0.06);
+}
+
+/* Initials on the design's indigo disc where the design has a photo. */
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #93a6fb, #7489f2);
+  color: #151830;
+  font: 600 17px/1 var(--font-show);
+  letter-spacing: 0.01em;
+}
+
+/* Figma sets this "normal"-height text about 1 px lower in its box than a browser does (measured on the
+   2x export); 2 px of top padding in the centred block moves it down by that 1 px. */
+.top__who {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.top__name {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  font: 500 16px/20.83px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  color: #d1d1d6;
+}
+
+.top__name-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pro {
+  flex: none;
+  padding: 1px 7px 1px 5px;
+  border: 1px solid var(--d-lilac);
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgb(128 152 249 / 0.1), rgb(76 90 147 / 0));
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.05);
+  color: var(--d-lilac);
+  font: 700 12px/15.62px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.top__handle {
+  margin: 0;
+  overflow: hidden;
+  font: 400 14px/18.23px var(--font-show);
+  font-variation-settings: 'opsz' 9;
+  color: var(--d-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top__rule {
+  flex: none;
+  align-self: stretch;
+  width: 1px;
+  margin: 0 24px;
+  background: linear-gradient(180deg, rgb(97 114 243 / 0) 0%, #6172f3 51%, rgb(97 114 243 / 0) 100%);
+}
+
+.deposit {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px 0 14px;
+  border-radius: 8px;
+  background: var(--d-accent);
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.05);
+  color: #fff;
+  font: 600 14px/18.23px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  transition:
+    filter 160ms ease-out,
+    transform 140ms var(--ease-out);
+}
+
+.deposit:hover {
+  filter: brightness(1.08);
+}
+
+.deposit:active {
+  transform: scale(0.97);
+}
+
+.top__end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 11.5px;
+}
+
+/* Figma centres the icon and placeholder in its 145 px button, which puts the icon 15 px in. */
+.search {
+  position: relative;
+  flex: none;
+  width: 145px;
+}
+
+.search__icon {
+  position: absolute;
+  top: 8px;
+  left: 15px;
+  color: #d1d1d6;
+  pointer-events: none;
+}
+
+.search__input {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px 0 40px;
+  border: 1px solid var(--d-rule);
+  border-radius: 8px;
+  background: var(--d-surface);
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.05);
+  color: #fff;
+  font: 400 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 9;
+  transition: border-color 160ms ease-out;
+}
+
+.search__input::placeholder {
+  color: #fff;
+  opacity: 1;
+}
+
+.search__input:hover {
+  border-color: #3f3f46;
+}
+
+.search__input:focus-visible {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px rgb(128 152 249 / 0.22);
+}
+
+/* Chrome keeps room for the clear button even when the field is empty, which clips the placeholder. */
+.search__input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.iconbtn,
+.help {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  border: 1px solid var(--d-rule);
+  border-radius: 8px;
+  background: var(--d-surface);
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.05);
+  color: #d1d1d6;
+  transition:
+    border-color 160ms ease-out,
+    color 160ms ease-out;
+}
+
+.iconbtn {
+  width: 36px;
+}
+
+.iconbtn--settings {
+  width: 44px;
+}
+
+.help {
+  justify-content: flex-start;
+  gap: 6px;
+  width: 82px;
+  padding-left: 11px;
+  font: 500 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.iconbtn:hover,
+.help:hover {
+  border-color: #3f3f46;
+  color: #fff;
+}
+
+.iconbtn__badge {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 21px;
+  background: var(--d-accent);
+  color: #fff;
+  font: 700 11px/1 var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+/* ---------------------------------------------------------------- explore: layout and headings */
+
+.explore {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--aside-w);
+  column-gap: var(--col-gap);
+  align-items: start;
+  padding: 19px var(--pad-r) 24px var(--pad-l);
+}
+
+.explore__main,
+.explore__side {
+  min-width: 0;
+}
+
+/* From the Figma file: a 24 px title row with its link centred in it. */
+.sec__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.sec__title {
+  margin: 0;
+  font: 500 16px/24px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  color: #fff;
+}
+
+.sec__more {
+  flex: none;
+  border-radius: 4px;
+  color: var(--d-lilac);
+  font: 400 12px/18px var(--font-show);
+  font-variation-settings: 'opsz' 9;
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+  transition: color 160ms ease-out;
+}
+
+.sec__more:hover {
+  color: #a4b4fc;
+}
+
+.sec--tools,
+.sec--cap {
+  margin-top: 19.5px;
+}
+
+.sec--sectors {
+  margin-top: 9px;
+}
+
+.sec--lists {
+  margin-top: 19.5px;
+}
+
+/* ---------------------------------------------------------------- most traded */
+
+.traded-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.traded {
+  --strip: 120 120 130;
+}
+
+.traded--nvidia {
+  --strip: 85 112 64;
+}
+
+.traded--meta {
+  --strip: 52 86 117;
+}
+
+.traded--tesla {
+  --strip: 113 63 63;
+}
+
+.traded__link {
+  position: relative;
+  display: block;
+  height: 152px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.05);
+  border-radius: 12px;
+  background: linear-gradient(110deg, #252429 0%, #212025 40%, #1d1c21 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.03);
+  transition:
+    border-color 200ms ease-out,
+    transform 200ms var(--ease-out);
+}
+
+.traded__link:hover {
+  border-color: rgb(255 255 255 / 0.1);
+}
+
+/* The company's colour behind its logo and name, fading to the right. */
+.traded__strip {
+  position: absolute;
+  top: 9.5px;
+  left: 0;
+  width: 96px;
+  height: 43px;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--strip)) 0%,
+    rgb(var(--strip) / 0.69) 25%,
+    rgb(var(--strip) / 0.41) 50%,
+    rgb(var(--strip) / 0.16) 75%,
+    rgb(var(--strip) / 0) 100%
+  );
+}
+
+.traded__head {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.traded__name {
+  margin-top: 3px;
+  font: 500 14px/20px var(--font-show);
+  color: #dedee0;
+}
+
+.traded__quote {
+  position: absolute;
+  top: 16px;
+  right: 17px;
+  display: grid;
+  justify-items: end;
+  font: 400 12px/16px var(--font-show);
+}
+
+.traded__symbol {
+  color: #c7c6ca;
+}
+
+.traded__value {
+  position: absolute;
+  left: 15px;
+  bottom: 12.7px;
+  display: grid;
+  gap: 4.3px;
+}
+
+.traded__label {
+  font: 400 12px/16px var(--font-show);
+  color: #dfdee2;
+}
+
+.traded__price {
+  font: 500 18px/24px var(--font-show);
+  color: #f3f2f5;
+}
+
+.traded__spark {
+  position: absolute;
+  right: 15px;
+  bottom: 17.5px;
+}
+
+.move--up {
+  color: var(--d-up);
+}
+
+.move--down {
+  color: var(--d-down);
+}
+
+/* ---------------------------------------------------------------- company logos */
+
+.brand {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 24%;
+  background: #26252b;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.04);
+}
+
+.brand__art {
+  display: block;
+}
+
+.brand__art :is(svg, img) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.brand__monogram {
+  font: 600 10px/1 var(--font-show);
+  letter-spacing: 0.02em;
+  color: #b9b8be;
+}
+
+/* ---------------------------------------------------------------- sparkline */
+
+.spark {
+  display: block;
+  overflow: visible;
+}
+
+.spark--up {
+  color: var(--d-up-line);
+}
+
+.spark--down {
+  color: var(--d-down-line);
+}
+
+.spark__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.spark__halo {
+  fill: currentColor;
+  opacity: 0.12;
+}
+
+.spark__ring {
+  fill: #1b1b1d;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+/* ---------------------------------------------------------------- products and tools */
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16.5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The tile, from the Figma file (the same component on both Explore pages): 128 px tall, a grey wash at
+   20% over the surface, and a stroke that fades from the upper left. Gradients converted from Figma's end
+   points. Stocks lays its rendered icon and label out in the grid below; F&O places its art (Fno.tsx). */
+.tool {
+  position: relative;
+  display: grid;
+  grid-template-rows: 72px auto;
+  justify-items: center;
+  align-content: start;
+  row-gap: 5px;
+  height: 128px;
+  padding-top: 11px;
+  border-radius: 12px;
+  background:
+    linear-gradient(120.1deg, rgb(81 82 92 / 0.2) -4.52%, rgb(26 26 30 / 0.2) 103.09%),
+    var(--d-surface);
+}
+
+.tool::before,
+.tool::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.tool::after {
+  padding: 1px;
+  background: linear-gradient(137.47deg, rgb(63 63 70 / 0.8) 0.54%, rgb(38 39 43 / 0) 100.37%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.tool::before {
+  background: rgb(255 255 255 / 0.035);
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.tool:hover::before {
+  opacity: 1;
+}
+
+.tool__icon {
+  display: block;
+  width: 72px;
+  height: 72px;
+  transition: transform 260ms var(--ease-out);
+}
+
+.tool__label {
+  font: 500 14px/18.23px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  color: #f4f4f5;
+}
+
+/* ---------------------------------------------------------------- sectors */
+
+.sectors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sector {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  /* The shot sizes each chip by hand; 17 px a side (18 with the border) keeps its five-and-three rows
+     at 1431 to 1440 px. */
+  padding: 0 17px;
+  border: 1px solid rgb(255 255 255 / 0.035);
+  border-radius: 8px;
+  background: var(--d-surface);
+  font: 400 14px/20px var(--font-show);
+  transition: border-color 200ms ease-out;
+}
+
+.sector:hover {
+  border-color: rgb(255 255 255 / 0.1);
+}
+
+.sector__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 50%;
+}
+
+.sector__name {
+  color: #e6e5e9;
+}
+
+.sector__count {
+  margin-left: 10px;
+  color: #8a95d6;
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------------- market-cap table */
+
+.mtable {
+  container-type: inline-size;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.04);
+  border-radius: 12px;
+  background: var(--d-surface);
+}
+
+.mtable__table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.mtable__col-trend {
+  width: 74px;
+}
+
+.mtable__col-pb {
+  width: 159px;
+}
+
+.mtable__col-roe {
+  width: 98.5px;
+}
+
+.mtable__col-price {
+  width: 96.5px;
+}
+
+.mtable__col-watch {
+  width: 96.5px;
+}
+
+/* From the design's width (789 px inside the border) up, the figure columns grow in proportion and the
+   chart column takes what is left. The company column stays 105.5 px wider than P/B, which keeps the
+   chart midway between the longest name and the P/B figures, as drawn. At 789 px this is the drawn layout. */
+@container (min-width: 789px) {
+  .mtable__col-company {
+    width: calc(20.152cqw + 105.5px);
+  }
+
+  .mtable__col-trend {
+    width: auto;
+  }
+
+  .mtable__col-pb {
+    width: 20.152cqw;
+  }
+
+  .mtable__col-roe {
+    width: 12.484cqw;
+  }
+
+  .mtable__col-price,
+  .mtable__col-watch {
+    width: 12.231cqw;
+  }
+}
+
+.mtable th,
+.mtable td {
+  padding: 0;
+  vertical-align: middle;
+  text-align: left;
+}
+
+/* "Company" is set larger than the figures' headers, as in the shot. */
+.mtable thead th {
+  height: 44px;
+  font: 400 12px/16px var(--font-show);
+  color: var(--d-text-2);
+  white-space: nowrap;
+}
+
+.mtable thead th:first-child {
+  padding-left: 15px;
+  font: 500 14px/20px var(--font-show);
+}
+
+.mtable abbr {
+  text-decoration: none;
+}
+
+.mtable .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.mtable th:last-child,
+.mtable td:last-child {
+  padding-right: 17px;
+}
+
+/* The line under the header: lilac, fading out toward the right. */
+.mtable thead tr {
+  background:
+    linear-gradient(90deg, rgb(110 110 170 / 0.42) 0%, rgb(110 110 170 / 0.3) 55%, rgb(110 110 170 / 0.12) 100%) 15px 100% / calc(100% - 32px) 1px
+    no-repeat;
+}
+
+.mtable tbody tr {
+  height: 61px;
+}
+
+.mtable tbody tr + tr {
+  border-top: 1px solid #212025;
+}
+
+.mtable tbody th {
+  padding-left: 15px;
+  font-weight: 400;
+}
+
+.mtable__company {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mtable__names {
+  display: grid;
+  min-width: 0;
+}
+
+.mtable__name {
+  overflow: hidden;
+  font: 400 12px/16px var(--font-show);
+  color: #dad9de;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mtable__symbol {
+  font: 400 12px/16px var(--font-show);
+  color: #939298;
+}
+
+/* Centred in its column; the up shape (73.5 px) sits where the design puts both shapes. */
+.mtable__trend .spark {
+  margin-left: calc(50% - 37.25px);
+}
+
+.mtable tbody td {
+  font: 400 14px/20px var(--font-show);
+  color: #d7d6da;
+}
+
+.mtable__price,
+.mtable__change {
+  display: block;
+}
+
+.mtable__price {
+  font: 500 14px/18px var(--font-show);
+  color: #c8c7cb;
+}
+
+.mtable__change {
+  font: 400 12px/16px var(--font-show);
+}
+
+.watch {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-right: -0.5px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #8094fb;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out);
+}
+
+.watch[aria-pressed='false'] {
+  color: #7680c4;
+}
+
+.watch:hover {
+  color: #a5b3ff;
+}
+
+.watch:active {
+  transform: scale(0.92);
+}
+
+/* ---------------------------------------------------------------- investments */
+
+/* From the Figma file. The fill's two stops are the inspector's (#3F3F46 at 50% opacity at 23%, #131316 at 70%);
+   its direction, the 1 px rim and the shadow were fitted to the frame's 2x export. No glass blur here: the card
+   sits on a flat page. */
+.pcard--dash {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135.6deg, rgb(63 63 70 / 0.5) -3%, #131316 103.2%);
+  box-shadow: 30px 10px 48px -2px rgb(0 0 0 / 0.68);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* The design's "card stroke", drawn inside the edge: light along the upper left, gone a third of the way across,
+   then a dark line along the bottom and right. */
+.pcard--dash::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    126.5deg,
+    rgb(255 255 255 / 0.18) 0%,
+    rgb(255 255 255 / 0.14) 8%,
+    rgb(255 255 255 / 0.08) 15%,
+    rgb(255 255 255 / 0.03) 22%,
+    transparent 28%,
+    rgb(0 0 0 / 0.08) 38%,
+    rgb(0 0 0 / 0.03) 50%,
+    rgb(0 0 0 / 0.17) 62%,
+    rgb(0 0 0 / 0.26) 76%,
+    rgb(0 0 0 / 0.15) 90%,
+    rgb(0 0 0 / 0.03) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* The sign-up panel's spectrum sheen is not on the dashboard's card. */
+.pcard--dash .pcard__sheen {
+  display: none;
+}
+
+/* In the design the figures end 16 px above the card's bottom edge. */
+.pcard--dash .pcard__figures {
+  bottom: 16px;
+}
+
+/* Traced on the 343 px sign-up card; on this 340 px card the design keeps it at the same distance from the left,
+   which puts its tips on the right edge. */
+.pcard--dash .pcard__ribbon {
+  inset: 0 auto auto 0;
+  width: 343px;
+  height: 200px;
+}
+
+/* The dashboard's card sets its figures a little tighter than the sign-up panel's. */
+.pcard--dash .pcard__label {
+  margin-top: 3.4px;
+}
+
+.pcard--dash .pcard__value {
+  margin-top: 4px;
+}
+
+.pcard--dash .pcard__change {
+  margin-top: 2px;
+}
+
+.pcard--dash .pcard__mark {
+  top: 16px;
+  left: 16px;
+  width: 35px;
+}
+
+.pcard--dash .pcard__name {
+  max-width: 220px;
+  letter-spacing: 0.045em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* In the design each line of text brightens from left to right across its own width (measured from the 2x
+   export). The date's gradient spans the width of "Portfolio Value", so it stops at a mid grey; the handle is flat. */
+.pcard--dash .pcard__figures {
+  justify-items: start;
+}
+
+.pcard--dash :is(.pcard__name, .pcard__period, .pcard__label, .pcard__value, .pcard__change) {
+  background: linear-gradient(90deg, #63656b, #dbdbdd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pcard--dash .pcard__period {
+  background-image: linear-gradient(90deg, #63656b, #a9a9ac);
+}
+
+.pcard--dash .pcard__handle {
+  color: #72727d;
+}
+
+/* ---------------------------------------------------------------- watchlists */
+
+.wl {
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.04);
+  border-radius: 12px;
+  background: var(--d-surface);
+}
+
+.wl__lists {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wl__list + .wl__list {
+  border-top: 1px solid #232227;
+}
+
+.wl__list[data-open] {
+  background: var(--d-surface-open);
+}
+
+.wl__heading {
+  margin: 0;
+  font: inherit;
+}
+
+.wl__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  height: 61px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--d-text-2);
+  text-align: left;
+  cursor: pointer;
+}
+
+.wl__toggle:focus-visible {
+  outline-offset: -3px;
+}
+
+.wl__list:not([data-open]) .wl__toggle {
+  padding-bottom: 3px;
+}
+
+/* The shot's first row is a pixel shorter than the rest. */
+.wl__list:first-child .wl__toggle {
+  height: 60px;
+}
+
+.wl__list[data-open] .wl__toggle {
+  height: 43.5px;
+  padding-bottom: 2px;
+}
+
+.wl__titles {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.wl__name {
+  overflow: hidden;
+  font: 500 14px/20px var(--font-show);
+  color: var(--d-text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wl__count {
+  font: 400 12px/16px var(--font-show);
+  color: #929197;
+}
+
+.wl__caret {
+  flex: none;
+  color: #e2e1e6;
+  transition: transform 240ms var(--ease-out);
+}
+
+.wl__list[data-open] .wl__name {
+  color: #dcdcdf;
+}
+
+.wl__list[data-open] .wl__caret {
+  transform: rotate(180deg);
+  color: #9b9aa0;
+}
+
+/* The open list grows from nothing to its height; the panel stays mounted (inert when shut). */
+.wl__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms var(--ease-out);
+}
+
+.wl__list[data-open] .wl__panel {
+  grid-template-rows: 1fr;
+}
+
+.wl__panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.wl__items {
+  margin: 0;
+  padding: 0 0 8px;
+  list-style: none;
+  background:
+    linear-gradient(90deg, rgb(110 110 170 / 0.42) 0%, rgb(110 110 170 / 0.3) 60%, rgb(110 110 170 / 0.14) 100%) 16px 0 / calc(100% - 32px) 1px
+    no-repeat;
+}
+
+/* Each row's content sits a little below centre, as in the shot. */
+.wl__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 47.75px;
+  margin: 0 16px;
+  padding-top: 7px;
+}
+
+.wl__item + .wl__item {
+  border-top: 1px solid rgb(255 255 255 / 0.035);
+}
+
+.wl__item-names {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.wl__item-name {
+  overflow: hidden;
+  font: 400 12px/16px var(--font-show);
+  color: #d2d1d6;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wl__item-symbol {
+  font: 400 12px/16px var(--font-show);
+  color: #8f8e94;
+}
+
+.wl__item-quote {
+  display: grid;
+  justify-items: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.wl__item-price {
+  font: 400 13px/17px var(--font-show);
+  color: #dad9de;
+}
+
+.wl__item-change {
+  font: 400 12px/16px var(--font-show);
+}
+
+.wl__empty {
+  margin: 0;
+  padding: 12px 16px 16px;
+  font: 400 12px/18px var(--font-show);
+  color: var(--d-muted);
+}
+
+.wl__all {
+  display: block;
+  padding: 4px 16px 14px;
+  font: 500 12px/16px var(--font-show);
+}
+
+.wl__all {
+  color: var(--d-link);
+}
+
+.wl__all:hover {
+  color: #a8b0f2;
+}
+
+.wl__create {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 51px;
+  padding: 2px 16px 0;
+  border: 0;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0) 40%, rgb(0 0 0 / 0) 60%, rgb(0 0 0 / 0.1)),
+    var(--spectrum);
+  color: #fff;
+  font: 600 14px/20px var(--font-show);
+  text-shadow: 0 1px 1px rgb(60 30 10 / 0.18);
+  cursor: pointer;
+  transition: filter 160ms ease-out;
+}
+
+.wl__create:hover {
+  filter: brightness(1.06) saturate(1.04);
+}
+
+.wl__create:focus-visible {
+  outline-offset: -4px;
+}
+
+/* The new-list dialog. */
+.newlist {
+  width: min(360px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 16px;
+  background: #1d1c21;
+  color: var(--d-text);
+  box-shadow: 0 32px 80px -20px rgb(0 0 0 / 0.7);
+}
+
+.newlist::backdrop {
+  background: rgb(8 8 12 / 0.6);
+}
+
+.newlist__form {
+  display: grid;
+  padding: 20px;
+  font-family: var(--font-show);
+}
+
+.newlist__title {
+  margin: 0 0 16px;
+  font: 600 16px/24px var(--font-show);
+}
+
+.newlist__label {
+  margin-bottom: 6px;
+  font: 500 14px/20px var(--font-show);
+  color: #b9b8bd;
+}
+
+.newlist__input {
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #2c2c32;
+  border-radius: 8px;
+  background: #17171a;
+  color: var(--d-text);
+  font: 400 16px/24px var(--font-show);
+}
+
+.newlist__input::placeholder {
+  color: #5c5b62;
+}
+
+.newlist__input:focus-visible {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px rgb(128 152 249 / 0.22);
+}
+
+.newlist__input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.newlist__error {
+  margin: 6px 0 0;
+  font: 400 14px/20px var(--font-show);
+  color: var(--error);
+}
+
+.newlist__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.newlist__cancel,
+.newlist__create {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font: 600 14px/20px var(--font-show);
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out);
+}
+
+.newlist__cancel {
+  border: 1px solid #2c2c32;
+  background: #1a1a1e;
+  color: var(--d-text);
+}
+
+.newlist__create {
+  border: 0;
+  background: var(--d-accent);
+  color: #fff;
+}
+
+.newlist__cancel:active,
+.newlist__create:active {
+  transform: scale(0.97);
+}
+
+/* ---------------------------------------------------------------- screens still in design */
+
+.design {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  max-width: 560px;
+  padding: 48px var(--pad-r) 48px var(--pad-l);
+}
+
+.design__title {
+  margin: 0;
+  font: 600 28px/36px var(--font-show);
+  letter-spacing: -0.01em;
+}
+
+.design__title:focus {
+  outline: none;
+}
+
+.design__body {
+  margin: 0;
+  font: 400 16px/24px var(--font-show);
+  color: var(--d-muted);
+}
+
+.design__back {
+  margin-top: 10px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: var(--d-accent);
+  color: #fff;
+  font: 600 14px/20px var(--font-show);
+}
+
+/* ---------------------------------------------------------------- welcome note */
+
+.welcome-region {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  z-index: 10;
+  width: min(520px, calc(100% - 32px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.welcome {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 12px 14px 16px;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 12px;
+  background: rgb(31 30 36 / 0.92);
+  box-shadow: 0 24px 60px -18px rgb(0 0 0 / 0.75);
+  backdrop-filter: blur(12px);
+  pointer-events: auto;
+}
+
+.welcome__text {
+  margin: 0;
+  font: 400 14px/20px var(--font-show);
+  color: #b9b8bd;
+}
+
+.welcome__text strong {
+  color: var(--d-text);
+  font-weight: 600;
+}
+
+.welcome__close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: -4px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #8a898f;
+  cursor: pointer;
+}
+
+.welcome__close:hover {
+  color: #e2e1e6;
+}
+
+/* ---------------------------------------------------------------- motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  .tool:hover .tool__icon {
+    transform: translateY(-3px) scale(1.03);
+  }
+
+  .traded__link:hover {
+    transform: translateY(-2px);
+  }
+
+  .explore .sec,
+  .side__nav,
+  .promo,
+  .top {
+    animation: dash-rise 700ms var(--ease-out) both;
+  }
+
+  .top {
+    animation-name: dash-fade;
+  }
+
+  .sec--traded {
+    animation-delay: 60ms;
+  }
+
+  .sec--invest {
+    animation-delay: 110ms;
+  }
+
+  .sec--tools {
+    animation-delay: 140ms;
+  }
+
+  .sec--lists {
+    animation-delay: 190ms;
+  }
+
+  .sec--sectors {
+    animation-delay: 220ms;
+  }
+
+  .sec--cap {
+    animation-delay: 280ms;
+  }
+
+  .promo {
+    animation-delay: 260ms;
+  }
+
+  .welcome {
+    animation: dash-rise 420ms var(--ease-out) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wl__panel,
+  .wl__caret,
+  .tool__icon,
+  .traded__link {
+    transition: none;
+  }
+}
+
+@keyframes dash-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes dash-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- smaller windows */
+
+/* Narrower desktops: the P/B column gives up its slack first. */
+@media (max-width: 1359.98px) {
+  .mtable__col-pb {
+    width: 96px;
+  }
+}
+
+/* Below 1200 px the right column moves under the main one, its two blocks side by side. */
+@media (max-width: 1199.98px) {
+  .top {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .explore {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .explore__side {
+    display: grid;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    column-gap: 24px;
+    margin-top: 20px;
+  }
+
+  .sec--lists {
+    margin-top: 0;
+  }
+}
+
+/* Tablets and phones: no sidebar; sections go to a bar along the bottom. */
+@media (max-width: 1023.98px) {
+  .dash {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 6;
+    padding: 0;
+    overflow: visible;
+    border-top: 1px solid var(--d-rule);
+    border-right: 0;
+    background: rgb(23 23 25 / 0.94);
+    backdrop-filter: blur(14px);
+  }
+
+  .side__brand,
+  .side__tree,
+  .side__stem,
+  .promo {
+    display: none;
+  }
+
+  .side__nav {
+    margin: 0;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  }
+
+  .side__list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .side__list > li + li {
+    margin-top: 0;
+  }
+
+  .side__item {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    height: 52px;
+    padding: 0;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .side__item[data-active] {
+    background: none;
+  }
+
+  .side__item[data-active]::before {
+    top: 0;
+    right: 30%;
+    left: 30%;
+    width: auto;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+  }
+
+  .dash__body {
+    padding-bottom: calc(66px + env(safe-area-inset-bottom));
+  }
+
+  .top {
+    padding: 0 16px;
+  }
+
+  .top__rule,
+  .deposit,
+  .search,
+  .iconbtn--settings,
+  .help {
+    display: none;
+  }
+
+  .explore {
+    padding: 16px 16px 24px;
+  }
+
+  .explore__side {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+  }
+
+  .welcome-region {
+    bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 719.98px) {
+  .tools {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  /* Cards scroll sideways instead of squeezing three into a phone. */
+  .traded-row {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(236px, 72%);
+    grid-auto-flow: column;
+    margin: 0 -16px;
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+  }
+
+  .traded {
+    scroll-snap-align: start;
+  }
+
+  .mtable {
+    overflow-x: auto;
+  }
+
+  .mtable__table {
+    min-width: 600px;
+  }
+
+  .mtable__col-pb {
+    width: 70px;
+  }
+
+  .top__handle {
+    display: none;
+  }
+}

@@ -1,0 +1,438 @@
+/* The order panel (OrderPanel.tsx), measured from the Investments > Stocks frame: a 340 x 586 card with
+   24 px sides, blocks 24 px apart, 32 px fields, and the note and button at its foot. */
+
+.order {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 586px;
+  padding: 19px 23px 19px;
+  border: 1px solid var(--d-rule);
+  border-radius: 12px;
+  background: var(--d-surface);
+}
+
+.order__head {
+  position: relative;
+}
+
+.order__name {
+  margin: 0;
+  border-radius: 4px;
+  color: #fff;
+  font: 500 20px/26px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.order__close {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #a0a0ab;
+  cursor: pointer;
+  transition: color 160ms ease-out;
+}
+
+.order__close:hover {
+  color: #fff;
+}
+
+.order__quote {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 0;
+  color: #d1d1d6;
+  font: 400 12px/16px var(--font-show);
+  font-variation-settings: 'opsz' 9;
+}
+
+.order__dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Two tabs over a 2 px track; the chosen one's half of the track is lit. */
+.order__tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 4px;
+  margin-top: 24px;
+  background: linear-gradient(var(--d-rule), var(--d-rule)) bottom / 100% 2px no-repeat;
+}
+
+.order__tab {
+  position: relative;
+  height: 32px;
+  padding: 0 0 12px;
+  border: 0;
+  border-radius: 6px 6px 0 0;
+  background: none;
+  color: #a0a0ab;
+  font: 500 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  cursor: pointer;
+  transition: color 160ms ease-out;
+}
+
+.order__tab[aria-selected='true'] {
+  color: #fff;
+}
+
+.order__tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: #d4d4d5;
+}
+
+.order__tab:hover {
+  color: #fff;
+}
+
+.order__products {
+  display: flex;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.order__chip {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--d-rule);
+  color: #959ba0;
+  font: 500 12px/16px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  cursor: pointer;
+  transition: color 160ms ease-out;
+}
+
+.order__chip:hover {
+  color: #d1d1d6;
+}
+
+/* The chosen product: a rainbow ring (sampled round the design's chip) on the panel's own surface. */
+.order__chip[data-checked] {
+  background: var(--d-surface);
+  color: #fff;
+}
+
+.order__chip[data-checked]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(170deg, #f74e34 0%, #f85f38 22%, #fed25a 55%, #9fe7a0 80%, #1ee8f5 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+.order__chip:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.order__chip--icon {
+  width: 40px;
+  padding: 0;
+}
+
+.order__chip--icon img {
+  display: block;
+}
+
+.order__field {
+  position: relative;
+  margin-top: 24px;
+}
+
+.order__label-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 16px;
+  margin-bottom: 8px;
+}
+
+.order__label {
+  color: #d1d1d6;
+  font: 400 12px/16px var(--font-show);
+  font-variation-settings: 'opsz' 9;
+}
+
+.order__input {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 12px 0 16px;
+  border-radius: 8px;
+  background: var(--d-rule);
+}
+
+.order__input:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.order__input input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 400 12px/16px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  outline: none;
+}
+
+.order__input input:disabled {
+  color: #a0a0ab;
+}
+
+.order__input input[aria-invalid='true'] {
+  color: #fda29b;
+}
+
+/* The steppers sit where the design draws them: 16 px icons 24 px apart, in 24 px buttons. */
+.order__step {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #a0a0ab;
+  cursor: pointer;
+}
+
+.order__step + .order__step {
+  margin-left: 12px;
+}
+
+.order__step:hover {
+  color: #fff;
+}
+
+.order__error {
+  margin: 6px 0 -10px;
+  color: #fda29b;
+  font: 400 12px/16px var(--font-show);
+}
+
+.order__help {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: -2px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #a0a0ab;
+  cursor: pointer;
+}
+
+.order__tip {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 6;
+  width: 240px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 10px;
+  background: #1f1e24;
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.75);
+  color: #d1d1d6;
+  font: 400 12px/16px var(--font-show);
+}
+
+.order__tip[hidden] {
+  display: none;
+}
+
+/* What the demo would have sent, in the empty space the design leaves above the note. */
+.order__status {
+  margin: 16px 0 0;
+  color: #a0a0ab;
+  font: 400 12px/16px var(--font-show);
+}
+
+.order__status:empty {
+  display: none;
+}
+
+.order__watch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  margin: auto 0 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--d-lilac);
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.03));
+  color: #fff;
+  font: 400 12px/16px var(--font-show);
+  font-variation-settings: 'opsz' 9;
+}
+
+.order__watch-icon {
+  flex: none;
+}
+
+/* The buy button's fill, sampled every 20 px along its middle row. */
+.order__submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 40px;
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    #642c2b 0%,
+    #8c3632 5.8%,
+    #ad4137 12.7%,
+    #c64c3a 19.5%,
+    #d7583b 26.4%,
+    #e3653c 33.2%,
+    #e6773d 40.1%,
+    #e38e42 47%,
+    #daa747 53.8%,
+    #c6ba54 60.6%,
+    #a8c46a 67.5%,
+    #7cc588 74.3%,
+    #50c1a4 81.2%,
+    #34b0a8 88%,
+    #239092 94.9%,
+    #1f6b6f 100%
+  );
+  color: #fff;
+  font: 700 13px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: filter 160ms ease-out;
+}
+
+.order__submit--sell {
+  background: linear-gradient(90deg, #1f6b6f 0%, #239092 8%, #50c1a4 25%, #a8c46a 40%, #daa747 50%, #e3653c 70%, #ad4137 88%, #642c2b 100%);
+}
+
+.order__submit:hover {
+  filter: brightness(1.08);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .order__submit:active {
+    transform: scale(0.98);
+  }
+}
+
+.order--closed {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.order__empty {
+  margin: 0;
+  color: #a0a0ab;
+  font: 400 14px/20px var(--font-show);
+}
+
+.order__reopen {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid #404788;
+  border-radius: 8px;
+  background: #252633;
+  color: #fff;
+  font: 600 14px/20px var(--font-show);
+  cursor: pointer;
+}
+
+/* Compact: the watchlist's and the stock page's panel, with quantity and price on one line each. */
+.order--compact {
+  min-height: 434px;
+}
+
+.order__inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.order--compact .order__label {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.order--compact .select--plain .select__button {
+  height: 20px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.order__inline .order__input {
+  flex: none;
+  width: 107px;
+  height: 31px;
+  margin-left: auto;
+  padding: 0 8px;
+  border: 1px solid #2f3036;
+}
+
+.order__inline .order__input input {
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.order__input--stepper .order__step + input {
+  margin: 0 2px;
+}
+
+.order__input--stepper .order__step {
+  width: 20px;
+}
+
+.order__input--stepper .order__step + .order__step {
+  margin-left: 0;
+}

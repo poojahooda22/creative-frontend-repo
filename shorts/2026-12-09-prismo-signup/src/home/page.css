@@ -1,0 +1,86 @@
+/* The grid every designed dpage shares: a main column and the 340 px column beside it, 37 px apart,
+   as the Explore and Investments frames lay them out. Each dpage sets its own gap between sections.
+   A dpage whose frame differs sets --dpage-aside, --dpage-pad-l or --dpage-pad-r, never the column or
+   padding properties themselves: those belong to the breakpoints below, and a page rule setting them
+   would win over the breakpoints (same specificity, later file). */
+
+.dpage {
+  --sec-gap: 20px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--dpage-aside, var(--aside-w));
+  column-gap: 37px;
+  /* A short dpage must not stretch its rows to the window's height. */
+  align-content: start;
+  align-items: start;
+  padding: 20px var(--dpage-pad-r, var(--pad-r)) 24px var(--dpage-pad-l, var(--pad-l));
+}
+
+.dpage__main,
+.dpage__side {
+  min-width: 0;
+}
+
+.dpage__main > * + *,
+.dpage__side > * + * {
+  margin-top: var(--sec-gap);
+}
+
+/* A line icon cut from the design, drawn in the text colour through its alpha. */
+.mask-icon {
+  display: block;
+  width: var(--icon-size, 24px);
+  height: var(--icon-size, 24px);
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+/* Below 1200 px the side column moves under the main one, its blocks side by side. */
+@media (max-width: 1199.98px) {
+  .dpage {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: var(--pad-l) var(--pad-r);
+  }
+
+  .dpage__side {
+    display: grid;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    gap: 20px 24px;
+    align-items: start;
+    margin-top: var(--sec-gap);
+  }
+
+  .dpage__side > * + * {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .dpage {
+    padding: 16px 16px 24px;
+  }
+
+  .dpage__side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A row of cards that scrolls sideways on a phone instead of squeezing. */
+@media (max-width: 719.98px) {
+  .dpage .hscroll {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(236px, 78%);
+    grid-auto-flow: column;
+    margin: 0 -16px;
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+  }
+
+  .dpage .hscroll > * {
+    scroll-snap-align: start;
+  }
+}

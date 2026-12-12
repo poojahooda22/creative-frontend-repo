@@ -1,0 +1,636 @@
+/* Tools, measured from the design's "tools" frame: the tool shelf across the page, then a 775 px column
+   (screener and calculator side by side, peer comparison below) and the 363 px tutorials 28 px beside it. */
+
+.dpage--tools {
+  --dpage-aside: 363px;
+  --dpage-pad-r: 25px;
+
+  column-gap: 28px;
+  row-gap: 20px;
+}
+
+.dpage--tools .dpage__main > * + * {
+  margin-top: 0;
+}
+
+.dpage--tools .sec--coins .sec__head,
+.dpage--tools .sec--earn .sec__head {
+  margin-bottom: 8.5px;
+}
+
+.dpage--tools .sec--peers {
+  margin-top: 19.5px;
+}
+
+.dpage--tools .sec--peers .sec__head {
+  margin-bottom: 9.5px;
+}
+
+.dpage--tools .sec__title {
+  font-size: 17px;
+}
+
+.dpage--tools .sec--shelf .sec__title {
+  font-size: 16px;
+}
+
+/* ---------------------------------------------------------------- shelf */
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16.75px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The design lays a faint diamond lattice over each card, strongest towards the right. */
+.shelf__card {
+  position: relative;
+  display: block;
+  height: 139.5px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.07);
+  border-radius: 16px;
+  background:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.03) 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.03) 0 1px, transparent 1px 11px),
+    linear-gradient(120deg, #202024, #1b1b1f);
+  color: #fff;
+  transition: border-color 160ms ease-out;
+}
+
+.shelf__card:hover {
+  border-color: rgb(255 255 255 / 0.16);
+}
+
+.shelf__label {
+  position: absolute;
+  top: 10.5px;
+  left: 11px;
+  font: 500 16px/22px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.shelf__body {
+  position: absolute;
+  top: 37px;
+  left: 11px;
+  width: 98px;
+  color: #d1d1d6;
+  font: 400 13px/16px var(--font-show);
+}
+
+/* 104 px at the design's 217 px card; in a narrower card it shrinks so it never reaches the
+   description, which ends 109 px in (11 px inset + 98 px). */
+.shelf__art {
+  position: absolute;
+  top: 15px;
+  right: 3px;
+  display: block;
+  width: min(104px, calc(100% - 111px));
+  height: auto;
+}
+
+.shelf__arrow {
+  position: absolute;
+  bottom: 12px;
+  left: 11px;
+  color: #d1d1d6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shelf__art {
+    transition: transform 260ms var(--ease-out);
+  }
+
+  .shelf__card:hover .shelf__art {
+    transform: translateY(-3px) scale(1.03);
+  }
+}
+
+/* ---------------------------------------------------------------- screener and calculator */
+
+.tools-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tools-note {
+  margin: 8px 0 0;
+  color: #a0a0ab;
+  font: 400 12px/16px var(--font-show);
+}
+
+.tools-note:empty {
+  display: none;
+}
+
+.tcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 279px;
+  overflow: hidden;
+  border: 1px solid var(--d-rule);
+  border-radius: 12px;
+  background: var(--d-surface);
+}
+
+.tcard--peers {
+  height: auto;
+  container-type: inline-size;
+}
+
+.tcard__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  margin-top: auto;
+  padding: 0 14px 0 16px;
+  border-top: 1px solid var(--d-rule);
+  background: var(--d-surface);
+}
+
+.tcard__refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: #fff;
+  font: 400 14px/20px var(--font-show);
+  cursor: pointer;
+}
+
+.tcard__refresh .mask-icon {
+  color: #a0a0ab;
+}
+
+.tcard__tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tcard__tools a {
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  color: #a0a0ab;
+}
+
+.tcard__tools img {
+  display: block;
+}
+
+/* The screener's list scrolls behind its footer, as the design cuts its last row. */
+.coins {
+  display: block;
+  flex: 1;
+  container-type: inline-size;
+  min-height: 0;
+  overflow-y: auto;
+  border-spacing: 0;
+  scrollbar-width: none;
+}
+
+.coins thead,
+.coins tbody {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.coins th,
+.coins td {
+  padding: 0;
+  color: #fff;
+  font: 400 16px/22px var(--font-show);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.coins thead th {
+  height: 50px;
+  border-bottom: 1px solid var(--d-rule);
+  color: #d1d1d6;
+  font-size: 14px;
+}
+
+.coins thead th:first-child {
+  padding-left: 15px;
+  color: #fff;
+  font-weight: 500;
+}
+
+.coins thead th:first-child .mask-icon {
+  display: inline-block;
+  margin-left: -2px;
+  vertical-align: middle;
+}
+
+/* The design's columns at its 375.5 px card: names 139, chart 88, invested 80.5 and current 68. Header and
+   body are separate tables here, so both take these widths; the chart column takes what is left. */
+.coins tr > :nth-child(1) {
+  width: 128px;
+}
+
+.coins tr > :nth-child(3) {
+  width: 80.5px;
+}
+
+.coins tr > :nth-child(4) {
+  width: 68px;
+}
+
+/* Centred in its column, which puts the chart midway between the names and the invested figures. */
+.coins td .spark {
+  margin-left: calc(50% - 36.75px);
+}
+
+/* From the design's width up, the figure columns grow in proportion and the names stay 58.5 px wider
+   than the invested column, keeping the chart centred in the gap. At 375.5 px this is the drawn layout. */
+@container (min-width: 375.5px) {
+  .coins tr > :nth-child(1) {
+    width: calc(21.438cqw + 58.5px);
+  }
+
+  .coins tr > :nth-child(3) {
+    width: 21.438cqw;
+  }
+
+  .coins tr > :nth-child(4) {
+    width: 18.109cqw;
+  }
+}
+
+/* Too narrow for four columns: the chart gives way so the names and figures never collide. */
+@container (max-width: 329.98px) {
+  .coins tr > :nth-child(1) {
+    width: auto;
+  }
+
+  .coins tr > :nth-child(2) {
+    display: none;
+  }
+
+  .coins tr > :nth-child(3) {
+    width: 72px;
+  }
+}
+
+.coins .coins__num {
+  padding-right: 12px;
+  text-align: right;
+}
+
+.coins tbody th,
+.coins tbody td {
+  height: 50.8px;
+}
+
+.coins tbody th {
+  padding-left: 11px;
+}
+
+.coins__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 500;
+}
+
+.coins td.imove--up {
+  color: #a6ef67;
+}
+
+.coins td.imove--down {
+  color: #f97066;
+}
+
+.earn__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 42px;
+  margin: 0 14px 0 12px;
+  border-bottom: 1px solid var(--d-rule);
+}
+
+.earn__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font: 500 14px/20px var(--font-show);
+}
+
+.earn__quote {
+  color: #fff;
+  font: 500 16px/22px var(--font-show);
+}
+
+.earn__quote .imove--down {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 14px;
+}
+
+.erange {
+  margin: 21px 23px 0 21px;
+}
+
+.erange + .erange {
+  margin-top: 19px;
+}
+
+.erange__labels,
+.erange__values {
+  display: flex;
+  justify-content: space-between;
+  color: #a0a0ab;
+  font: 400 13px/18px var(--font-show);
+}
+
+.erange__values {
+  color: #fff;
+  font-size: 14px;
+}
+
+/* The range from low to high, red to green, with the day's price marked on it. */
+.erange__track,
+.peers__bar {
+  position: relative;
+  display: block;
+  height: 4px;
+  margin: 12px 6px 12px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #f04438 0%, #f97066 25%, #c2c45a 60%, #84cc16 100%);
+}
+
+.erange__track::before,
+.erange__track::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.erange__track::before {
+  left: 0;
+  background: #f97066;
+}
+
+.erange__track::after {
+  left: 100%;
+  background: #a6ef67;
+}
+
+.erange__mark,
+.peers__mark {
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background: #fff;
+  transform: translate(-50%, -50%);
+}
+
+/* ---------------------------------------------------------------- peer comparison */
+
+.peers {
+  width: 100%;
+  min-width: 640px;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.peers th,
+.peers td {
+  padding: 0;
+  color: #fff;
+  font: 400 14px/20px var(--font-show);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.peers thead th {
+  height: 41px;
+  border-bottom: 1px solid var(--d-rule);
+  color: #d1d1d6;
+  font-weight: 500;
+}
+
+.peers th:nth-child(1) {
+  width: 258px;
+  padding-left: 34px;
+}
+
+.peers th:nth-child(2) {
+  width: 180px;
+}
+
+.peers th:nth-child(3) {
+  width: 158px;
+}
+
+.peers th:nth-child(4) {
+  width: 139px;
+}
+
+/* From the design's width (773 px) up, every column grows in proportion, so the table fills the card
+   the way the design spreads it instead of leaving the right side empty. */
+@container (min-width: 773px) {
+  .peers th:nth-child(1) {
+    width: 33.376cqw;
+  }
+
+  .peers th:nth-child(2) {
+    width: 23.286cqw;
+  }
+
+  .peers th:nth-child(3) {
+    width: 20.44cqw;
+  }
+
+  .peers th:nth-child(4) {
+    width: 17.982cqw;
+  }
+}
+
+.peers .peers__center {
+  text-align: center;
+}
+
+.peers thead .mask-icon {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.peers__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.peers tbody th,
+.peers tbody td {
+  height: 60px;
+}
+
+.peers tbody tr + tr > * {
+  border-top: 1px solid var(--d-rule);
+}
+
+.peers tbody th {
+  padding-left: 34px;
+}
+
+.peers__pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 500 16px/22px var(--font-show);
+}
+
+.peers__pair img {
+  display: block;
+}
+
+/* 146 px of the design's 180 px column; it grows with the column. */
+.peers__bar {
+  width: calc(100% - 34px);
+  margin: 0 0 0 18px;
+}
+
+.peers__move {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.peers__save {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--d-lilac);
+  cursor: pointer;
+}
+
+.peers__save[aria-pressed='true'] {
+  color: #a6ef67;
+}
+
+/* ---------------------------------------------------------------- tutorials */
+
+.tutorials {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tutorial {
+  position: relative;
+  height: 224px;
+  padding: 19px 20px 0 24px;
+  border: 1px solid var(--d-rule);
+  border-radius: 16px;
+  background: var(--d-surface);
+}
+
+.tutorial__by {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  color: #a0a0ab;
+  font: 400 14px/20px var(--font-show);
+}
+
+.tutorial__title {
+  margin: 6px 0 0;
+  font: 400 18px/28px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.tutorial__title a {
+  border-radius: 4px;
+  color: #fff;
+}
+
+.tutorial__title a:hover {
+  color: #d1d1d6;
+}
+
+.tutorial__tags {
+  margin: 4px 0 0;
+  color: var(--d-lilac);
+  font: 400 13px/18px var(--font-show);
+}
+
+.tutorial__people {
+  position: absolute;
+  top: 146px;
+  left: 20px;
+  display: block;
+}
+
+.tutorial__play {
+  position: absolute;
+  top: 146px;
+  right: 18px;
+  display: block;
+  border-radius: 50%;
+}
+
+.tutorial__play img {
+  display: block;
+}
+
+@media (max-width: 1199.98px) {
+  .shelf {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dpage--tools .dpage__side {
+    display: block;
+  }
+}
+
+@media (max-width: 719.98px) {
+  .tools-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tcard--peers {
+    overflow-x: auto;
+  }
+
+  .tutorial__people {
+    max-width: calc(100% - 100px);
+    height: auto;
+  }
+}

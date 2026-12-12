@@ -1,0 +1,860 @@
+/* Explore, F&O. From the Figma file's "Explore>F&O" frame (1443 x 974 below the browser bar): every size,
+   colour, gradient and type style below is the file's own, or measured from its 2x export where the file is
+   ambiguous (noted). Figma draws strokes inside a box without taking space, so where a box has both a
+   1 px border and padding, the padding here is 1 px less than the design's. */
+
+.fno {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--aside-w);
+  column-gap: 37px;
+  align-items: start;
+  padding: 20px var(--pad-r) 24px var(--pad-l);
+}
+
+.fno__main,
+.fno__side {
+  min-width: 0;
+}
+
+.fno__main > * + *,
+.fno__side > * + * {
+  margin-top: 20px;
+}
+
+.fmove--up {
+  color: #a6ef67;
+}
+
+.fmove--down {
+  color: #f97066;
+}
+
+/* ---------------------------------------------------------------- products and tools */
+
+/* The tile itself is .tool (home.css). Here each illustration sits where the design draws it. */
+.tool--placed {
+  display: block;
+  padding: 0;
+  container-type: inline-size;
+}
+
+.tool__art {
+  position: absolute;
+  top: var(--art-top);
+  left: calc(50% + var(--art-dx));
+  width: var(--art-w);
+  height: var(--art-h);
+  transform: translateX(-50%);
+  transition: transform 260ms var(--ease-out);
+}
+
+/* 14 px at the design's 118 px tile; smaller only when a narrow window squeezes the tiles. */
+.tool--placed .tool__label {
+  position: absolute;
+  top: var(--label-top);
+  right: 0;
+  left: 0;
+  font-size: min(14px, 13.4cqi);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- indices */
+
+.idx {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.idx__card {
+  position: relative;
+  height: 200px;
+  border-radius: 12px;
+  background: var(--d-surface);
+}
+
+/* The card's stroke fades out from left to right. */
+.idx__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #26272b, rgb(38 39 43 / 0));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+.idx__name {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  font: 500 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  color: #fff;
+}
+
+/* The 16 px icon in a 24 px target. */
+.idx__expand {
+  position: absolute;
+  top: 14px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  transition: filter 160ms ease-out;
+}
+
+.idx__expand:hover {
+  filter: brightness(1.5);
+}
+
+.idx__expand img {
+  display: block;
+}
+
+/* The design's candles, clipped to its 220.7 x 105 chart area. The SVG does not keep its aspect ratio,
+   so the candles span the card edge to edge at any width: squeezed in narrower cards, spread in wider ones. */
+.idx__chart {
+  position: absolute;
+  top: 36px;
+  left: 16px;
+  display: block;
+  width: calc(100% - 32px);
+  height: 105px;
+  object-fit: fill;
+}
+
+/* 141 px in the design; Figma sets this "normal"-height text 1 px lower than a browser does (measured). */
+.idx__price {
+  position: absolute;
+  top: 142px;
+  left: 16px;
+  margin: 0;
+  font: 500 18px/23.44px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  color: #fff;
+}
+
+.idx__move {
+  position: absolute;
+  top: 168px;
+  left: 16px;
+  margin: 0;
+  font: 400 12px/16px var(--font-show);
+  font-variation-settings: 'opsz' 9;
+}
+
+/* ---------------------------------------------------------------- positions */
+
+.pos__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 24px;
+}
+
+.pos__title-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* 16 px icons, 16 px apart in the design; each sits in a 24 px target. */
+.pos__tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: -4px;
+}
+
+.pos__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  transition: filter 160ms ease-out;
+}
+
+.pos__icon:hover {
+  filter: brightness(1.5);
+}
+
+.pos__icon :is(img, svg) {
+  display: block;
+}
+
+.pos__add {
+  margin-left: -4px;
+}
+
+/* Measured from the export: the chips' top edge is 9 px under the title row. */
+.pos__filters {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.pos__chips {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* As drawn: Figma rounds each label's width up to whole pixels, so the chips carry the design's widths
+   (Fno.tsx); the label sits 1 px lower than a browser centres it (measured), hence 2 px of top padding. */
+.chip {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 4.57px;
+  height: 28px;
+  padding: 2px 11px 0;
+  border: 1px solid var(--d-rule);
+  border-radius: 8px;
+  background: var(--d-surface);
+  color: #959ba0;
+  font: 500 12px/15.24px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease-out,
+    color 160ms ease-out;
+}
+
+.chip:hover {
+  border-color: #3f3f46;
+  color: #d1d1d6;
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--d-lilac);
+  color: var(--d-lilac);
+  font-weight: 600;
+}
+
+.chip--icon {
+  width: 40px;
+  padding: 0;
+}
+
+.chip img {
+  display: block;
+}
+
+.pos__table-wrap {
+  margin-top: 12px;
+  padding: 11px 15px;
+  overflow-x: auto;
+  border: 1px solid var(--d-rule);
+  border-radius: 12px;
+  background: var(--d-surface);
+}
+
+.pos__table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+/* The design's row: a 200 px name, the chart centred in what is left, then 72 px figures 26 px apart. */
+.pos__col-name {
+  width: 200px;
+}
+
+.pos__col-symbol {
+  width: 72px;
+}
+
+.pos__col-fig {
+  width: 98px;
+}
+
+.pos__col-watch {
+  width: 80px;
+}
+
+.pos__table th,
+.pos__table td {
+  padding: 0;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.pos__table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.pos__table thead th {
+  padding-bottom: 12px;
+  font: 500 12px/15.62px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.pos__table thead .pos__th-name {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* The 12 px headers sit 1 px lower in the export than a browser centres them (measured). */
+.pos__table thead th:not(.pos__th-name) {
+  padding-top: 1px;
+  padding-bottom: 11px;
+}
+
+.pos__table .pos__th-gap {
+  padding-left: 26px;
+}
+
+/* Under the header a lilac line fades to the right; between rows a grey one does. Both are 0.6 px. */
+.pos__table thead tr {
+  background: linear-gradient(90deg, #8098f9, rgb(128 152 249 / 0)) 0 100% / 100% 0.6px no-repeat;
+}
+
+.pos__table tbody tr:not(:last-child) {
+  background: linear-gradient(90deg, #35363b, rgb(53 54 59 / 0) 99%) 0 100% / 100% 0.6px no-repeat;
+}
+
+.pos__table tbody :is(th, td) {
+  padding: 12px 0;
+  font: 400 14px/18.23px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  color: #fff;
+}
+
+.pos__table tbody th {
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.pos__name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.pos__trend img {
+  display: block;
+  margin: 0 auto;
+}
+
+.pos__stack span {
+  display: block;
+}
+
+.pos__quote-move {
+  font-size: 12px;
+  line-height: 15.62px;
+}
+
+.pos__table .pos__watch {
+  padding-right: 2px;
+  text-align: right;
+}
+
+.pos .watch,
+.pos .watch[aria-pressed='false'] {
+  color: var(--d-lilac);
+}
+
+.pos .watch svg {
+  display: block;
+}
+
+/* ---------------------------------------------------------------- your investments */
+
+/* The design builds this card turned on its side; its fill, stroke, shadows and text styles are turned back
+   here (fill 200.6deg in the turned frame is 110.6deg on screen; the shadow falls right and down, as the export
+   shows). */
+.icard {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  border: 0.835px solid #51525c;
+  border-radius: 20.045px;
+  background: linear-gradient(110.6deg, rgb(63 63 70 / 0.5) 2.551%, #131316 81.303%);
+  box-shadow:
+    30.067px 10.022px 53.453px rgb(2 3 3 / 0.7),
+    inset -13.363px -5.011px 66.816px rgb(248 249 249 / 0.03);
+}
+
+.icard__mark {
+  position: absolute;
+  top: 15.17px;
+  left: 15.17px;
+  transform: rotate(180deg);
+}
+
+.icard__view {
+  position: absolute;
+  top: 15.17px;
+  right: 15.17px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--d-rule);
+  border-radius: 8px;
+  background: var(--d-surface);
+}
+
+/* The card's text: each line brightens from left to right. The design gives white fading out past the line's
+   end; Figma's render of that is darker than a browser's, so each line's ramp is fitted to the 2x export. */
+.icard__view-text {
+  background: linear-gradient(90deg, rgb(79 79 83), rgb(213 213 217));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font: 500 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.icard__view-caret {
+  display: block;
+  flex: none;
+}
+
+/* Out to the card's outer edge, under the stroke, as the design draws them. */
+.icard__arcs {
+  position: absolute;
+  right: -0.835px;
+  bottom: -0.835px;
+  display: block;
+}
+
+.icard__copy {
+  position: absolute;
+  bottom: 15.17px;
+  left: 15.17px;
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  margin: 0;
+}
+
+/* The design's text shadows, as filters: Chrome paints a text-shadow over gradient-clipped text, not under it. */
+.icard__copy span {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0.835px 0.835px 2.506px #1e2226) drop-shadow(-0.835px -0.835px 1.67px rgb(255 255 255 / 0.08));
+}
+
+.icard__lede {
+  width: 144px;
+  background-image: linear-gradient(90deg, rgb(137 137 139), rgb(232 232 234));
+  font: 400 12px/16px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.icard__value {
+  background-image: linear-gradient(90deg, rgb(105 106 110), rgb(205 206 210));
+  font: 800 23.385px/30px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  letter-spacing: 0.8185px;
+  white-space: nowrap;
+}
+
+.icard__today {
+  background-image: linear-gradient(90deg, rgb(97 97 101), rgb(213 213 217));
+  font: 400 12px/16px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+/* ---------------------------------------------------------------- watchlists */
+
+.cl {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--d-surface);
+}
+
+/* Drawn over the rows, as Figma draws an inside stroke. */
+.cl::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--d-rule);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.cl__lists {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cl__heading {
+  margin: 0;
+  font: inherit;
+}
+
+.cl__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  background: none;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cl__toggle:focus-visible {
+  outline-offset: -3px;
+}
+
+.cl__titles {
+  display: grid;
+  min-width: 0;
+}
+
+.cl__title {
+  overflow: hidden;
+  font: 500 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl__count {
+  font: 400 12px/18px var(--font-show);
+  font-variation-settings: 'opsz' 9;
+  color: var(--d-muted);
+}
+
+.cl__caret {
+  flex: none;
+}
+
+/* The open list: a lifted band with the title alone, then a lilac line that fades to the right. */
+.cl__list[data-open] {
+  padding: 12px 16px 0;
+  background: rgb(38 39 43 / 0.6);
+}
+
+.cl__list[data-open] .cl__toggle {
+  padding: 0;
+}
+
+.cl__list[data-open] .cl__caret {
+  color: var(--d-muted);
+}
+
+.cl__panel {
+  margin-top: 8px;
+  padding-top: 8px;
+  background: linear-gradient(90deg, #8098f9, rgb(128 152 249 / 0)) 0 0 / 100% 0.6px no-repeat;
+}
+
+.cl__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cl__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 0 4px;
+}
+
+.cl__grip {
+  flex: none;
+  color: #3f3f46;
+  transform: rotate(-90deg);
+}
+
+.cl__body {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  height: 56px;
+  padding: 4px 0;
+}
+
+.cl__item:not(:last-child) .cl__body {
+  box-shadow: inset 0 -1px #2c2d31;
+}
+
+/* Name and expiry sit at the top of the row; the quote is centred in it. */
+.cl__names {
+  display: grid;
+  align-content: start;
+  align-self: stretch;
+  min-width: 0;
+}
+
+.cl__name,
+.cl__price {
+  font: 400 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.cl__meta,
+.cl__move {
+  font: 400 12px/18px var(--font-show);
+  font-variation-settings: 'opsz' 9;
+  white-space: nowrap;
+}
+
+.cl__meta {
+  color: var(--d-muted);
+}
+
+.cl__quote {
+  display: grid;
+  justify-items: end;
+  transition: opacity 120ms ease-out;
+}
+
+/* Buy, sell and remove replace the quote while the row is hovered, focused or tapped. */
+.cl__actions {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+  transition: opacity 120ms ease-out;
+}
+
+.cl__item:is(:focus-within, [data-actions]) .cl__actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cl__item:is(:focus-within, [data-actions]) .cl__quote {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .cl__item:hover .cl__actions {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .cl__item:hover .cl__quote {
+    opacity: 0;
+  }
+}
+
+.cl__act {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 1px 0 0;
+  border: 0;
+  border-radius: 6px;
+  box-shadow:
+    0 4px 4px rgb(0 0 0 / 0.04),
+    0 0 0.5px rgb(0 0 0 / 0.04);
+  color: #fff;
+  font: 600 12px/18px var(--font-show);
+  cursor: pointer;
+  transition: filter 160ms ease-out;
+}
+
+.cl__act:hover {
+  filter: brightness(1.1);
+}
+
+.cl__act--buy {
+  background: #6172f3;
+}
+
+.cl__act--sell {
+  background: #ff692e;
+}
+
+.cl__act--remove {
+  padding: 0;
+  background: #3f3f46;
+}
+
+.cl__act svg {
+  display: block;
+}
+
+.cl__all {
+  display: block;
+  padding: 0 0 14px;
+  color: var(--d-lilac);
+  font: 500 12px/16px var(--font-show);
+}
+
+.cl__empty {
+  margin: 0;
+  padding: 0 0 14px;
+  font: 400 12px/18px var(--font-show);
+  color: var(--d-muted);
+}
+
+/* The design builds this button from three colour columns (cyan, blue, violet) layered and blurred; a
+   browser cannot repeat Figma's blend of them, so this is the button as the 2x export shows it, sampled every
+   20 px along rows 12 px above and below the label (they agree within a few levels). */
+.cl__create {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    rgb(32 120 126) 0.6%,
+    rgb(33 133 138) 2.4%,
+    rgb(34 154 162) 5.9%,
+    rgb(36 177 193) 11.8%,
+    rgb(39 184 216) 17.6%,
+    rgb(44 176 230) 23.5%,
+    rgb(47 159 240) 29.4%,
+    rgb(54 145 246) 35.3%,
+    rgb(64 133 250) 41.2%,
+    rgb(76 124 250) 47.1%,
+    rgb(90 116 249) 52.9%,
+    rgb(103 108 247) 58.8%,
+    rgb(110 102 243) 64.7%,
+    rgb(114 98 236) 70.6%,
+    rgb(114 94 227) 76.5%,
+    rgb(110 89 214) 82.4%,
+    rgb(102 81 192) 88.2%,
+    rgb(86 69 160) 94.1%,
+    rgb(78 62 140) 97.1%,
+    rgb(70 58 123) 99.4%
+  );
+  color: #fff;
+  font: 600 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  text-align: left;
+  cursor: pointer;
+  transition: filter 160ms ease-out;
+}
+
+.cl__create:hover {
+  filter: brightness(1.08);
+}
+
+.cl__create:focus-visible {
+  outline-offset: -4px;
+}
+
+.cl__create-icon {
+  flex: none;
+}
+
+/* ---------------------------------------------------------------- motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  .tool--placed:hover .tool__art {
+    transform: translateX(-50%) translateY(-3px) scale(1.03);
+  }
+}
+
+/* ---------------------------------------------------------------- smaller windows */
+
+/* Below 1200 px the right column moves under the main one, its two blocks side by side (as on Stocks). */
+@media (max-width: 1199.98px) {
+  .fno {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fno__side {
+    display: grid;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    column-gap: 24px;
+    margin-top: 20px;
+  }
+
+  .fno__side > * + * {
+    margin-top: 0;
+  }
+}
+
+/* The table keeps its columns and scrolls inside its frame once the column is narrower than they need. */
+.pos__table {
+  min-width: 600px;
+}
+
+@media (max-width: 1023.98px) {
+  .fno {
+    padding: 16px 16px 24px;
+  }
+
+  .fno__side {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+  }
+}
+
+@media (max-width: 719.98px) {
+  /* Index cards scroll sideways instead of squeezing three into a phone. */
+  .idx {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(236px, 72%);
+    grid-auto-flow: column;
+    margin: 0 -16px;
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+  }
+
+  .idx__card {
+    scroll-snap-align: start;
+  }
+
+  .pos__head {
+    height: auto;
+  }
+
+  .pos__filters {
+    flex-wrap: wrap;
+  }
+}

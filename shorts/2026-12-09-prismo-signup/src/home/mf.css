@@ -1,0 +1,542 @@
+/* Explore, Mutual Funds. Every size and position is measured from the design's 2x render of the frame
+   (the Figma file's "Explore>MUTUAL FUNDS"); text tops are set so each baseline lands where the render
+   has it, and sizes were matched to the render's ink widths. */
+
+.dpage--emf {
+  --sec-gap: 36px;
+}
+
+/* The design's Quick Access block sits 1 px further down than the even rhythm gives. */
+.dpage--emf .sec--quick {
+  margin-top: calc(var(--sec-gap) + 1px);
+}
+
+/* ---------------------------------------------------------------- popular funds */
+
+.pfunds,
+.hfunds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16.75px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pfund {
+  position: relative;
+  display: block;
+  height: 172.5px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(125deg, #212126 0%, #1b1b1f 100%);
+}
+
+/* The same stroke as the product tiles: light at the upper left, gone by the lower right. */
+.pfund::after,
+.pfund::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.pfund::after {
+  padding: 1px;
+  background: linear-gradient(137.47deg, rgb(63 63 70 / 0.8) 0.54%, rgb(38 39 43 / 0) 100.37%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.pfund::before {
+  background: rgb(255 255 255 / 0.035);
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.pfund:hover::before {
+  opacity: 1;
+}
+
+/* The brand colour fades out across the header, as measured along its middle row. */
+.pfund__band {
+  position: absolute;
+  top: 10.5px;
+  left: 0;
+  width: 100%;
+  height: 42px;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--tint)) 0%,
+    rgb(var(--tint) / 0.45) 19%,
+    rgb(var(--tint) / 0.12) 43%,
+    rgb(var(--tint) / 0) 60%
+  );
+}
+
+.pfund__logo {
+  position: absolute;
+  top: 15.5px;
+  left: 16px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: #1f1f23;
+}
+
+.pfund__logo img {
+  display: block;
+}
+
+.pfund__name {
+  position: absolute;
+  top: 22.6px;
+  left: 52.5px;
+  color: #fff;
+  font: 400 14px/normal var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.pfund__returns {
+  position: absolute;
+  top: 21.6px;
+  right: 16px;
+  color: #fff;
+  font: 500 16px/normal var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+/* 224 px in the design's 252 px card: the line keeps those margins and stretches with the card. */
+.pfund__line {
+  position: absolute;
+  top: 39.5px;
+  left: 16px;
+  display: block;
+  width: calc(100% - 28.2px);
+  height: 66px;
+}
+
+/* Stretched sideways, the strokes and the baseline's 4 px dashes keep their screen size. */
+.pfund__line path {
+  vector-effect: non-scaling-stroke;
+}
+
+.pfund__line--up {
+  color: #a6ef67;
+}
+
+.pfund__line--down {
+  color: #f97066;
+}
+
+.pfund__base {
+  stroke: #26272b;
+  stroke-dasharray: 4 4;
+}
+
+.pfund__stats {
+  position: absolute;
+  top: 108px;
+  right: 16px;
+  left: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  height: 55px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.02);
+}
+
+.pfund__stat {
+  position: relative;
+}
+
+.pfund__value,
+.pfund__label,
+.pfund__gauge {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.pfund__value {
+  top: 7.1px;
+  color: #f4f4f5;
+  font: 500 12px/normal var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.pfund__gauge {
+  top: 2.5px;
+  display: block;
+}
+
+.pfund__label {
+  top: 34.1px;
+  color: #a0a0ab;
+  font: 400 10px/normal var(--font-show);
+  font-variation-settings: 'opsz' 9;
+}
+
+/* ---------------------------------------------------------------- collections */
+
+/* ---------------------------------------------------------------- funds by Prismo */
+
+.hfund {
+  position: relative;
+  display: block;
+  height: 151.5px;
+  border: 1px solid var(--d-rule);
+  border-radius: 12px;
+  background: var(--d-surface);
+  transition: border-color 160ms ease-out;
+}
+
+.hfund:hover,
+.quick__link:hover,
+.sips:hover {
+  border-color: #3f3f46;
+}
+
+/* Positions below are inside the card's 1 px border, fitted to the render. */
+.hfund__logo,
+.quick__icon {
+  position: absolute;
+  top: 15.5px;
+  left: 15px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--d-rule);
+}
+
+.hfund__mark {
+  width: 20px;
+  height: auto;
+}
+
+.hfund__name {
+  position: absolute;
+  top: 54.4px;
+  right: 15px;
+  left: 15px;
+  overflow: hidden;
+  color: #fff;
+  font: 400 14px/normal var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.hfund__label {
+  position: absolute;
+  top: 92.6px;
+  left: 15px;
+  color: #a0a0ab;
+  font: 400 12px/normal var(--font-show);
+  font-variation-settings: 'opsz' 9;
+}
+
+.hfund__returns {
+  position: absolute;
+  top: 111.7px;
+  left: 15px;
+  color: #fff;
+  font: 500 20px/normal var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  white-space: nowrap;
+}
+
+.hfund__period {
+  color: #a0a0ab;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* Anchored to the card's bottom-right, as drawn, so a wider card keeps it in the corner. */
+.hfund__spark {
+  position: absolute;
+  top: 96px;
+  right: 12.2px;
+}
+
+/* ---------------------------------------------------------------- quick access */
+
+.quick {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12.5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quick__link {
+  position: relative;
+  display: block;
+  height: 99.5px;
+  border: 1px solid var(--d-rule);
+  border-radius: 12px;
+  background: var(--d-surface);
+  transition: border-color 160ms ease-out;
+}
+
+.quick__icon {
+  --icon-size: 24px;
+}
+
+/* The design strokes these icons with a grey gradient, as on F&O's small icons. */
+.quick__icon .mask-icon {
+  background: linear-gradient(180deg, #838f99, #5e6770);
+}
+
+.quick__label {
+  position: absolute;
+  top: 64.4px;
+  right: 15px;
+  left: 15px;
+  color: #fff;
+  font: 400 14px/normal var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+/* ---------------------------------------------------------------- your investments */
+
+.icard__current {
+  position: absolute;
+  top: 15.17px;
+  right: 15.17px;
+  display: grid;
+  justify-items: end;
+  margin: 0;
+}
+
+.icard__current-value {
+  background: linear-gradient(90deg, rgb(70 70 74), rgb(190 190 194));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font: 400 20px/26px 'DM Mono', ui-monospace, monospace;
+}
+
+.icard__current-label {
+  color: #8e8e93;
+  font: 400 10px/14px 'DM Mono', ui-monospace, monospace;
+}
+
+/* Five bars standing on the card's foot, each fading in from the bottom; colours sampled up their middles. */
+.icard__bars {
+  position: absolute;
+  right: -0.835px;
+  bottom: -0.835px;
+  display: flex;
+  align-items: flex-end;
+  width: 159px;
+}
+
+.icard__bar {
+  flex: 1;
+}
+
+.icard__bar--red {
+  height: 44px;
+  background: linear-gradient(to top, rgb(104 45 43) 0%, rgb(104 45 43 / 0.74) 27%, rgb(104 45 43 / 0.3) 70%, rgb(104 45 43 / 0) 100%);
+}
+
+.icard__bar--orange {
+  height: 77px;
+  background: linear-gradient(
+    to top,
+    rgb(190 105 34) 0%,
+    rgb(190 105 34 / 0.89) 16%,
+    rgb(190 105 34 / 0.59) 42%,
+    rgb(190 105 34 / 0.3) 68%,
+    rgb(190 105 34 / 0.07) 94%,
+    rgb(190 105 34 / 0) 100%
+  );
+}
+
+.icard__bar--green {
+  height: 107px;
+  background: linear-gradient(
+    to top,
+    rgb(165 192 90) 0%,
+    rgb(145 184 95) 11%,
+    rgb(109 162 100) 30%,
+    rgb(72 129 95) 49%,
+    rgb(37 89 82) 67%,
+    rgb(22 50 54) 86%,
+    rgb(22 50 54 / 0) 100%
+  );
+}
+
+.icard__bar--cyan {
+  height: 137px;
+  background: linear-gradient(
+    to top,
+    rgb(36 208 233) 0%,
+    rgb(38 197 230) 9%,
+    rgb(43 172 217) 23%,
+    rgb(44 143 194) 38%,
+    rgb(42 110 161) 52%,
+    rgb(39 75 119) 67%,
+    rgb(34 39 70) 82%,
+    rgb(28 29 41 / 0) 100%
+  );
+}
+
+.icard__bar--blue {
+  height: 142px;
+  background: linear-gradient(
+    to top,
+    rgb(83 107 240) 0%,
+    rgb(79 101 227) 8%,
+    rgb(70 89 196) 22%,
+    rgb(60 76 164) 37%,
+    rgb(52 64 134) 51%,
+    rgb(44 52 102) 65%,
+    rgb(35 40 72) 79%,
+    rgb(27 29 41) 93%,
+    rgb(27 29 41 / 0) 100%
+  );
+}
+
+/* ---------------------------------------------------------------- SIPs and watched funds */
+
+.sips {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 48px;
+  padding: 0 6px 0 8px;
+  border: 1px solid #202024;
+  border-radius: 12px;
+  background: var(--d-surface);
+  color: #fff;
+  transition: border-color 160ms ease-out;
+}
+
+.sips__icon {
+  --icon-size: 28px;
+
+  flex: none;
+  color: #d1d1d6;
+}
+
+.sips__label {
+  flex: 1;
+  font: 400 14px/normal var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.sips__arrow {
+  display: block;
+  flex: none;
+}
+
+.ftable {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--d-rule);
+  border-radius: 12px;
+  border-spacing: 0;
+  background: var(--d-surface);
+  font-variation-settings: 'opsz' 14;
+}
+
+/* Outer cells keep the design's 15 px inset; the gap between the columns is what flexes. The 1 px of top
+   padding sets the text where the render has it. */
+.ftable th,
+.ftable td {
+  box-sizing: border-box;
+  padding: 1px 8px 0 15px;
+  text-align: left;
+}
+
+.ftable th.ftable__num,
+.ftable td.ftable__num {
+  padding: 1px 15px 0 8px;
+}
+
+.ftable thead th {
+  height: 40.5px;
+  border-bottom: 1px solid #2c2d31;
+  color: #a0a0ab;
+  font: 400 14px/normal var(--font-show);
+}
+
+.ftable thead .ftable__num {
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.ftable tbody th,
+.ftable tbody td {
+  height: 44px;
+  white-space: nowrap;
+}
+
+.ftable tbody tr + tr > * {
+  border-top: 1px solid #2c2d31;
+}
+
+.ftable tbody th {
+  color: #fff;
+  font: 400 14px/normal var(--font-show);
+}
+
+.ftable th.ftable__num,
+.ftable td.ftable__num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ftable__link {
+  display: block;
+  border-radius: 4px;
+}
+
+.ftable__link:hover {
+  color: #d1d1d6;
+}
+
+.ftable__returns {
+  color: var(--d-lilac);
+  font: 500 12px/normal var(--font-show);
+}
+
+/* ---------------------------------------------------------------- smaller windows */
+
+@media (max-width: 719.98px) {
+  .dpage--emf {
+    --sec-gap: 28px;
+  }
+
+  .pfunds,
+  .hfunds {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(252px, 80%);
+    grid-auto-flow: column;
+    margin: 0 -16px;
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+  }
+
+  .pfunds > li,
+  .hfunds > li {
+    scroll-snap-align: start;
+  }
+
+  .quick {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

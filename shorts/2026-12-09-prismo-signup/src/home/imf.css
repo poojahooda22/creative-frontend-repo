@@ -1,0 +1,773 @@
+/* Investments, Mutual Funds. Measured from the design's third Investments frame: a 782 px main column
+   from x 260 and 356 px cards 21 px beside it. */
+
+.dpage--imf {
+  --sec-gap: 20px;
+
+  --dpage-aside: 356px;
+  --dpage-pad-l: calc(var(--pad-l) + 8px);
+
+  column-gap: 21px;
+}
+
+.dpage--imf .dpage__side > * + * {
+  margin-top: 20px;
+}
+
+.mf-top {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* ---------------------------------------------------------------- value card */
+
+.mfv,
+.mfp {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  border: 0.835px solid #51525c;
+  border-radius: 20px;
+  background: linear-gradient(110.6deg, rgb(63 63 70 / 0.5) 2.551%, #131316 81.303%);
+  box-shadow:
+    30.067px 10.022px 53.453px rgb(2 3 3 / 0.7),
+    inset -13.363px -5.011px 66.816px rgb(248 249 249 / 0.03);
+}
+
+/* A rainbow wash across the card's left half, sampled along its top and fading down. */
+.mfv::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #3e2c2f 2%, #452d2d 10%, #44362b 18%, #353f36 26%, #273b46 34%, #292c3e 42%, rgb(41 44 62 / 0) 53%);
+  -webkit-mask: linear-gradient(to bottom, #000 15%, transparent 72%);
+  mask: linear-gradient(to bottom, #000 15%, transparent 72%);
+  pointer-events: none;
+}
+
+.mfv__mark {
+  position: absolute;
+  top: 15.17px;
+  left: 15.17px;
+  transform: rotate(180deg);
+}
+
+.mfv__figures {
+  position: absolute;
+  top: 19px;
+  right: 16px;
+  display: grid;
+  gap: 15px;
+  margin: 0;
+}
+
+.mfv__figure {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+}
+
+.mfv__mono {
+  margin: 0;
+  background: linear-gradient(90deg, rgb(70 70 74), rgb(190 190 194));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font: 400 20px/26px 'DM Mono', ui-monospace, monospace;
+}
+
+.mfv__mono-label {
+  color: #8e8e93;
+  font: 400 11px/14px var(--font-show);
+}
+
+.mfv__copy,
+.mfp__copy {
+  position: absolute;
+  bottom: 15px;
+  left: 16px;
+  display: grid;
+  justify-items: start;
+  margin: 0;
+}
+
+.mfv__label {
+  color: #a0a0ab;
+  font: 400 12px/16px var(--font-show);
+  font-variation-settings: 'opsz' 9;
+}
+
+.mfv__value,
+.mfp__value {
+  margin-top: 6px;
+  background: linear-gradient(90deg, rgb(105 106 110), rgb(215 216 220));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font: 800 26px/34px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+
+.mfv__today {
+  margin-top: 3px;
+  color: #a6ef67;
+  font: 400 12px/16px var(--font-show);
+}
+
+/* ---------------------------------------------------------------- projected return */
+
+.mfp {
+  background: var(--d-surface);
+}
+
+.mfp__band {
+  position: absolute;
+  top: 13px;
+  left: 0;
+  width: 70%;
+  height: 41.5px;
+  margin: 0;
+  padding: 0 0 0 15px;
+  background: linear-gradient(90deg, rgb(74 98 56) 0%, rgb(74 98 56 / 0.7) 55%, rgb(74 98 56 / 0) 100%);
+  color: #b6f37f;
+  font: 400 17px/41.5px 'DM Mono', ui-monospace, monospace;
+  white-space: nowrap;
+}
+
+.mfv__value,
+.mfp__value {
+  margin-top: 4px;
+  font-size: 32px;
+  line-height: 40px;
+}
+
+.mfp__updated {
+  margin-top: 7px;
+  color: #a0a0ab;
+  font: 400 12px/16px var(--font-show);
+}
+
+.mfp__spark {
+  position: absolute;
+  top: 79px;
+  right: 0;
+}
+
+/* ---------------------------------------------------------------- fund table */
+
+.mft {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--d-rule);
+  border-radius: 12px;
+  background: var(--d-surface);
+}
+
+.mft::before {
+  content: '';
+  position: absolute;
+  top: 47px;
+  right: 15px;
+  left: 15px;
+  height: 0.6px;
+  background: linear-gradient(90deg, #8098f9, rgb(128 152 249 / 0));
+}
+
+.mft__table {
+  width: 100%;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.mft__col-name {
+  width: 278px;
+}
+
+.mft__col-chart {
+  width: 76px;
+}
+
+.mft__col-day {
+  width: 135px;
+}
+
+.mft__col-money {
+  width: 98px;
+}
+
+.mft__col-menu {
+  width: 95px;
+}
+
+.mft th,
+.mft td {
+  box-sizing: border-box;
+  padding: 0;
+  color: #fff;
+  font: 400 12px/16px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.mft thead th {
+  height: 49px;
+  padding-top: 13px;
+  color: #d1d1d6;
+  font-weight: 500;
+  vertical-align: top;
+}
+
+.mft thead .mft__title {
+  padding: 11px 0 0 15px;
+  color: #fff;
+  font: 500 14px/20px var(--font-show);
+}
+
+.mft .mft__num {
+  text-align: right;
+}
+
+.mft tbody tr {
+  height: 82px;
+  transition: background-color 160ms ease-out;
+}
+
+.mft tbody tr:last-child {
+  height: 80px;
+}
+
+.mft tbody tr + tr > * {
+  border-top: 1px solid var(--d-rule);
+}
+
+.mft tbody tr:hover,
+.mft tbody tr[data-selected] {
+  background: rgb(255 255 255 / 0.035);
+}
+
+.mft tbody th {
+  padding-left: 15px;
+}
+
+.mft__pick {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mft__name {
+  font: 400 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.mft__sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a0a0ab;
+  font: 400 12px/16px var(--font-show);
+}
+
+.mft__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #52525b;
+}
+
+.mft__top,
+.mft__bottom {
+  display: block;
+}
+
+.mft__top--big {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.mft__bottom {
+  margin-top: 4px;
+}
+
+.mft__bottom--dim {
+  color: #a0a0ab;
+}
+
+.mft td.imove--up,
+.mft .mft__bottom.imove--up {
+  color: #a6ef67;
+}
+
+.mft .mft__bottom.imove--down {
+  color: #f97066;
+}
+
+.mft td.mft__menu-cell {
+  padding-right: 21px;
+  text-align: right;
+}
+
+.mft__menu {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 6px;
+  color: #fff;
+}
+
+.mft__menu:hover {
+  background: rgb(255 255 255 / 0.06);
+}
+
+/* ---------------------------------------------------------------- link rows */
+
+.mfl {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 78px;
+  padding: 0 9px 0 11px;
+  border: 1px solid var(--d-rule);
+  border-radius: 12px;
+  background: var(--d-surface);
+  color: #fff;
+  transition: border-color 160ms ease-out;
+}
+
+.mfl:hover,
+.mfh:hover {
+  border-color: #3f3f46;
+}
+
+.mfl .mask-icon {
+  color: #d1d1d6;
+}
+
+.mfl__label {
+  flex: 1;
+  font: 500 18px/24px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.mfl__arrow {
+  display: block;
+}
+
+/* ---------------------------------------------------------------- portfolio health */
+
+.mfh {
+  position: relative;
+  display: block;
+  height: 385px;
+  border: 1px solid var(--d-rule);
+  border-radius: 12px;
+  background: #1d1d22;
+  color: #fff;
+  transition: border-color 160ms ease-out;
+}
+
+.mfh__title {
+  position: absolute;
+  top: 21px;
+  left: 13px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font: 500 18px/24px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.mfh__arrow {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  display: block;
+}
+
+.mfh__art {
+  position: absolute;
+  top: 63px;
+  left: 15px;
+  display: block;
+}
+
+/* The light: bright-blue pulses run in along each circuit line from its outer end (paths traced from the
+   art), all reaching the shield at once; then the shield charges blue, brightest on the plus. Both layers
+   are invisible when still, so with reduced motion the card shows the design's art unchanged. */
+.mfh__circuit {
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 0 3px rgb(77 112 255 / 0.9));
+}
+
+/* One 16 px dash per line, parked just before the line's start until its turn comes. */
+.mfh__circuit path {
+  fill: none;
+  stroke: #8aa4ff;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 16px calc(var(--len) * 1px + 40px);
+  stroke-dashoffset: 18px;
+  opacity: 0;
+}
+
+/* Bright blue, shown through the art's own brightness inside a circle over the inner shield, over a soft
+   blue halo that spreads past the shield's edge. */
+.mfh__halo,
+.mfh__charge {
+  width: 324px;
+  aspect-ratio: 324 / 309;
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mfh__halo {
+  background: radial-gradient(circle at 50% 45.63%, rgb(96 128 255 / 0.5) 0, rgb(96 128 255 / 0.2) 64px, transparent 112px);
+}
+
+.mfh__charge {
+  background: radial-gradient(circle at 50% 45.63%, #e6ecff 0, #9db3ff 32%, #5574ff 75%);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  mask-mode: luminance, alpha;
+  mask-composite: intersect;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mfh__circuit path {
+    animation: mfh-pulse var(--dur) linear var(--delay) both;
+  }
+
+  .mfh__halo,
+  .mfh__charge {
+    animation: mfh-charge 1300ms cubic-bezier(0.23, 1, 0.32, 1) 1150ms both;
+  }
+}
+
+@keyframes mfh-pulse {
+  0% {
+    stroke-dashoffset: 18px;
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: calc(var(--len) * -1px - 2px);
+    opacity: 1;
+  }
+}
+
+@keyframes mfh-charge {
+  0% {
+    opacity: 0;
+  }
+
+  25%,
+  45% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- SIP panel */
+
+.sip {
+  display: flex;
+  flex-direction: column;
+  min-height: 469px;
+  padding: 15px 15px 15px;
+  border: 1px solid var(--d-rule);
+  border-radius: 12px;
+  background: var(--d-surface);
+}
+
+.sip--closed {
+  min-height: 469px;
+}
+
+.sip__head {
+  position: relative;
+  padding-top: 7px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid var(--d-rule);
+}
+
+.sip__name {
+  margin: 0;
+  padding-right: 32px;
+  color: #fff;
+  font: 500 20px/26px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.sip__close {
+  top: 6px;
+  right: -2px;
+}
+
+.sip__invested {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 0;
+  color: #a0a0ab;
+  font: 400 12px/16px var(--font-show);
+}
+
+.sip__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sip__amount {
+  color: #fff;
+}
+
+.sip__tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 4px;
+  margin-top: 11px;
+}
+
+.sip__tab {
+  position: relative;
+  height: 32px;
+  padding: 0 0 12px;
+  border: 0;
+  border-radius: 6px 6px 0 0;
+  background: none;
+  color: #a0a0ab;
+  font: 400 13px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  cursor: pointer;
+}
+
+.sip__tab[aria-selected='true'] {
+  color: var(--d-lilac);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.sip__tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  right: 8px;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #798fe9, rgb(121 143 233 / 0));
+}
+
+.sip__fields {
+  margin-top: 24px;
+}
+
+.sip__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+}
+
+.sip__row + .sip__row {
+  margin-top: 20px;
+}
+
+.sip__box {
+  display: flex;
+  align-items: center;
+  width: 114px;
+  height: 32px;
+  padding: 0 8px 0 0;
+  border-radius: 8px;
+  background: var(--d-rule);
+  color: #a0a0ab;
+}
+
+.sip__box .mask-icon {
+  flex: none;
+  margin-left: 6px;
+}
+
+.sip__box:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.sip__box input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 400 12px/16px var(--font-show);
+  text-align: right;
+  outline: none;
+}
+
+.sip__box input[aria-invalid='true'] {
+  color: #fda29b;
+}
+
+.sip__error {
+  margin: 6px 0 0;
+  text-align: right;
+}
+
+/* The date picker: the design's box with a calendar on the left and the day on the right. */
+.sip__date {
+  width: 114px;
+}
+
+.sip__date .select__button {
+  position: relative;
+  justify-content: flex-end;
+  padding: 0 8px 0 28px;
+}
+
+.sip__date .select__button::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 20px;
+  height: 20px;
+  background: #a0a0ab;
+  -webkit-mask: url('./ui-icons/calendar-date.webp') center / contain no-repeat;
+  mask: url('./ui-icons/calendar-date.webp') center / contain no-repeat;
+}
+
+.sip__date .select__chevron {
+  display: none;
+}
+
+.sip__date .select__list {
+  max-height: 232px;
+  overflow-y: auto;
+}
+
+.sip__pay {
+  position: relative;
+  margin-top: 20px;
+}
+
+.sip__pay .order__label-row .mask-icon {
+  margin-right: -2px;
+  color: #a0a0ab;
+}
+
+.sip__payment .select__button {
+  height: 40px;
+  padding-left: 64px;
+}
+
+.sip__card {
+  position: absolute;
+  top: 30.5px;
+  left: 14.5px;
+  display: block;
+  pointer-events: none;
+}
+
+.sip__note {
+  color: #a0a0ab;
+}
+
+.sip__buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.sip__cart,
+.sip__start {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  font: 600 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  cursor: pointer;
+  transition: filter 160ms ease-out;
+}
+
+.sip__cart:hover,
+.sip__start:hover {
+  filter: brightness(1.08);
+}
+
+.sip__cart {
+  background: linear-gradient(90deg, #903633 0%, #c9483c 12%, #e65a3e 25%, #f0773f 37%, #e6a443 50%, #bec65c 62%, #6ecc9b 75%, #2fb0ab 87%, #20797e 100%);
+}
+
+.sip__start {
+  background: linear-gradient(90deg, #219096 0%, #26b2cb 12%, #2e9ce5 25%, #3c7fef 37%, #586ef0 50%, #6d63e8 62%, #705cdd 75%, #634fb9 87%, #473a7d 100%);
+}
+
+/* ---------------------------------------------------------------- smaller windows */
+
+@media (max-width: 1199.98px) {
+  .dpage--imf .dpage__side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dpage--imf .dpage__side > * + * {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .dpage--imf .dpage__side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 719.98px) {
+  .mf-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mft {
+    overflow-x: auto;
+  }
+
+  .mft__table {
+    min-width: 760px;
+  }
+
+  /* Centred with auto margins, not a transform: the light's glow animates the transform. */
+  .mfh__art {
+    right: 0;
+    left: 0;
+    max-width: calc(100% - 24px);
+    height: auto;
+    margin-inline: auto;
+  }
+}

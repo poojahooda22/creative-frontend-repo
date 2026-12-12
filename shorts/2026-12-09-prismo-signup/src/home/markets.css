@@ -1,0 +1,615 @@
+/* Markets, measured from the design's "Market" frame: an 819 px main column and the 340 px calendar and
+   watchlists 20 px beside it. */
+
+.dpage--mkt {
+  --sec-gap: 12px;
+  --dpage-pad-r: 12px;
+
+  column-gap: 20px;
+}
+
+.dpage--mkt .dpage__side > * + * {
+  margin-top: 21px;
+}
+
+/* ---------------------------------------------------------------- top bar */
+
+.mbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+}
+
+.mbar__country {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 0 12px 0 10px;
+  border: 1px solid var(--d-rule);
+  border-radius: 8px;
+  background: var(--d-surface);
+  color: #a0a0ab;
+  font: 400 14px/20px var(--font-show);
+}
+
+.mbar__country img {
+  display: block;
+  border-radius: 50%;
+}
+
+.mbar__country .mask-icon {
+  margin-left: 18px;
+  color: #a0a0ab;
+}
+
+.mbar__links {
+  display: flex;
+  gap: 28px;
+}
+
+.mbar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--d-lilac);
+  font: 400 14px/20px var(--font-show);
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------- major indices */
+
+.midx {
+  position: relative;
+  height: 460px;
+  overflow: hidden;
+  border: 1px solid var(--d-rule);
+  border-radius: 12px;
+  background: var(--d-surface);
+}
+
+.midx__head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  height: 55px;
+  padding-left: 15px;
+  border-bottom: 1px solid var(--d-rule);
+}
+
+.midx__title {
+  flex: none;
+  margin: 0;
+  color: #fff;
+  font: 500 18px/24px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.midx__chips {
+  display: flex;
+  flex: 1;
+  gap: 9px;
+  min-width: 0;
+  margin: 0;
+  margin-right: 17px;
+  padding: 0 39px 0 0;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.midx__chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px 0 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--d-rule);
+  color: #fff;
+  font: 500 14px/20px var(--font-show);
+  white-space: nowrap;
+}
+
+.midx__chip[aria-current] {
+  border-color: var(--d-lilac);
+  background: rgb(128 152 249 / 0.08);
+}
+
+.midx__chip img {
+  display: block;
+}
+
+.midx__price {
+  font-weight: 400;
+}
+
+.midx__change {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+}
+
+.midx__next {
+  position: absolute;
+  top: 8px;
+  right: 17px;
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--d-rule);
+  box-shadow: -20px 0 16px 4px var(--d-surface);
+  color: #fff;
+  cursor: pointer;
+}
+
+.midx__plot {
+  position: relative;
+  height: 351px;
+}
+
+.midx__y {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: grid;
+  gap: 21.5px;
+  margin: 0;
+  padding: 0;
+  color: #a0a0ab;
+  font: 400 13px/20px var(--font-show);
+  list-style: none;
+}
+
+/* The chart starts right of the price labels and runs to the card's edge; the time labels sit under it. */
+.midx__canvas {
+  position: absolute;
+  top: 18px;
+  right: 0;
+  left: 42px;
+  height: 320px;
+}
+
+.midx__svg {
+  display: block;
+}
+
+.midx__bar--up,
+.midx__candle--up {
+  color: rgb(177 255 108 / 0.93);
+}
+
+.midx__bar--down,
+.midx__candle--down {
+  color: rgb(255 114 104 / 0.97);
+}
+
+.midx__bar,
+.midx__candle rect {
+  fill: currentColor;
+}
+
+.midx__candle path {
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+/* Half a pixel, dashed 2 on 1.5, a shade above the card: barely there, as drawn. */
+.midx__grid {
+  fill: none;
+  stroke: #232327;
+  stroke-width: 0.5;
+  stroke-dasharray: 2 1.5;
+}
+
+.midx__avg {
+  fill: none;
+  stroke-width: 1;
+  stroke-linejoin: round;
+  opacity: 0.75;
+}
+
+.midx__avg--volume {
+  opacity: 0.6;
+}
+
+.midx__tag--buy path {
+  fill: #b1ff6c;
+}
+
+.midx__tag--sell path {
+  fill: #ff7268;
+}
+
+/* The design knocks the tag's word out of the fill, so it shows the card behind. */
+.midx__tag text {
+  fill: var(--d-surface);
+  font: 700 12px var(--font-show);
+}
+
+.midx__empty {
+  position: absolute;
+  inset: 0 0 40px 60px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: #a0a0ab;
+  font: 400 14px/20px var(--font-show);
+}
+
+.midx__x {
+  margin: 0;
+  padding: 0;
+  color: #a0a0ab;
+  font: 400 13px/20px var(--font-show);
+  list-style: none;
+}
+
+/* Each label is centred on its half hour; the chart sets the left of each. */
+.midx__x li {
+  position: absolute;
+  top: 300px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.midx__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 53px;
+  padding: 0 20px;
+  border-top: 1px solid var(--d-rule);
+}
+
+.midx__ranges {
+  display: flex;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--d-rule);
+}
+
+.midx__range {
+  height: 30px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #d1d1d6;
+  font: 400 14px/20px var(--font-show);
+  cursor: pointer;
+}
+
+.midx__range[aria-pressed='true'] {
+  background: rgb(128 152 249 / 0.14);
+  color: var(--d-lilac);
+  font-weight: 600;
+}
+
+.midx__types {
+  display: flex;
+  gap: 8px;
+}
+
+.midx__type {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--d-rule);
+  color: #d1d1d6;
+  cursor: pointer;
+}
+
+.midx__type[aria-pressed='true'] {
+  border-color: var(--d-lilac);
+  color: var(--d-lilac);
+}
+
+/* ---------------------------------------------------------------- forex */
+
+.fx__wrap {
+  overflow-x: auto;
+  border: 1px solid var(--d-rule);
+  border-radius: 12px;
+  background: var(--d-surface);
+}
+
+.fx {
+  width: 100%;
+  min-width: 760px;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.fx th,
+.fx td {
+  height: 44px;
+  padding: 0;
+  color: #fff;
+  font: 400 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.fx th:first-child {
+  width: 144px;
+  padding-left: 14px;
+  text-align: left;
+}
+
+.fx th + th,
+.fx td,
+.fx tbody th + td {
+  border-left: 1px solid var(--d-rule);
+}
+
+.fx thead th {
+  height: 36px;
+  background: #1f1f23;
+  font-weight: 500;
+}
+
+.fx tbody tr > * {
+  border-top: 1px solid var(--d-rule);
+}
+
+.fx td.imove--up {
+  color: #a6ef67;
+}
+
+.fx td.imove--down {
+  color: #f97066;
+}
+
+.fx__pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fx__pair img {
+  display: block;
+}
+
+/* ---------------------------------------------------------------- economic calendar */
+
+.cal {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--d-rule);
+  border-radius: 16px;
+  background: var(--d-surface);
+}
+
+.cal__now {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 9px 15px 0;
+  color: #fff;
+  font: 500 16px/22px var(--font-show);
+}
+
+.cal__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.cal__time {
+  padding: 0 8px;
+  border: 1px solid var(--d-lilac);
+  border-radius: 6px;
+  color: var(--d-lilac);
+  font: 400 14px/18px var(--font-show);
+}
+
+.cal__icon {
+  margin-left: auto;
+  border-radius: 4px;
+  color: #a0a0ab;
+}
+
+.cal__event {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 15px 0;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--d-rule);
+  color: #fff;
+  font: 500 16px/22px var(--font-show);
+}
+
+.cal__event img {
+  display: block;
+}
+
+.cal__month {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 15px 15px 0;
+}
+
+.cal__title {
+  flex: 1;
+  margin: 0;
+  color: #a0a0ab;
+  font: 400 16px/22px var(--font-show);
+}
+
+.cal__step {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #d1d1d6;
+  cursor: pointer;
+}
+
+.cal__step--back .mask-icon {
+  transform: scaleX(-1);
+}
+
+.cal__grid {
+  width: calc(100% - 30px);
+  margin: 12px 15px 0;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.cal__grid th {
+  height: 34px;
+  padding: 0;
+  color: #a0a0ab;
+  font: 400 14px/20px var(--font-show);
+}
+
+.cal__grid th:first-child,
+.cal__grid th:last-child {
+  color: var(--d-lilac);
+}
+
+.cal__grid td {
+  height: 36px;
+  padding: 0;
+  text-align: center;
+}
+
+.cal__cell[data-in] {
+  background: var(--d-rule);
+}
+
+.cal__cell[data-first] {
+  border-radius: 8px 0 0 8px;
+}
+
+.cal__cell[data-last] {
+  border-radius: 0 8px 8px 0;
+}
+
+.cal__cell[data-first][data-last] {
+  border-radius: 8px;
+}
+
+.cal__day {
+  position: relative;
+  width: 100%;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #fff;
+  font: 400 14px/20px var(--font-show);
+  cursor: pointer;
+}
+
+.cal__day:hover {
+  background: rgb(255 255 255 / 0.05);
+}
+
+.cal__day[data-edge] {
+  color: var(--d-lilac);
+  font-weight: 600;
+}
+
+.cal__mark {
+  position: absolute;
+  top: 4px;
+  right: 9px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #a6ef67;
+}
+
+.cal__strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  height: 58px;
+  margin: 17px 0 0;
+  background: linear-gradient(90deg, #672d2c 0%, #9e3d35 11%, #c55138 23%, #db6939 35%, #db8c42 47%, #c3b252 59%, #91c174 71%, #49b69e 82%, #238e8f 94%, #1f6d71 100%);
+}
+
+.cal__strip > div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.cal__strip dd {
+  display: flex;
+  margin: 0;
+  font: 600 14px/20px var(--font-show);
+}
+
+.cal__strip dt {
+  font: 500 12px/16px var(--font-show);
+}
+
+@media (max-width: 1199.98px) {
+  .dpage--mkt .dpage__side > * + * {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 719.98px) {
+  .mbar {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 10px;
+  }
+
+  .midx {
+    height: auto;
+  }
+
+  .midx__head {
+    flex-wrap: wrap;
+    gap: 10px;
+    height: auto;
+    padding: 12px 12px 10px;
+  }
+
+  .midx__chips {
+    flex-basis: 100%;
+    padding: 0 48px 0 0;
+  }
+
+  .midx__foot {
+    flex-wrap: wrap;
+    gap: 10px;
+    height: auto;
+    padding: 12px;
+  }
+}

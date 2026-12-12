@@ -1,0 +1,150 @@
+/* The themed select (Select.tsx). Closed, it is one of the filter chips; open, its list takes the chips'
+   type (DM Sans Medium 12), their 8 px corners on each option, and the account menu's raised panel. */
+
+.select {
+  position: relative;
+  flex: none;
+}
+
+.select__button[aria-expanded='true'] {
+  border-color: #3f3f46;
+  color: #d1d1d6;
+}
+
+.select__chevron {
+  display: block;
+}
+
+.select__button[aria-expanded='true'] .select__chevron {
+  transform: rotate(180deg);
+}
+
+.select__list {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 5;
+  display: grid;
+  gap: 2px;
+  min-width: 100%;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  /* The same raised panel as the account menu (home.css .account__menu). */
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 12px;
+  background: #1f1e24;
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.75);
+  transform-origin: top right;
+}
+
+.select__list[hidden] {
+  display: none;
+}
+
+.select__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 32px;
+  padding: 0 10px 0 12px;
+  border-radius: 8px;
+  color: #959ba0;
+  font: 500 12px/15.24px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.select__option[data-active] {
+  background: rgb(255 255 255 / 0.05);
+  color: #d1d1d6;
+}
+
+.select__option[aria-selected='true'] {
+  color: var(--d-lilac);
+  font-weight: 600;
+}
+
+.select__check {
+  flex: none;
+}
+
+/* Opening eases out of the chip's corner; closing is instant. */
+@media (prefers-reduced-motion: no-preference) {
+  .select__chevron {
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .select__list {
+    transition:
+      opacity 150ms var(--ease-out),
+      transform 150ms var(--ease-out);
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.97);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .select__list {
+    transition: opacity 150ms ease;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
+
+/* Plain: the label and a chevron, no box (the order panel's exchange and order type). */
+.select--plain .select__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: #fff;
+  font: 500 12px/16px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  cursor: pointer;
+}
+
+.select--plain .select__chevron,
+.select--field .select__chevron {
+  width: 16px;
+  height: 16px;
+}
+
+/* Field: a full-width box like the panel's inputs, its list as wide as the field. */
+.select--field .select__button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--d-rule);
+  color: #fff;
+  font: 400 12px/16px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  cursor: pointer;
+}
+
+.select--field .select__list {
+  left: 0;
+  transform-origin: top center;
+}
+
+@media (forced-colors: active) {
+  .select__option[data-active] {
+    outline: 1px solid Highlight;
+  }
+}

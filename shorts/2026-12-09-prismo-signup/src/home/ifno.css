@@ -1,0 +1,486 @@
+/* Investments, F&O. Measured from the design's "FINALInvestments > f&o" frame: the summary runs the
+   full width (252 to 1431), then an 819 px positions column and the 340 px watchlists 20 px beside it. */
+
+.dpage--ifno {
+  --dpage-pad-r: 12px;
+
+  column-gap: 20px;
+  row-gap: 20px;
+}
+
+.dpage__top {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------------- summary */
+
+.ifs {
+  position: relative;
+  height: 136px;
+  margin-top: 16px;
+  border: 1px solid rgb(255 255 255 / 0.06);
+  border-radius: 16px;
+  background: linear-gradient(110deg, #26262b 0%, #1c1c20 100%);
+}
+
+.ifs__figures {
+  margin: 0;
+}
+
+.ifs dd {
+  margin: 0;
+}
+
+.ifs__current,
+.ifs__figure {
+  position: absolute;
+}
+
+.ifs__current {
+  top: 18px;
+  left: 16px;
+}
+
+.ifs__chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 108px;
+  height: 30px;
+  padding-left: 5px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgb(128 152 249 / 0.3) 0%, rgb(90 92 98 / 0) 85%);
+  color: #fcfcfc;
+  font: 400 13px/18px var(--font-show);
+  font-variation-settings: 'opsz' 9;
+}
+
+.ifs__chip .mask-icon {
+  color: var(--d-lilac);
+}
+
+.ifs dd.ifs__total {
+  margin: 2px 0 0 7px;
+  color: #fff;
+  font: 600 44px/60px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  white-space: nowrap;
+}
+
+.ifs__figure {
+  top: 36px;
+}
+
+.ifs__figure:nth-child(2) {
+  left: 283px;
+}
+
+.ifs__figure:nth-child(3) {
+  left: 440px;
+}
+
+.ifs__figure:nth-child(4) {
+  left: 579px;
+}
+
+.ifs__figure:nth-child(5) {
+  left: 726px;
+}
+
+/* The design's dividers: 38 px rules 27 px before each figure after the first. */
+.ifs__figure:nth-child(n + 3)::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: -27px;
+  width: 1px;
+  height: 38px;
+  background: #24252a;
+}
+
+.ifs__label {
+  color: #fcfcfc;
+  font: 400 13px/18px var(--font-show);
+  font-variation-settings: 'opsz' 9;
+  white-space: nowrap;
+}
+
+.ifs dd.ifs__value {
+  margin-top: 8px;
+  color: #fff;
+  font: 600 25px/36px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  white-space: nowrap;
+}
+
+.ifs__actions {
+  position: absolute;
+  top: 23px;
+  right: 23px;
+  display: grid;
+  gap: 8px;
+  width: 285px;
+}
+
+.ifs__ddpi,
+.ifs__verify {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 40px;
+  border-radius: 8px;
+  color: #fff;
+  font: 600 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+/* The same fill as the order panel's buy button. */
+.ifs__ddpi {
+  background: linear-gradient(90deg, #723332 0%, #a34039 9.5%, #cb503e 20%, #e1623e 30%, #e87a40 41%, #e19e47 51%, #c6bc57 62%, #93c87b 72%, #52c2a6 83%, #2ba2a2 93%, #22575b 100%);
+  transition: filter 160ms ease-out;
+}
+
+.ifs__ddpi:hover {
+  filter: brightness(1.08);
+}
+
+.ifs__verify {
+  gap: 6px;
+  background: #232328;
+  font: 500 13px/18px var(--font-show);
+  transition: background-color 160ms ease-out;
+}
+
+.ifs__verify:hover {
+  background: #2a2a30;
+}
+
+/* ---------------------------------------------------------------- positions */
+
+.ipos .pos__head {
+  height: 21px;
+}
+
+.ipos .pos__filters {
+  margin-top: 12px;
+}
+
+.ipos__strategy .select__button {
+  justify-content: space-between;
+  min-width: 164px;
+}
+
+.ipos__empty {
+  margin: 12px 0 0;
+  padding: 24px;
+  border: 1px solid var(--d-rule);
+  border-radius: 12px;
+  color: #a0a0ab;
+  font: 400 14px/20px var(--font-show);
+  text-align: center;
+}
+
+.ipos__group {
+  position: relative;
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px solid var(--d-rule);
+  border-radius: 12px;
+  background: var(--d-surface);
+}
+
+/* The header rule, lilac fading right, between the header row and the first position. */
+.ipos__group::before {
+  content: '';
+  position: absolute;
+  top: 43px;
+  right: 11px;
+  left: 11px;
+  height: 0.6px;
+  background: linear-gradient(90deg, #8098f9, rgb(128 152 249 / 0));
+}
+
+.ipos__table {
+  width: calc(100% - 22px);
+  margin: 11px 11px 10px;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.ipos__col-name {
+  width: 288px;
+}
+
+.ipos__col-menu {
+  width: 48px;
+}
+
+.ipos__col-qty {
+  width: 55.8px;
+}
+
+.ipos__col-avg {
+  width: 127.7px;
+}
+
+.ipos__col-ltp {
+  width: 103.7px;
+}
+
+.ipos__col-pnl {
+  width: 171.8px;
+}
+
+.ipos__table th,
+.ipos__table td {
+  box-sizing: border-box;
+  padding: 0;
+  color: #fff;
+  font: 400 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ipos__table thead th {
+  height: 42px;
+  vertical-align: top;
+}
+
+.ipos__table thead th:first-child {
+  font-size: 15px;
+}
+
+.ipos__table tbody th,
+.ipos__table tbody td {
+  height: 38px;
+  padding-top: 2px;
+  vertical-align: middle;
+}
+
+.ipos__table th:first-child {
+  padding-left: 8px;
+}
+
+.ipos__table .ipos__num {
+  text-align: right;
+}
+
+.ipos__table th:last-child,
+.ipos__table td:last-child {
+  padding-right: 8px;
+}
+
+.ipos__table td.imove--up {
+  color: #a6ef67;
+}
+
+.ipos__table td.imove--down {
+  color: #f97066;
+}
+
+.ipos__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.ipos__underlying {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  border-radius: 4px;
+}
+
+.ipos__underlying .mask-icon {
+  margin-left: -1px;
+  color: #a4bcfd;
+}
+
+/* A checkbox drawn as the design's: a slate tile, and the design's own tick when checked. */
+.ipos__check {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid #51525c;
+  border-radius: 4px;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.ipos__check:checked {
+  border: 0;
+  background: url('./ui-icons/checkbox.webp') center / 20px 20px no-repeat, #353a49;
+}
+
+.ipos__check:indeterminate {
+  border: 0;
+  background: linear-gradient(#fff, #fff) center / 8px 2px no-repeat, #353a49;
+}
+
+.ipos__check:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.ipos__more {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: -4px;
+  border-radius: 6px;
+  color: #fff;
+}
+
+.ipos__more:hover {
+  background: rgb(255 255 255 / 0.06);
+}
+
+.ipos__pct {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 6px;
+  font-size: 12px;
+}
+
+.ipos__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  min-height: 60px;
+  padding: 0 15px;
+  border-top: 1px solid var(--d-rule);
+  background: rgb(255 255 255 / 0.02);
+}
+
+.ipos__actions {
+  display: flex;
+  gap: 12px;
+}
+
+.ipos__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px 0 10px;
+  border: 1px solid #2f3036;
+  border-radius: 8px;
+  background: #242428;
+  font: 600 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  cursor: pointer;
+  transition: border-color 160ms ease-out;
+}
+
+.ipos__action:hover {
+  border-color: #46474f;
+}
+
+.ipos__action--basket {
+  color: #a6ef67;
+}
+
+.ipos__action--group {
+  color: #36bffa;
+}
+
+.ipos__action--exit {
+  color: #f97066;
+}
+
+.ipos__total {
+  margin: 0;
+  color: #fff;
+  font: 400 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.ipos__total span {
+  margin-left: 6px;
+  font-weight: 500;
+}
+
+.ipos__note {
+  flex-basis: 100%;
+  margin: 0 0 12px;
+  color: #a0a0ab;
+  font: 400 12px/16px var(--font-show);
+}
+
+.ipos__note:empty {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- F&O watchlists */
+
+.wl--rainbow .wl__create {
+  background: linear-gradient(90deg, #672d2c 0%, #9e3d35 11%, #c55138 23%, #db6939 35%, #db8c42 47%, #c3b252 59%, #91c174 71%, #49b69e 82%, #238e8f 94%, #1f6d71 100%);
+}
+
+/* ---------------------------------------------------------------- smaller windows */
+
+@media (max-width: 1199.98px) {
+  .ifs {
+    height: auto;
+    padding: 18px 16px;
+  }
+
+  .ifs__current,
+  .ifs__figure,
+  .ifs__actions {
+    position: static;
+  }
+
+  .ifs__figures {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+  }
+
+  .ifs__figure:nth-child(n + 3)::before {
+    display: none;
+  }
+
+  .ifs__actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: auto;
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 719.98px) {
+  .ifs__actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ipos .pos__head {
+    height: auto;
+  }
+
+  .ipos__group {
+    overflow-x: auto;
+  }
+
+  .ipos__table {
+    min-width: 760px;
+  }
+
+  .ipos__bar {
+    min-width: 0;
+    padding: 12px 15px;
+  }
+
+  .ipos__actions {
+    flex-wrap: wrap;
+  }
+}

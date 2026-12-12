@@ -1,0 +1,643 @@
+/* Investments, Stocks (and the parts the other Investments pages share). Measured from the design's
+   "FINALInvestments > Stocks" frame: a 799 px main column and the 340 px column 28 px beside it. */
+
+.dpage--invest {
+  --sec-gap: 8px;
+
+  column-gap: 28px;
+}
+
+.dpage--invest .dpage__side > * + * {
+  margin-top: 16px;
+}
+
+.sec__more--icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.sec__more--icon .mask-icon {
+  margin: -2px 0;
+}
+
+.imove--up,
+.itable tbody td.imove--up {
+  color: #a6ef67;
+}
+
+.imove--down,
+.itable tbody td.imove--down {
+  color: #f97066;
+}
+
+/* ---------------------------------------------------------------- holdings head and summary */
+
+.ihead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 24px;
+}
+
+.ihead__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #fff;
+  font: 500 16px/24px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.ihead__count {
+  display: grid;
+  place-items: center;
+  min-width: 35px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: #232327;
+  font-size: 15px;
+}
+
+.ihead__links {
+  display: flex;
+  gap: 24px;
+}
+
+.ihead__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border-radius: 4px;
+  color: var(--d-lilac);
+  font: 400 12px/18px var(--font-show);
+  font-variation-settings: 'opsz' 9;
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+}
+
+.ihead__link .mask-icon {
+  margin: -2px 0 -2px -2px;
+}
+
+.ihead__link:hover {
+  color: #a4b6fb;
+}
+
+.isum {
+  position: relative;
+  height: 108px;
+  margin: 16px 0 0;
+  border: 1px solid var(--d-rule);
+  border-radius: 12px;
+  background: var(--d-surface);
+}
+
+.isum dd {
+  margin: 0;
+}
+
+.isum__current,
+.isum__figure {
+  position: absolute;
+}
+
+/* Positions inside the 1 px border, from the frame's text boxes. */
+.isum__current {
+  top: 19px;
+  left: 23px;
+}
+
+.isum__figure {
+  top: 27.5px;
+}
+
+.isum__figure:nth-child(2) {
+  left: 256px;
+}
+
+.isum__figure:nth-child(3) {
+  left: 411px;
+}
+
+.isum__figure:nth-child(4) {
+  left: 548px;
+}
+
+.isum__figure:nth-child(5) {
+  left: 676px;
+}
+
+.isum__label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 16px;
+  color: #fcfcfc;
+  font: 400 12px/16px var(--font-show);
+  font-variation-settings: 'opsz' 9;
+  white-space: nowrap;
+}
+
+.isum__wallet {
+  margin: -2px 2px -2px -2px;
+  color: var(--d-lilac);
+}
+
+.isum dd.isum__total {
+  margin-top: 4px;
+  color: #fff;
+  font: 600 42px/52px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.isum dd.isum__value {
+  margin-top: 8px;
+  color: #fff;
+  font: 600 24px/31px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- performance */
+
+.perf {
+  position: relative;
+  height: 414px;
+  border: 1px solid var(--d-rule);
+  border-radius: 12px;
+  background: var(--d-surface);
+}
+
+/* The header rule: a lilac line that fades out to the right, as under the holdings table's header. */
+.perf::after {
+  content: '';
+  position: absolute;
+  top: 59px;
+  right: 11px;
+  left: 19px;
+  height: 0.6px;
+  background: linear-gradient(90deg, #8098f9, rgb(128 152 249 / 0));
+  pointer-events: none;
+}
+
+.perf__head {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  left: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+}
+
+.perf__title {
+  margin: 0;
+  color: #fff;
+  font: 500 18px/28px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.perf__tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.perf__ranges {
+  display: flex;
+  height: 28px;
+  border-radius: 8px;
+  background: #252529;
+}
+
+.perf__range {
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #d1d1d6;
+  font: 500 12px/16px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  cursor: pointer;
+  transition: color 160ms ease-out;
+}
+
+.perf__range:hover {
+  color: #fff;
+}
+
+.perf__range[aria-pressed='true'] {
+  background: rgb(128 152 249 / 0.14);
+  color: var(--d-lilac);
+  font-weight: 600;
+}
+
+.perf__icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #222226;
+  color: #d1d1d6;
+  cursor: pointer;
+}
+
+.perf__icon:hover {
+  color: #fff;
+}
+
+.perf__icon:disabled {
+  color: #52525b;
+  cursor: default;
+}
+
+.perf__plot {
+  position: absolute;
+  top: 59px;
+  right: -1px;
+  left: -1px;
+  border-radius: 0 0 12px 12px;
+  outline-offset: -2px;
+}
+
+.perf__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.perf__axis {
+  fill: #b9b8ce;
+  font: 400 13.5px var(--font-show);
+}
+
+.perf__floor {
+  stroke: #27272c;
+  stroke-dasharray: 3 4;
+}
+
+.perf__ref {
+  stroke: #6172f3;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.perf__candle path {
+  stroke-width: 1.2;
+}
+
+.perf__candle--up path {
+  stroke: #a6ef67;
+}
+
+.perf__candle--up rect {
+  fill: #a6ef67;
+}
+
+.perf__candle--down path {
+  stroke: #f97066;
+}
+
+.perf__candle--down rect {
+  fill: #f97066;
+}
+
+.perf__cross {
+  stroke: rgb(255 255 255 / 0.28);
+  stroke-dasharray: 2 3;
+}
+
+.perf__tip {
+  position: absolute;
+  top: 6px;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 2px 12px;
+  padding: 8px 10px;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 8px;
+  background: #1f1e24;
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.75);
+  color: #d1d1d6;
+  font: 500 12px/16px var(--font-show);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.perf__tip[data-side='right'] {
+  transform: translateX(10px);
+}
+
+.perf__tip[data-side='left'] {
+  transform: translateX(calc(-100% - 10px));
+}
+
+.perf__empty {
+  position: absolute;
+  top: 40%;
+  right: 0;
+  left: 0;
+  margin: 0;
+  color: #a0a0ab;
+  font: 400 14px/20px var(--font-show);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- holdings table */
+
+.itable {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--d-rule);
+  border-radius: 12px;
+  background: var(--d-surface);
+}
+
+.itable::before {
+  content: '';
+  position: absolute;
+  top: 43px;
+  right: 0;
+  left: 0;
+  height: 0.6px;
+  background: linear-gradient(90deg, #8098f9, rgb(128 152 249 / 0));
+}
+
+.itable__table {
+  width: 100%;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.itable__col-name {
+  width: 183px;
+}
+
+.itable__col-chart {
+  width: 74px;
+}
+
+.itable__col-qty {
+  width: 64.2px;
+}
+
+.itable__col-price {
+  width: 110.2px;
+}
+
+.itable__col-money {
+  width: 118.2px;
+}
+
+.itable__col-returns {
+  width: 129.2px;
+}
+
+.itable th,
+.itable td {
+  box-sizing: border-box;
+  padding: 0;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.itable thead th {
+  height: 53px;
+  padding-top: 11px;
+  color: #fff;
+  font: 400 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  vertical-align: top;
+}
+
+.itable thead th:first-child {
+  padding-left: 15px;
+}
+
+.itable .itable__num {
+  text-align: right;
+}
+
+.itable thead th:last-child,
+.itable tbody td:last-child {
+  padding-right: 15px;
+}
+
+.itable__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 0 0 2px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: #fff;
+  font: 500 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  cursor: pointer;
+}
+
+/* Rows are 53 px with 2 px between them: the hover wash is clipped to the row's own 53 px. */
+.itable tbody th,
+.itable tbody td {
+  height: 55px;
+  padding-top: 2px;
+  background-clip: content-box;
+  color: #fff;
+  font: 400 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  vertical-align: middle;
+  transition: background-color 160ms ease-out;
+}
+
+.itable tbody th {
+  padding-left: 15px;
+}
+
+.itable tbody tr:hover > * {
+  background-color: rgb(255 255 255 / 0.035);
+}
+
+.itable__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.itable__chart .spark {
+  display: block;
+}
+
+.itable__returns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+
+.ipager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  margin-top: 0;
+  padding: 0 15px;
+  border-top: 1px solid var(--d-rule);
+}
+
+.ipager__where {
+  margin: 0;
+  color: #fff;
+  font: 400 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.ipager__buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.ipager__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px 0 12px;
+  border: 1px solid #404788;
+  border-radius: 8px;
+  background: #252633;
+  color: #fff;
+  font: 600 14px/20px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+  cursor: pointer;
+}
+
+.ipager__button:last-child {
+  padding: 0 12px 0 14px;
+}
+
+.ipager__button:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+/* ---------------------------------------------------------------- wallet */
+
+.wallet {
+  overflow: hidden;
+}
+
+.wallet__art {
+  position: absolute;
+  top: -0.835px;
+  left: -0.835px;
+  display: block;
+}
+
+.wallet__pill {
+  position: absolute;
+  top: 23px;
+  left: 23.5px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 31.5px;
+  padding: 0 7px 0 11px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.03);
+  color: #fff;
+  font: 600 12px/16px var(--font-show);
+  font-variation-settings: 'opsz' 14;
+}
+
+.wallet__mark {
+  width: 14px;
+  height: auto;
+}
+
+.wallet__copy {
+  bottom: 24px;
+  z-index: 1;
+}
+
+/* The wallet's figure is drawn brighter than the investments card's. */
+.wallet__copy .icard__value {
+  background-image: linear-gradient(90deg, rgb(150 150 154), rgb(236 236 238));
+}
+
+/* ---------------------------------------------------------------- smaller windows */
+
+@media (max-width: 1199.98px) {
+  .dpage--invest .dpage__side > * + * {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 719.98px) {
+  .ihead {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 8px;
+  }
+
+  .isum {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    height: auto;
+    padding: 16px;
+  }
+
+  .isum__current,
+  .isum__figure {
+    position: static;
+  }
+
+  .isum__current {
+    grid-column: 1 / -1;
+  }
+
+  .perf {
+    height: auto;
+    padding-bottom: 8px;
+  }
+
+  .perf__head {
+    position: static;
+    flex-wrap: wrap;
+    gap: 8px;
+    height: auto;
+    padding: 12px 12px 0;
+  }
+
+  .perf::after {
+    display: none;
+  }
+
+  .perf__plot {
+    position: relative;
+    top: 0;
+    margin-top: 12px;
+  }
+
+  .itable {
+    overflow-x: auto;
+  }
+
+  .itable__table {
+    min-width: 760px;
+  }
+}
