@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent } from 'react'
 import { href } from '../router'
 import cardMark from './fno/card-mark.svg'
-import { HEALTH_TRACES } from './healthTraces'
+import { HEALTH_PLUS, HEALTH_SHIELDS, HEALTH_TRACES } from './healthTraces'
 import { FUND_HOLDINGS, FUNDS_VALUE, SIP_FUND, type FundHolding } from './investData'
 import arrowCircle from './mf/arrow-circle.webp'
 import shield from './mf/health-shield.webp'
@@ -148,13 +148,16 @@ function LinkRow({ icon, label, path }: { icon: 'my-sips' | 'import'; label: str
 }
 
 /**
- * The health card's light: a bright-blue pulse runs in along every circuit line at one speed, each starting
- * early enough that all of them reach the shield together at 1.25 s; then the shield charges (to 2.45 s).
+ * The health card's light, one SVG over the art. A bright-blue pulse runs in along every circuit line at one
+ * speed, each starting early enough that all of them reach the outer shield together at 1.25 s. The light
+ * then passes through the three shields one by one, outer to inner (0.18 s apart). The inner shield comes
+ * forward in its own blue at 1.7 s and the plus lights at 2.05 s. Everything is back at rest by 3.5 s.
  */
 const PULSE_SPEED = 115
 const PULSE_LENGTH = 16
 const PULSES_ARRIVE = 1.25
-const HEALTH_RUN_MS = 2450
+const LAYER_STEP = 0.18
+const HEALTH_RUN_MS = 3500
 const PULSES = HEALTH_TRACES.map((trace) => ({
   d: trace.d,
   style: {
@@ -163,12 +166,15 @@ const PULSES = HEALTH_TRACES.map((trace) => ({
     '--dur': `${((trace.length + PULSE_LENGTH + 4) / PULSE_SPEED).toFixed(3)}s`,
   } as CSSProperties,
 }))
-/** The charge: the art's own brightness, inside a circle over the inner shield, so the plus lights most. */
-const CHARGE_MASK = `url(${shield}), radial-gradient(circle at 50% 45.63%, #000 46px, transparent 70px)`
+const LAYERS = HEALTH_SHIELDS.map((d, index) => ({
+  d,
+  style: { '--at': `${(PULSES_ARRIVE - 0.03 + index * LAYER_STEP).toFixed(2)}s` } as CSSProperties,
+}))
+const INNER_SHIELD = HEALTH_SHIELDS[HEALTH_SHIELDS.length - 1]
 
 function HealthCard() {
   // The run plays when the card mounts and again when the pointer or focus arrives, never more than once at
-  // a time; each run is under five seconds. A new key remounts the two light layers, restarting their CSS.
+  // a time; each run is under five seconds. A new key remounts the light, restarting its CSS animations.
   const [run, setRun] = useState(0)
   const started = useRef(0)
   useEffect(() => {
@@ -188,15 +194,42 @@ function HealthCard() {
       </span>
       <img className="mfh__arrow" src={arrowCircle} alt="" width={40} height={40} />
       <img className="mfh__art" src={shield} alt="" width={324} height={309} decoding="async" />
-      <span className="mfh__light" key={run} aria-hidden="true">
-        <span className="mfh__art mfh__halo" />
-        <svg className="mfh__art mfh__circuit" width={324} height={309} viewBox="0 0 324 309" focusable="false">
+      <svg
+        className="mfh__art mfh__light"
+        key={run}
+        width={324}
+        height={309}
+        viewBox="0 0 324 309"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <radialGradient id="mfh-core" cx="49.5%" cy="46%" r="62%">
+            <stop offset="0" stopColor="#95abff" />
+            <stop offset="0.6" stopColor="#839cfe" />
+            <stop offset="1" stopColor="#6683fb" />
+          </radialGradient>
+          <radialGradient id="mfh-glow">
+            <stop offset="0" stopColor="#8aa4ff" stopOpacity="0.55" />
+            <stop offset="0.6" stopColor="#5574ff" stopOpacity="0.2" />
+            <stop offset="1" stopColor="#5574ff" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <g className="mfh__pulses">
           {PULSES.map((pulse) => (
             <path key={pulse.d} d={pulse.d} style={pulse.style} />
           ))}
-        </svg>
-        <span className="mfh__art mfh__charge" style={{ maskImage: CHARGE_MASK, WebkitMaskImage: CHARGE_MASK }} />
-      </span>
+        </g>
+        {LAYERS.map((layer) => (
+          <path key={layer.d} className="mfh__layer" d={layer.d} style={layer.style} />
+        ))}
+        <circle className="mfh__bloom" cx={161.75} cy={141.1} r={96} fill="url(#mfh-glow)" />
+        <g className="mfh__core">
+          <path d={INNER_SHIELD} fill="url(#mfh-core)" />
+          <path className="mfh__plus" d={HEALTH_PLUS} />
+          <path className="mfh__plus mfh__plus--lit" d={HEALTH_PLUS} />
+        </g>
+      </svg>
     </a>
   )
 }
