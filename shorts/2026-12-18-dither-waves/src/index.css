@@ -1,0 +1,496 @@
+/* Dither Waves. Colours and sizes measured from the reference film at its own 2x scale, halved to CSS px. */
+:root {
+  color-scheme: dark;
+  --page: #0c0c0c;
+  --surface: #1a1a1a;
+  --panel: #262626;
+  --rule: #303030;
+  --text: #ffffff;
+  --muted: #8e8e8e;
+  --light: #ffffff;
+  --dark: #373737;
+  --go: #3bd671;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--text);
+  background: var(--page);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+}
+
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The stage: 1000 x 750, every card edge on a multiple of 5 px, so at the film's 1.6x every edge and the
+   5 px dither grid land on whole device pixels. */
+.page {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1000px;
+  height: 750px;
+  transform: translate(-50%, -50%) scale(var(--k, 1));
+}
+
+.cards {
+  position: absolute;
+  left: 100px;
+  top: 185px;
+  display: grid;
+  grid-template-columns: 335px 440px;
+  column-gap: 25px;
+  align-items: start;
+}
+
+.cards__right {
+  display: grid;
+  row-gap: 20px;
+}
+
+/* A card with two states and the dither canvas over them. */
+.wave-card {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--surface);
+  border-radius: 28px;
+}
+
+.wave-card--flight {
+  width: 335px;
+  height: 380px;
+}
+
+.wave-card--deploy {
+  width: 440px;
+  height: 290px;
+}
+
+.wave-card--call {
+  width: 440px;
+  height: 70px;
+  border-radius: 35px;
+}
+
+/* Each state is its own compositor layer, so a moving mask re-rasters only the mask, not the text under it.
+   Always on, so text is drawn the same way at rest and during a wave. (Opacity, not transform: a
+   will-change: transform layer keeps its first raster scale, which would blur the text after the stage
+   is rescaled to a new window size.) */
+.wave-card__face {
+  grid-area: 1 / 1;
+  min-width: 0;
+  will-change: opacity;
+}
+
+.wave-card__dither {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.wave-card:not([data-phase])[data-face='a'] [data-face-id='b'],
+.wave-card:not([data-phase])[data-face='b'] [data-face-id='a'] {
+  visibility: hidden;
+}
+
+/* During a wave the old state shows outside the dense front (--wo) and the new one fades in inside the
+   band's tail (--wn); between them only the squares show. */
+.wave-card[data-phase] [data-face-id] {
+  mask-image: radial-gradient(circle at var(--wx) var(--wy), #000 calc(var(--wn) - 40px), transparent var(--wn));
+}
+
+.wave-card[data-phase][data-face='a'] [data-face-id='a'],
+.wave-card[data-phase][data-face='b'] [data-face-id='b'] {
+  mask-image: radial-gradient(circle at var(--wx) var(--wy), transparent var(--wo), #000 calc(var(--wo) + 0.5px));
+}
+
+/* As the wave passes, content gets a thin spectral fringe along the line from the button: one blue layer
+   one step away from it, then yellow, orange and red one, two and three steps towards it. (--gx, --gy)
+   is the step; the layers touch, so an edge reads as a gradient, not a second copy. --ga is how strongly
+   they show. Hard layers, no blur and no opacity: both cost frames at 3x on a phone. */
+.wave-card[data-phase] [data-ghost='text'] {
+  text-shadow:
+    calc(var(--gx, 0) * 1px) calc(var(--gy, 0) * 1px) 0 rgb(80 150 255 / calc(0.7 * var(--ga, 1))),
+    calc(var(--gx, 0) * -1px) calc(var(--gy, 0) * -1px) 0 rgb(255 226 96 / calc(0.55 * var(--ga, 1))),
+    calc(var(--gx, 0) * -2px) calc(var(--gy, 0) * -2px) 0 rgb(255 146 64 / calc(0.6 * var(--ga, 1))),
+    calc(var(--gx, 0) * -3px) calc(var(--gy, 0) * -3px) 0 rgb(240 64 84 / calc(0.6 * var(--ga, 1)));
+}
+
+/* The same fringe on SVG pieces. Drop shadows in a chain each shadow what came before, so three one-step
+   shadows land the yellow, orange and red layers one, two and three steps out. */
+.wave-card[data-phase] [data-ghost='art'] {
+  filter: drop-shadow(calc(var(--gx, 0) * 1px) calc(var(--gy, 0) * 1px) 0 rgb(80 150 255 / calc(0.85 * var(--ga, 1))))
+    drop-shadow(calc(var(--gx, 0) * -1px) calc(var(--gy, 0) * -1px) 0 rgb(255 226 96 / calc(0.85 * var(--ga, 1))))
+    drop-shadow(calc(var(--gx, 0) * -1px) calc(var(--gy, 0) * -1px) 0 rgb(255 146 64 / calc(0.8 * var(--ga, 1))))
+    drop-shadow(calc(var(--gx, 0) * -1px) calc(var(--gy, 0) * -1px) 0 rgb(240 64 84 / calc(0.75 * var(--ga, 1))));
+}
+
+/* Buttons */
+.pill {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+
+.pill--light {
+  background: var(--light);
+  color: #0c0c0c;
+}
+
+.pill--dark {
+  background: var(--dark);
+  color: var(--text);
+}
+
+.pill:active,
+.pill[data-pressed] {
+  transform: scale(0.97);
+}
+
+.pill[data-dissolved] {
+  opacity: 0;
+}
+
+.pill:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* Shared pieces */
+.panel {
+  align-self: stretch;
+  background: var(--panel);
+  border-radius: 16px;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 45px;
+  padding: 0 18px;
+}
+
+.rows--tall .row {
+  height: 46px;
+}
+
+.row + .row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 1px;
+  background: var(--rule);
+}
+
+.row dt {
+  color: var(--muted);
+}
+
+.row dd {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.time {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 26px;
+}
+
+.time__word {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 17px;
+  margin-bottom: -1px;
+}
+
+/* Flight */
+.flight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding-top: 24px;
+}
+
+.flight__icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+/* The plane's 48 px box keeps the 44 px slot of the badge it turns into: its own 4 px of padding
+   overlaps the slot's edges, which puts the plane 26 to 66 px down the card, as in the reference. */
+.flight__plane {
+  flex: none;
+  margin: -2px 0;
+}
+
+.flight__route {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.flight .time {
+  margin-top: 8px;
+}
+
+.flight .panel {
+  margin: 21px 17px 0;
+}
+
+.flight__action {
+  align-self: stretch;
+  height: 48px;
+  margin: 22px 24px 0;
+}
+
+.flight__action--wide {
+  margin-inline: 20px;
+}
+
+.pass {
+  height: 135px;
+  padding: 16px 18px 0;
+}
+
+.pass__grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+
+.pass__grid dt {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.pass__grid dd {
+  margin-top: 3px;
+  font-weight: 600;
+}
+
+.pass__grid > div:nth-child(2) {
+  text-align: center;
+}
+
+.pass__grid > div:nth-child(3) {
+  text-align: right;
+}
+
+.pass__code {
+  display: block;
+  margin-top: 14px;
+}
+
+/* Release */
+.deploy {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 21px 0 20px;
+}
+
+.deploy__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 20px;
+  padding: 0 22px 0 23px;
+}
+
+.deploy__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.deploy__meta {
+  color: var(--muted);
+}
+
+.deploy__version {
+  justify-content: center;
+  margin-top: 25px;
+}
+
+.deploy .panel {
+  margin: 19px 17px 0;
+}
+
+.deploy__action {
+  height: 48px;
+  margin: 19px 20px 0;
+}
+
+/* Call */
+.call {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 12px 0 18px;
+}
+
+.avatars {
+  display: flex;
+  flex: none;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--surface);
+  color: #1c1c1c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.avatar + .avatar {
+  margin-left: -11px;
+}
+
+.call__text {
+  flex: 1;
+  min-width: 0;
+  margin-left: 18px;
+}
+
+.call__title {
+  font-weight: 500;
+}
+
+.call__sub {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 19px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.call__action {
+  flex: none;
+  width: 82px;
+  height: 45px;
+}
+
+/* Pause control for the looping demo (not in the film). */
+.toggle {
+  position: fixed;
+  right: 20px;
+  bottom: 18px;
+  padding: 8px 14px;
+  border: 1px solid #2a2a2a;
+  border-radius: 999px;
+  background: #141414;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  color: var(--text);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* Phones: the cards stack in one column at their own size. */
+@media (max-width: 699px) {
+  body {
+    overflow: auto;
+  }
+
+  .page {
+    height: auto;
+    overflow: visible;
+  }
+
+  .stage {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 32px 16px 88px;
+    transform: none;
+  }
+
+  .cards {
+    position: static;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+    justify-items: center;
+  }
+
+  .cards__right {
+    width: 100%;
+    justify-items: center;
+  }
+
+  .wave-card--deploy,
+  .wave-card--call {
+    width: min(440px, 100%);
+  }
+}
