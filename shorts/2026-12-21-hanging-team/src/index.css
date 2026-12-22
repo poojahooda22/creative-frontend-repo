@@ -1,0 +1,601 @@
+/* Hanging Team. Measured on the reference: Geist, near-black heading with a lilac second line, small
+   mono labels in grey, cards in a light grey with a soft long shadow, a thin grey wire. */
+:root {
+  --ink: #111113;
+  --ink-2: #4a4a50;
+  --mute: #8a8a91;
+  --line: rgb(17 17 19 / 0.09);
+  --lilac: #a99be0;
+  --green: #45c08a;
+  --card: #f3f3f2;
+  --paper: #fdfdfd;
+  --sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Measured on the reference film's frame (a 1429 x 992 window): the text sits in a column 69 to 1343 px
+   across, the eyebrow is 75 px down, the heading's lines 136 and 191, the wire 283 and the footer 849, and the
+   section fills the window. Every size is in --u: 1vw on windows as wide as the reference's for their height or
+   narrower, and the same share of the height on wider ones (1.44 is the reference's width over its height), so
+   the whole section scales to fit one screen whichever way the window is shaped. */
+:root {
+  --gutter: 5.4vw;
+  --column: min(1274px, 100% - 2 * var(--gutter));
+  --u: min(1vw, 1.44dvh);
+  /* Below this the cards would be too small to read: the section grows past the screen instead. */
+  --rig-min: 280px;
+}
+
+p,
+h2,
+h3,
+ul,
+figure {
+  margin: 0;
+}
+
+/* One screen: the heading, the cards in all the height that is left, the footer. */
+.team {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(var(--rig-min), 1fr) auto;
+  padding: clamp(20px, 4.85 * var(--u), 80px) 0 clamp(20px, 9.4 * var(--u), 140px);
+}
+
+.team-head,
+.team-foot {
+  width: var(--column);
+  margin-inline: auto;
+}
+
+.team-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: clamp(8px, 0.6 * var(--u), 10px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.dot-lilac {
+  background: var(--lilac);
+}
+
+.dot-green {
+  background: var(--green);
+}
+
+h2 {
+  margin-top: clamp(12px, 1.9 * var(--u), 32px);
+  display: flex;
+  flex-direction: column;
+  font-weight: 400;
+  font-size: clamp(30px, 3.57 * var(--u), 64px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+h2 .soft {
+  color: var(--lilac);
+}
+
+.team-aside {
+  flex: none;
+  width: clamp(220px, 16.5 * var(--u), 300px);
+  margin-right: 1.9vw;
+  display: grid;
+  gap: clamp(10px, 1.9 * var(--u), 30px);
+  padding-bottom: 4px;
+}
+
+.team-aside p:first-child {
+  font-size: clamp(11px, 0.82 * var(--u), 14px);
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.team-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: clamp(8px, 0.6 * var(--u), 10px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.foot-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.loop-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    color 160ms ease-out,
+    border-color 160ms ease-out,
+    transform 160ms ease-out;
+}
+
+.loop-toggle:hover {
+  color: var(--ink);
+  border-color: rgb(17 17 19 / 0.2);
+}
+
+.loop-toggle:active {
+  transform: scale(0.97);
+}
+
+.loop-toggle:focus-visible {
+  outline: 2px solid var(--lilac);
+  outline-offset: 3px;
+}
+
+/* Only an endless row needs stopping. */
+.rig[data-loop='off'] ~ .team-foot .loop-toggle {
+  display: none;
+}
+
+/* The rig: as wide as the text column, a design-space stage the Rig scales to fit it and the height left, centred.
+   contain: size keeps the stage out of the row's own sizing, so the row can shrink when the window does. */
+.rig {
+  position: relative;
+  width: var(--column);
+  min-height: 0;
+  margin: calc(1.2 * var(--u)) auto var(--u);
+  contain: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The column's edges are the row's edges: cards and wire go out of sight past them, but a card swinging or
+   tilting is never cut at the top or bottom. */
+.stage {
+  position: relative;
+  flex: none;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.wires {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.wire-line {
+  fill: none;
+  stroke: #9a9aa1;
+  stroke-width: 1.1;
+}
+
+.hanger {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* Where the string meets the wire; it travels with the card. */
+.hook {
+  position: absolute;
+  left: -3.4px;
+  top: -3.4px;
+  width: 6.8px;
+  height: 6.8px;
+  border-radius: 50%;
+  background: #c2c2c8;
+}
+
+.string {
+  position: absolute;
+  left: -0.5px;
+  top: 0;
+  width: 1px;
+  background: #a9a9b0;
+}
+
+/* The pointer cursor sits on the badge, which does not turn: while a card is edge on in its turn it has no area
+   under the cursor, and on the card itself the cursor would flash to the arrow. The badge is exactly where the
+   rig counts a hover. */
+.badge {
+  position: absolute;
+  left: -108px;
+  width: 216px;
+  height: 306px;
+  perspective: 900px;
+  cursor: pointer;
+}
+
+.clip {
+  position: absolute;
+  left: 50%;
+  top: -11px;
+  width: 17px;
+  height: 17px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.clip-loop {
+  fill: none;
+  stroke: #b3b5bc;
+  stroke-width: 1.6;
+}
+
+.clip-body {
+  fill: #c3c5cb;
+}
+
+.clip-hole {
+  fill: var(--paper);
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  border-radius: 14px;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--card);
+  border: 1px solid rgb(17 17 19 / 0.06);
+  box-shadow:
+    0 24px 40px -22px rgb(24 22 40 / 0.3),
+    0 2px 6px rgb(24 22 40 / 0.06);
+}
+
+.front {
+  padding: 12px 15px 11px;
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.meta {
+  font-family: var(--mono);
+  font-size: 6.6px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+/* The illustration over the person's tint, lit softly from the top left. */
+.photo {
+  margin-top: 9px;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 1 / 0.894;
+  background:
+    radial-gradient(120% 90% at 35% 25%, rgb(255 255 255 / 0.55), transparent 55%),
+    linear-gradient(180deg, transparent 40%, rgb(0 0 0 / 0.06)),
+    var(--tint);
+}
+
+.photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* The portraits face left; on a row that travels right they are mirrored to face the way they go. */
+.card[data-heading='right'] .photo-img {
+  transform: scaleX(-1);
+}
+
+.name {
+  margin-top: 12px;
+  font-size: 19.5px;
+  font-weight: 450;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.role {
+  margin-top: 3px;
+  font-size: 10.5px;
+  color: var(--ink-2);
+}
+
+.rule {
+  margin: auto 0 8px;
+  height: 1px;
+  background: var(--line);
+}
+
+.turn {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  width: 100%;
+  font: inherit;
+  font-family: var(--mono);
+  font-size: 6.8px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+}
+
+.go {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  transition: transform 160ms ease-out;
+}
+
+.turn:hover .go {
+  transform: scale(1.06);
+}
+
+.turn:active .go,
+.return:active {
+  transform: scale(0.94);
+}
+
+.turn:focus-visible,
+.return:focus-visible,
+.mail:focus-visible {
+  outline: 2px solid var(--lilac);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.back {
+  transform: rotateY(180deg);
+  background:
+    linear-gradient(135deg, #ffd6ea 0%, #ffe9d6 20%, #eefad2 40%, #d4f6ec 58%, #cfe1ff 76%, #e4d4ff 100%);
+}
+
+.foil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.rig[data-webgl='off'] .foil {
+  display: none;
+}
+
+.back-inner {
+  position: relative;
+  height: 100%;
+  padding: 12px 13px 11px;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+}
+
+.back .meta {
+  color: rgb(17 17 19 / 0.55);
+}
+
+.return {
+  appearance: none;
+  border: 0;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgb(255 255 255 / 0.55);
+  color: var(--ink-2);
+  font-size: 10px;
+  cursor: pointer;
+  transition: transform 160ms ease-out;
+}
+
+.id {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+/* The same portrait cropped to the face. */
+.mini {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex: none;
+  overflow: hidden;
+  background: var(--tint);
+}
+
+.mini img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform: scale(1.5);
+  transform-origin: 50% 30%;
+}
+
+.bname {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.brole {
+  font-size: 8.5px;
+  color: var(--ink-2);
+}
+
+.where {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 8px;
+  color: var(--ink-2);
+}
+
+.bio {
+  margin-top: 8px;
+  font-size: 9.5px;
+  line-height: 1.38;
+  letter-spacing: -0.005em;
+}
+
+.label {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgb(17 17 19 / 0.1);
+  font-family: var(--mono);
+  font-size: 6.2px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgb(17 17 19 / 0.55);
+}
+
+.projects {
+  list-style: none;
+  padding: 0;
+  margin-top: 4px;
+}
+
+.projects li {
+  padding: 5px 0;
+  font-size: 9.5px;
+  border-bottom: 1px solid rgb(17 17 19 / 0.1);
+}
+
+.connect {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.connect .label {
+  border-top: 1px solid rgb(17 17 19 / 0.1);
+}
+
+.mail {
+  display: block;
+  margin-top: 3px;
+  font-size: 8.5px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.qr {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+}
+
+.qr svg {
+  width: 50px;
+  height: 50px;
+  background: #fff;
+  border-radius: 3px;
+}
+
+.qr path {
+  fill: #111113;
+}
+
+.qr figcaption {
+  font-family: var(--mono);
+  font-size: 5.2px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(17 17 19 / 0.6);
+}
+
+@media (max-width: 719px) {
+  .team-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  :root {
+    --rig-min: 400px;
+  }
+
+  .team-foot {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
